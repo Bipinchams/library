@@ -1,0 +1,218 @@
+%part Combining data ~ Data जोड्ने
+
+=== joins
+# Joins ~ Join: table जोड्ने
+@intro
+A join combines rows from two tables using a related column.
+Join ले सम्बन्धित column को आधारमा दुई table का row जोड्छ।
+@why
+Data is split into tables to avoid repetition; joins put it back together.
+दोहोरिन नदिन data छुट्टाछुट्टै table मा राखिन्छ; join ले फेरि मिलाउँछ।
+@life
+You match each ticket number with the name list to see who sits where.
+Ticket नम्बर र नाम सूची मिलाएर को कहाँ बस्छ भनी हेरिन्छ।
+@pics
+📋 :: Table A ~ पहिलो table
+🔗 :: Matching key ~ मिल्ने key
+📋 :: Table B ~ दोस्रो table
+@visual table
+> students
+name | course_id
+Sita | 1
+Ram | 2
+Hari | NULL
+
+> courses
+id | title
+1 | Java
+2 | Web Design
+3 | Database
+@points
+INNER JOIN :: Only rows that match in both tables. ~ दुवैमा मिल्ने मात्र।
+LEFT JOIN :: All left rows; NULL where there is no match. ~ बायाँका सबै; नमिले NULL।
+RIGHT JOIN :: All right rows. ~ दायाँका सबै।
+FULL JOIN :: All rows of both; MySQL does not support it directly. ~ दुवैका सबै; MySQL मा सिधै छैन।
+CROSS JOIN :: Every row with every row. ~ हरेक row हरेकसँग।
+Self join :: A table joined with itself, e.g. staff and managers. ~ Table आफैँसँग जोडिने।
+@code sql
+SELECT s.name, c.title
+FROM students s
+INNER JOIN courses c ON s.course_id = c.id
+ORDER BY s.id;
+SELECT s.name, c.title
+FROM students s
+LEFT JOIN courses c ON s.course_id = c.id
+ORDER BY s.id;
+@lines
+2 :: s and c are short names for the tables. ~ s र c table का छोटा नाम।
+3 :: ON says which rows belong together. ~ ON ले कुन row मिल्ने भन्छ।
+7 :: LEFT JOIN keeps Hari although he has no course. ~ Course नभए पनि Hari रहन्छ।
+@output
+name | title
+Sita | Java
+Ram | Web Design
+Gita | Java
+Hari | NULL
+Mina | Web Design
+@run
+The first query gives four rows; the LEFT JOIN, shown here, gives all five.
+पहिलो query ले चार row दिन्छ; यहाँ देखाइएको LEFT JOIN ले पाँचै दिन्छ।
+@use
+An order screen joins orders, customers and products.
+Order को screen मा order, ग्राहक र सामान join हुन्छन्।
+@mcq
+? Which keeps all rows of the first table? ~ पहिलो table का सबै row राख्ने?
++ LEFT JOIN
+- INNER JOIN
+- CROSS JOIN
+! Unmatched columns become NULL. ~ नमिलेका column NULL हुन्छन्।
+? INNER JOIN returns ~ INNER JOIN ले के दिन्छ?
++ Only matching rows ~ मिल्ने row मात्र
+- All rows of both ~ दुवैका सबै
+- No rows ~ केही पनि होइन
+! Both sides must match. ~ दुवैतिर मिल्नुपर्छ।
+@qa
+? How would you find a course with no students? ~ विद्यार्थी नभएको course कसरी खोज्ने?
+! LEFT JOIN from courses and keep rows where the student id IS NULL.
+@task
+? List course titles that have no students. ~ विद्यार्थी नभएका course देखाउनुहोस्।
+SELECT c.title FROM courses c LEFT JOIN students s ON s.course_id = c.id WHERE s.id IS NULL;
+@summary
+INNER gives matches; LEFT keeps everything on the left.
+INNER ले मिल्ने मात्र; LEFT ले बायाँका सबै।
+
+=== subqueries
+# Subqueries and CTEs ~ Subquery र CTE
+@intro
+A subquery is a query inside another query. A CTE names a temporary result with WITH.
+Subquery भनेको query भित्रको query हो। CTE ले WITH बाट अस्थायी नतिजालाई नाम दिन्छ।
+@why
+Some questions need an answer first, such as "who is above average?"
+केही प्रश्नमा पहिले अर्को उत्तर चाहिन्छ, जस्तै "औसतभन्दा माथि को?"
+@life
+First find the class average, then pick students above it.
+पहिले कक्षाको औसत निकाल्ने, अनि त्योभन्दा माथिका छान्ने।
+@pics
+1️⃣ :: Inner question first ~ पहिले भित्री प्रश्न
+➡️ :: Pass the answer ~ उत्तर पठाउने
+2️⃣ :: Outer question ~ बाहिरी प्रश्न
+@visual flow
+Inner: SELECT AVG(marks) :: 73.4
+Outer: WHERE marks > 73.4
+Result ~ नतिजा :: Sita, Gita
+@points
+Scalar subquery :: Returns one value. ~ एउटा मान दिने।
+IN subquery :: Returns a list of values. ~ मानको सूची दिने।
+Correlated subquery :: Uses a column of the outer row, so it runs for each row. ~ बाहिरी row अनुसार हरेक पटक चल्ने।
+EXISTS :: True if the subquery finds any row. ~ कुनै row भेटिए true।
+CTE :: WITH name AS (...) makes long queries readable. ~ लामो query लाई पढ्न सजिलो बनाउँछ।
+Recursive CTE :: A CTE that refers to itself, for tree-like data. ~ रूखजस्तो data का लागि।
+@code sql
+SELECT name, marks FROM students
+WHERE marks > (SELECT AVG(marks) FROM students);
+
+SELECT title FROM courses c
+WHERE EXISTS (SELECT 1 FROM students s WHERE s.course_id = c.id);
+
+WITH pokhara AS (SELECT * FROM students WHERE city = 'Pokhara')
+SELECT COUNT(*) AS total, MAX(marks) AS best FROM pokhara;
+@lines
+2 :: The inner query gives the average, 73.4. ~ भित्री query ले औसत 73.4 दिन्छ।
+4-5 :: Courses that have at least one student. ~ कम्तीमा एक विद्यार्थी भएका course।
+7-8 :: Name a result, then query it. ~ नतिजालाई नाम दिई त्यसमा query।
+@output
+total | best
+2 | 95
+@run
+Three queries run; the output is from the CTE.
+तीन query चल्छन्; नतिजा CTE को हो।
+@use
+Finding products priced above their category average uses a subquery.
+आफ्नो वर्गको औसतभन्दा महँगा सामान खोज्न subquery लाग्छ।
+@mcq
+? Which runs first in a simple subquery? ~ साधारण subquery मा पहिले के चल्छ?
++ The inner query ~ भित्री query
+- The outer query ~ बाहिरी query
+- Neither ~ कुनै पनि होइन
+! Its result is used outside. ~ त्यसको नतिजा बाहिर प्रयोग हुन्छ।
+? A CTE starts with ~ CTE केबाट सुरु हुन्छ?
++ WITH
+- FROM
+- TEMP
+! WITH name AS (query). ~ WITH नाम AS (query)।
+@qa
+? What does EXISTS return? ~ EXISTS ले के दिन्छ?
+! True or false.
+@task
+? Find the student with the highest marks using a subquery. ~ Subquery ले सबैभन्दा बढी अंकको विद्यार्थी खोज्नुहोस्।
+SELECT name FROM students WHERE marks = (SELECT MAX(marks) FROM students);
+@summary
+Subqueries answer a question inside a question.
+Subquery ले प्रश्नभित्रको प्रश्नको उत्तर दिन्छ।
+
+=== set-operations
+# UNION and Set Operations ~ UNION र Set Operation
+@intro
+Set operations stack the results of two queries: UNION, INTERSECT and EXCEPT.
+Set operation ले दुई query का नतिजा मिलाउँछ: UNION, INTERSECT र EXCEPT।
+@why
+You may need one list from two tables or conditions.
+दुई table वा सर्तबाट एउटै सूची चाहिन सक्छ।
+@life
+Two friend lists: all friends, common friends, or friends only in one.
+दुई जनाका साथी: सबै साथी, साझा साथी, वा एकका मात्र।
+@pics
+🤝 :: UNION: everyone ~ UNION: सबै
+🎯 :: INTERSECT: common ~ INTERSECT: साझा
+✂️ :: EXCEPT: only the first ~ EXCEPT: पहिलोमा मात्र
+@visual table
+> A = {1, 2, 3} and B = {3, 4}
+Operation | Result
+A UNION B | 1, 2, 3, 4
+A UNION ALL B | 1, 2, 3, 3, 4
+A INTERSECT B | 3
+A EXCEPT B | 1, 2
+@points
+Same shape :: Both queries need the same number of columns with compatible types. ~ Column संख्या र type मिल्नुपर्छ।
+UNION ALL :: Keeps duplicates and is faster. ~ दोहोरिएको राख्छ, छिटो हुन्छ।
+Support :: Oracle calls EXCEPT MINUS; MySQL added INTERSECT and EXCEPT in 8.0.31. ~ Database अनुसार फरक।
+ORDER BY :: Written once, at the end. ~ अन्त्यमा एक पटक।
+@code sql
+SELECT city FROM students WHERE marks > 80
+UNION
+SELECT city FROM students WHERE course_id = 2
+ORDER BY city;
+@lines
+1 :: Cities of high scorers. ~ बढी अंक ल्याउनेका सहर।
+2 :: Joins both lists and removes repeats. ~ दुवै सूची जोडी दोहोरिएको हटाउँछ।
+3 :: Cities of course 2 students. ~ Course 2 का विद्यार्थीका सहर।
+@output
+city
+Kathmandu
+Pokhara
+@run
+Pokhara appears in the first query and Kathmandu in the second; each shows once.
+पहिलोबाट Pokhara, दोस्रोबाट Kathmandu; हरेक एक पटक।
+@use
+Combining current and old orders into one history list.
+नयाँ र पुराना order एउटै सूचीमा देखाउन।
+@mcq
+? Which keeps duplicates? ~ दोहोरिएको राख्ने?
++ UNION ALL
+- UNION
+- INTERSECT
+! UNION removes them. ~ UNION ले हटाउँछ।
+? INTERSECT returns ~ INTERSECT ले के दिन्छ?
++ Rows in both results ~ दुवैमा भएका
+- All rows ~ सबै
+- Rows in neither ~ कुनैमा नभएका
+! It finds the common part. ~ साझा भाग।
+@qa
+? UNION vs JOIN? ~ UNION र JOIN को फरक?
+! UNION adds rows; JOIN adds columns side by side. ~ UNION ले row थप्छ; JOIN ले column।
+@task
+? List all names from students and all titles from courses together. ~ विद्यार्थीका नाम र course का title एउटै सूचीमा देखाउनुहोस्।
+SELECT name FROM students UNION SELECT title FROM courses;
+@summary
+UNION combines, INTERSECT finds common, EXCEPT subtracts.
+UNION ले जोड्छ, INTERSECT ले साझा, EXCEPT ले घटाउँछ।

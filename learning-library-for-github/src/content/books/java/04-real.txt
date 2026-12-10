@@ -1,0 +1,553 @@
+%part Working with real programs ~ वास्तविक program मा काम
+
+=== exceptions
+# Exception Handling ~ Exception: गल्ती सम्हाल्ने तरिका
+@intro
+An exception is a problem that happens while the program runs. Handling it lets the program respond instead of crashing.
+Exception भनेको program चल्दा आउने समस्या हो। यसलाई सम्हाले program crash नभई प्रतिक्रिया दिन्छ।
+@why
+Files go missing, users type wrong input and networks fail.
+File हराउन सक्छ, user ले गलत input दिन सक्छ, network बिग्रन सक्छ।
+@life
+If the lift stops working, you take the stairs. You planned for the problem.
+Lift बिग्रे सिँढी प्रयोग गर्नुहुन्छ। समस्याको लागि अर्को बाटो हुन्छ।
+@pics
+⚠️ :: Problem happens ~ समस्या आयो
+🥅 :: catch it ~ समात्ने
+🪜 :: Use another way ~ अर्को बाटो
+@visual flow
+try :: risky code
+Exception thrown? ~ Exception आयो? :: jump to matching catch
+catch :: handle it
+finally :: always runs ~ सधैँ चल्छ
+@points
+try / catch :: Put risky code in try and the response in catch. ~ जोखिम code try मा, समाधान catch मा।
+finally :: Runs whether or not there was an exception. ~ Exception आए पनि नआए पनि चल्छ।
+throw :: Raises an exception yourself. ~ आफैँ exception फाल्ने।
+throws :: Declares that a method may pass an exception on. ~ Method ले exception अगाडि पठाउन सक्छ भन्ने घोषणा।
+Checked vs unchecked :: Checked ones must be handled or declared; runtime ones need not be. ~ Checked सम्हाल्नैपर्छ; runtime नसम्हाले पनि compile हुन्छ।
+Custom exception :: Your own class that extends Exception. ~ Exception extend गरेको आफ्नै class।
+try-with-resources :: Closes files and connections automatically. ~ File र connection आफैँ बन्द गर्छ।
+@code java
+public class Main {
+    static class LowBalanceException extends Exception {
+        LowBalanceException(String message) { super(message); }
+    }
+
+    static void withdraw(int balance, int amount) throws LowBalanceException {
+        if (amount > balance) {
+            throw new LowBalanceException("Not enough money");
+        }
+        System.out.println("Withdrawn " + amount);
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(10 / 0);
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        }
+        try {
+            withdraw(500, 900);
+        } catch (LowBalanceException e) {
+            System.out.println(e.getMessage());
+        } finally {
+            System.out.println("Done");
+        }
+    }
+}
+@lines
+2-4 :: A custom exception with a message. ~ सन्देश भएको आफ्नै exception।
+6 :: throws warns callers about it. ~ throws ले बोलाउनेलाई सचेत गर्छ।
+15 :: Dividing an int by zero throws. ~ int लाई 0 ले भाग गर्दा exception आउँछ।
+23-24 :: finally runs at the end either way. ~ finally जसरी भए पनि चल्छ।
+@output
+Cannot divide by zero
+Not enough money
+Done
+@run
+Each failure jumps to its catch block and the program keeps running.
+हरेक समस्या आफ्नो catch मा पुग्छ र program चलिरहन्छ।
+@use
+An online payment shows a clear message when the card is declined.
+Card अस्वीकार हुँदा online payment ले स्पष्ट सन्देश देखाउँछ।
+@mcq
+? Which block always runs? ~ कुन block सधैँ चल्छ?
++ finally
+- catch
+- try
+! finally is for clean-up. ~ finally सफाइका लागि हो।
+? Which keyword raises an exception? ~ Exception फाल्ने keyword?
++ throw
+- throws
+- raise
+! throws only declares. ~ throws ले घोषणा मात्र गर्छ।
+@qa
+? Why not catch every exception silently? ~ सबै exception चुपचाप किन नसमात्ने?
+! It hides bugs and makes them hard to find. ~ यसले bug लुकाउँछ र खोज्न गाह्रो हुन्छ।
+@task
+? Catch the error from parsing "abc" as a number. ~ "abc" लाई संख्या बनाउँदाको error समात्नुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Integer.parseInt("abc");
+        } catch (NumberFormatException e) {
+            System.out.println("Not a number");
+        }
+    }
+}
+@summary
+try, catch and finally keep a program in control when something fails.
+केही बिग्रँदा try, catch र finally ले program सम्हाल्छन्।
+
+=== collections
+# Collections Framework ~ Collection: धेरै data राख्ने औजार
+@intro
+Collections are ready-made containers that can grow and shrink: lists, sets, queues and maps.
+Collection भनेका घटबढ हुन सक्ने तयारी भाँडा हुन्: list, set, queue र map।
+@why
+Arrays have a fixed size. Collections add, remove and search for you.
+Array को आकार निश्चित हुन्छ। Collection ले थप्ने, हटाउने र खोज्ने काम गरिदिन्छ।
+@life
+A shopping list grows, a guest list has no repeats, a queue serves in order, a phone book maps names to numbers.
+किनमेल सूची बढ्छ, पाहुना सूचीमा नाम दोहोरिँदैन, लाइनमा पालो हुन्छ, phone book मा नामसँग नम्बर हुन्छ।
+@pics
+📝 :: List: ordered ~ List: क्रम
+🎟️ :: Set: no repeats ~ Set: नदोहोरिने
+🚶 :: Queue: first in, first out ~ Queue: पहिले आउनेको पालो
+📖 :: Map: key to value ~ Map: key बाट value
+@visual table
+> Choosing a collection ~ Collection रोज्ने
+Need | Use | Common class
+Keep order, allow repeats | List | ArrayList, LinkedList
+Only unique items | Set | HashSet, TreeSet
+Serve in order | Queue / Deque | ArrayDeque
+Look up by key | Map | HashMap, TreeMap
+@points
+ArrayList :: Fast access by index. ~ Index बाट छिटो पढिन्छ।
+LinkedList :: Linked nodes; handy at both ends. ~ दुवै छेउमा थप्न-झिक्न सजिलो।
+HashSet / TreeSet :: HashSet has no set order; TreeSet stays sorted. ~ HashSet मा क्रम हुँदैन; TreeSet मिलेको हुन्छ।
+HashMap :: Stores key-value pairs; keys are unique. ~ Key-value जोडी; key नदोहोरिने।
+Iterator :: Walks through items and can remove safely. ~ Item हेर्दै सुरक्षित रूपमा हटाउन सकिन्छ।
+Collections class :: sort, reverse, max and more. ~ sort, reverse, max जस्ता method।
+@code java
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<String> names = new ArrayList<>();
+        names.add("Sita");
+        names.add("Ram");
+        names.add("Sita");
+        Collections.sort(names);
+        System.out.println(names);
+
+        Set<String> unique = new TreeSet<>(names);
+        System.out.println(unique);
+
+        Map<String, Integer> marks = new LinkedHashMap<>();
+        marks.put("Sita", 88);
+        marks.put("Ram", 72);
+        System.out.println(marks.get("Sita"));
+
+        Queue<String> line = new ArrayDeque<>();
+        line.add("first");
+        line.add("second");
+        System.out.println(line.poll());
+    }
+}
+@lines
+5 :: A list that can grow. ~ बढ्न सक्ने list।
+12 :: The set drops the repeated name. ~ Set ले दोहोरिएको नाम हटाउँछ।
+15 :: LinkedHashMap remembers insertion order. ~ यसले थपेको क्रम सम्झन्छ।
+23 :: poll takes out the first item. ~ poll ले पहिलो item निकाल्छ।
+@output
+[Ram, Sita, Sita]
+[Ram, Sita]
+88
+first
+@run
+Each collection follows its own rule about order and repeats.
+हरेक collection ले क्रम र दोहोरिने बारे आफ्नै नियम पछ्याउँछ।
+@use
+A shopping app keeps cart items in a list and prices in a map.
+Shopping app ले cart list मा र मूल्य map मा राख्छ।
+@mcq
+? Which stores no duplicates? ~ कुनमा दोहोरिएको राखिँदैन?
++ Set
+- List
+- Array
+! Adding an existing item to a set does nothing. ~ भइरहेको item थप्दा केही हुँदैन।
+? Which maps a roll number to a name? ~ Roll नम्बरबाट नाम खोज्न कुन?
++ HashMap
+- ArrayList
+- HashSet
+! Maps store key-value pairs. ~ Map ले key-value जोडी राख्छ।
+@qa
+? Difference between ArrayList and an array? ~ ArrayList र array को फरक?
+! ArrayList can grow and has helpful methods. ~ ArrayList बढ्न सक्छ र धेरै method छन्।
+@task
+? Count how often each letter appears in "nepal". ~ "nepal" मा हरेक अक्षर कति पटक छ गन्नुहोस्।
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Map<Character, Integer> count = new TreeMap<>();
+        for (char c : "nepal".toCharArray()) count.merge(c, 1, Integer::sum);
+        System.out.println(count);
+    }
+}
+@summary
+Choose List, Set, Queue or Map by how you need to use the data.
+Data कसरी प्रयोग गर्ने हो त्यसअनुसार List, Set, Queue वा Map रोज्नुहोस्।
+
+=== generics
+# Generics ~ Generics: जुनसुकै type चल्ने code
+@intro
+Generics let a class or method work with different types while the compiler still checks them.
+Generics ले class वा method लाई फरक type सँग काम गर्न दिन्छ, र compiler ले type जाँचिरहन्छ।
+@why
+Without them you would need casts and could put the wrong thing in a list.
+यो नभए cast गर्नुपर्थ्यो र list मा गलत कुरा हाल्न सकिन्थ्यो।
+@life
+A jar labelled "sugar" should hold only sugar. The label stops mistakes.
+"चिनी" लेखिएको बट्टामा चिनी मात्र राखिन्छ। Label ले गल्ती रोक्छ।
+@pics
+🫙 :: A container ~ भाँडो
+🏷️ :: Its type label ~ Type को label
+🚫 :: Wrong items rejected ~ गलत वस्तु अस्वीकार
+@visual chain
+Box<T> :: template
+Box<String> :: holds text
+Box<Integer> :: holds numbers
+@points
+Type parameter :: A placeholder such as T, E, K or V. ~ T, E, K, V जस्ता ठाउँ ओगट्ने नाम।
+Generic class :: class Box<T> works for any type. ~ जुनसुकै type मा चल्ने class।
+Generic method :: Declares <T> before the return type. ~ Return type अघि <T> लेखिन्छ।
+Bounded type :: <T extends Number> allows only numbers. ~ Number का type मात्र मिल्छ।
+Wildcard :: List<?> accepts a list of any type. ~ जुनसुकै type को list लिन्छ।
+Wrapper classes :: Generics need objects, so int becomes Integer. ~ Generics मा int को सट्टा Integer।
+@code java
+import java.util.List;
+
+public class Main {
+    static class Box<T> {
+        private final T item;
+        Box(T item) { this.item = item; }
+        T get() { return item; }
+    }
+
+    static <T extends Number> double sum(List<T> list) {
+        double total = 0;
+        for (T n : list) total += n.doubleValue();
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Box<String> word = new Box<>("Namaste");
+        Box<Integer> year = new Box<>(2026);
+        System.out.println(word.get().length());
+        System.out.println(year.get() + 1);
+        System.out.println(sum(List.of(1, 2, 3.5)));
+    }
+}
+@lines
+4-8 :: T is filled in when the box is created. ~ Box बनाउँदा T तय हुन्छ।
+10 :: Accepts only lists of numbers. ~ संख्याको list मात्र लिन्छ।
+19-20 :: No casting is needed. ~ Cast गर्नु पर्दैन।
+@output
+7
+2027
+6.5
+@run
+The compiler knows each box's type, so String and Integer methods are safe to use.
+Compiler लाई हरेक box को type थाहा हुन्छ, त्यसैले method सुरक्षित चल्छन्।
+@use
+Libraries use generics, for example ApiResponse<User> in web servers.
+Web server मा ApiResponse<User> जस्ता generics प्रयोग हुन्छन्।
+@mcq
+? What does T stand for in Box<T>? ~ Box<T> मा T के हो?
++ A type to be chosen later ~ पछि तोकिने type
+- A fixed class named T ~ T नामको निश्चित class
+- A number ~ एउटा संख्या
+! T is a type parameter. ~ T type parameter हो।
+? Which is valid? ~ कुन मिल्छ?
++ List<Integer>
+- List<int>
+- List<5>
+! Primitives cannot be type arguments. ~ Primitive type राख्न मिल्दैन।
+@qa
+? Main benefit of generics? ~ Generics को मुख्य फाइदा?
+! Type errors are caught at compile time. ~ Type का गल्ती compile गर्दै समातिन्छन्।
+@task
+? Write a generic method that prints any value. ~ जुनसुकै value देखाउने generic method लेख्नुहोस्।
+public class Main {
+    static <T> void show(T value) { System.out.println(value); }
+    public static void main(String[] args) {
+        show("hi");
+        show(42);
+    }
+}
+@summary
+Generics give reusable code with type safety.
+Generics ले type सुरक्षित, पुनः प्रयोग हुने code दिन्छ।
+
+=== file-handling
+# File Handling ~ File सम्बन्धी काम
+@intro
+Java can create, write, read and delete files so data stays after the program ends.
+Java ले file बनाउन, लेख्न, पढ्न र हटाउन सक्छ, ताकि program बन्द भए पनि data रहोस्।
+@why
+Variables disappear when a program stops. Files keep the data.
+Program बन्द हुँदा variable हराउँछन्। File ले data जोगाउँछ।
+@life
+You remember a number for a minute, but write it in a diary to keep it.
+नम्बर एकछिन सम्झन सकिन्छ, तर राखिराख्न diary मा लेखिन्छ।
+@pics
+✍️ :: Write ~ लेख्ने
+📄 :: The file keeps it ~ File मा रहन्छ
+👀 :: Read later ~ पछि पढ्ने
+@visual chain
+Program :: variables
+Files.write :: save
+notes.txt :: on disk
+Files.read :: load
+@points
+Path :: Describes where a file is. ~ File कहाँ छ बताउँछ।
+Files class :: writeString, readString, readAllLines, exists, delete. ~ File का सजिला method।
+BufferedReader / Writer :: Efficient for large files, line by line. ~ ठूला file लाई line-line पढ्न।
+IOException :: Must be handled for file work. ~ File को काममा सम्हाल्नैपर्छ।
+Append :: StandardOpenOption.APPEND adds to the end. ~ अन्त्यमा थप्न APPEND।
+Serialization :: Saves objects of a Serializable class as bytes. ~ Object लाई byte मा save गर्ने।
+@code java
+import java.io.IOException;
+import java.nio.file.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        Path file = Path.of("notes.txt");
+        Files.writeString(file, "milk\n");
+        Files.writeString(file, "rice\n", StandardOpenOption.APPEND);
+        for (String line : Files.readAllLines(file)) {
+            System.out.println("- " + line);
+        }
+        System.out.println(Files.exists(file));
+        Files.delete(file);
+    }
+}
+@lines
+6 :: A file named notes.txt in the current folder. ~ अहिलेको folder को notes.txt।
+7 :: Creates the file or replaces its content. ~ File बनाउँछ वा सामग्री बदल्छ।
+8 :: Adds a second line. ~ दोस्रो line थप्छ।
+13 :: Removes the file. ~ File हटाउँछ।
+@output
+- milk
+- rice
+true
+@run
+The program writes two lines, reads them back and then cleans up.
+Program ले दुई line लेख्छ, पढ्छ र अन्त्यमा file हटाउँछ।
+@use
+Apps write log files to record errors.
+App ले error को record log file मा लेख्छ।
+@mcq
+? Which method reads all lines? ~ सबै line पढ्ने method?
++ Files.readAllLines
+- Files.delete
+- Files.exists
+! It returns a list of Strings. ~ यसले String को list दिन्छ।
+? Why use APPEND? ~ APPEND किन?
++ To add without erasing ~ नमेटी थप्न
+- To delete the file ~ File हटाउन
+- To rename it ~ नाम फेर्न
+! Without it the old text is replaced. ~ यो नभए पुरानो text मेटिन्छ।
+@qa
+? Why must file code handle IOException? ~ File code मा IOException किन?
+! The disk may be full or the file missing. ~ Disk भरिएको वा file नभएको हुन सक्छ।
+@task
+? Save your name to a file and print it back. ~ आफ्नो नाम file मा राखी फेरि देखाउनुहोस्।
+import java.nio.file.*;
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Path p = Path.of("me.txt");
+        Files.writeString(p, "Sita");
+        System.out.println(Files.readString(p));
+    }
+}
+@summary
+Use Path and Files to keep data on disk.
+Data disk मा राख्न Path र Files प्रयोग गर्नुहोस्।
+
+=== multithreading
+# Multithreading ~ Multithreading: एकै पटक धेरै काम
+@intro
+A thread is one line of work inside a program. Multithreading runs several at the same time.
+Thread भनेको program भित्रको कामको एउटा धार हो। Multithreading ले धेरै धार सँगसँगै चलाउँछ।
+@why
+The app stays responsive while it downloads or calculates in the background.
+पछाडि download वा हिसाब हुँदा पनि app चलिरहन्छ।
+@life
+In a restaurant, one cook makes rice while another makes curry. Dinner is ready sooner.
+Restaurant मा एक जनाले भात र अर्कोले तरकारी पकाउँदा खाना छिटो तयार हुन्छ।
+@pics
+🧑‍🍳 :: Cook 1: rice ~ भात
+👨‍🍳 :: Cook 2: curry ~ तरकारी
+🍛 :: Ready together ~ सँगै तयार
+@visual tree
+main thread
+  Thread A :: download
+  Thread B :: save
+main waits with join() ~ main ले पर्खन्छ
+@points
+Thread and Runnable :: Give the work as a Runnable and start a Thread. ~ काम Runnable मा दिई Thread सुरु गर्ने।
+start vs run :: start() makes a new thread; run() is just a normal call. ~ start() ले नयाँ thread बनाउँछ; run() सामान्य call हो।
+join :: Waits for a thread to finish. ~ Thread सकिउन्जेल पर्खन्छ।
+Race condition :: Threads changing shared data at once give wrong results. ~ साझा data सँगै बदल्दा गलत नतिजा।
+synchronized :: Lets one thread at a time into a block. ~ एक पटकमा एउटा thread मात्र।
+ExecutorService :: Manages a pool of reusable threads. ~ Thread को pool व्यवस्थापन।
+@code java
+public class Main {
+    static int total = 0;
+
+    static synchronized void addOne() {
+        total++;
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Runnable job = () -> {
+            for (int i = 0; i < 1000; i++) addOne();
+        };
+        Thread a = new Thread(job);
+        Thread b = new Thread(job);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println(total);
+    }
+}
+@lines
+4-6 :: Only one thread can add at a time. ~ एक पटकमा एउटा thread ले मात्र थप्छ।
+9-11 :: The work: add 1000 times. ~ काम: 1000 पटक थप्ने।
+14-15 :: Both threads begin. ~ दुवै thread सुरु।
+16-17 :: Wait until both finish. ~ दुवै सकिन पर्खने।
+@output
+2000
+@run
+Two threads add 1000 each. Because addOne is synchronized, no addition is lost.
+दुई thread ले 1000-1000 थप्छन्। synchronized भएकाले केही हराउँदैन।
+@use
+Web servers handle many visitors at once with threads.
+Web server ले धेरै visitor लाई thread बाट एकैपटक सेवा दिन्छ।
+@mcq
+? Which starts a new thread? ~ नयाँ thread कसले सुरु गर्छ?
++ start()
+- run()
+- join()
+! run() stays on the current thread. ~ run() हालकै thread मा चल्छ।
+? What does synchronized prevent? ~ synchronized ले के रोक्छ?
++ Two threads changing data at once ~ दुई thread ले सँगै data बदल्नु
+- All errors ~ सबै error
+- Compilation ~ Compile
+! It protects the shared critical section. ~ साझा भाग जोगाउँछ।
+@qa
+? What is a race condition? ~ Race condition के हो?
+! A wrong result caused by unsafe shared access. ~ साझा data असुरक्षित प्रयोगले आउने गलत नतिजा।
+@task
+? Start one thread that prints "Hello from thread". ~ "Hello from thread" देखाउने thread सुरु गर्नुहोस्।
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t = new Thread(() -> System.out.println("Hello from thread"));
+        t.start();
+        t.join();
+    }
+}
+@summary
+Threads run work together; shared data must be protected.
+Thread ले काम सँगै गर्छन्; साझा data जोगाउनुपर्छ।
+
+=== jdbc
+# JDBC and Database Connectivity ~ JDBC र Database जडान
+@intro
+JDBC is Java's standard way to talk to a database: connect, send SQL and read the results.
+JDBC भनेको Java बाट database सँग कुरा गर्ने मानक तरिका हो: जोड्ने, SQL पठाउने र नतिजा पढ्ने।
+@why
+Most real applications keep their data in a database.
+धेरैजसो वास्तविक application ले data database मा राख्छन्।
+@life
+You ask a librarian for a book. The librarian goes to the shelf and brings it back. JDBC carries your request the same way.
+पुस्तकालयमा किताब माग्नुहुन्छ, कर्मचारीले खोजेर ल्याउँछन्। JDBC ले पनि अनुरोध पुर्‍याएर नतिजा ल्याउँछ।
+@pics
+☕ :: Java program ~ Java program
+🚚 :: JDBC driver carries SQL ~ Driver ले SQL बोक्छ
+🗄️ :: Database answers ~ Database ले उत्तर दिन्छ
+@visual chain
+Java app
+Connection
+PreparedStatement :: SQL + values
+ResultSet :: rows
+@points
+Driver :: A library for your database, such as MySQL Connector/J. ~ आफ्नो database को library थप्नुपर्छ।
+Connection :: The open link, made with a URL, user and password. ~ URL, user र password बाट बनेको जडान।
+PreparedStatement :: SQL with ? placeholders; it blocks SQL injection. ~ ? राखेर SQL; SQL injection रोक्छ।
+ResultSet :: Rows returned by a SELECT; call next() to move. ~ SELECT का row; next() ले अगाडि बढ्छ।
+executeUpdate :: Used for INSERT, UPDATE and DELETE. ~ INSERT, UPDATE, DELETE का लागि।
+Close resources :: try-with-resources closes them for you. ~ try-with-resources ले आफैँ बन्द गर्छ।
+@code java
+import java.sql.*;
+
+public class Main {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/school";
+        String sql = "SELECT name, marks FROM students WHERE marks > ?";
+        try (Connection con = DriverManager.getConnection(url, "root", System.getenv("DB_PASSWORD"));
+             PreparedStatement st = con.prepareStatement(sql)) {
+            st.setInt(1, 80);
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    System.out.println(rs.getString("name") + " " + rs.getInt("marks"));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Database error: " + e.getMessage());
+        }
+    }
+}
+@lines
+5 :: Address of the MySQL database named school. ~ school नामको MySQL database को ठेगाना।
+7 :: The password comes from an environment variable, not the code. ~ Password code मा होइन, environment variable बाट आउँछ।
+9 :: Fills the first ? with 80 safely. ~ पहिलो ? मा 80 सुरक्षित रूपमा राख्छ।
+11-13 :: Reads one row at a time. ~ एक पटकमा एउटा row पढ्छ।
+@output
+Sita 88
+Gita 95
+@run
+With MySQL running, the driver added and a students table filled, it prints students above 80 marks.
+MySQL चलिरहेको, driver थपिएको र students table भरिएको भए 80 भन्दा बढी अंक ल्याउनेको नाम देखिन्छ।
+@use
+Login systems, shops and hospitals use JDBC on their Java servers.
+Login, पसल र अस्पतालका Java server ले JDBC प्रयोग गर्छन्।
+@mcq
+? Which object helps prevent SQL injection? ~ SQL injection रोक्न कुन object?
++ PreparedStatement
+- ResultSet
+- DriverManager
+! Values are sent apart from the SQL text. ~ Value हरू SQL भन्दा अलग पठाइन्छ।
+? How do you move to the next row? ~ अर्को row मा कसरी जाने?
++ rs.next()
+- rs.go()
+- st.row()
+! next() also tells you whether a row exists. ~ next() ले row छ कि छैन पनि भन्छ।
+@qa
+? Why not join user input into SQL with +? ~ User input लाई + ले SQL मा किन नजोड्ने?
+! An attacker could change the query. ~ आक्रमणकारीले query नै बदल्न सक्छ।
+@task
+? Write the SQL string to insert a student safely. ~ विद्यार्थी सुरक्षित रूपमा थप्ने SQL लेख्नुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        String sql = "INSERT INTO students (name, marks) VALUES (?, ?)";
+        System.out.println(sql);
+    }
+}
+@summary
+JDBC connects Java to databases; use PreparedStatement.
+JDBC ले Java लाई database सँग जोड्छ; PreparedStatement प्रयोग गर्नुहोस्।

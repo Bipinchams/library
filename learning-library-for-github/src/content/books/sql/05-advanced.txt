@@ -1,0 +1,277 @@
+%part Advanced and safe SQL ~ उन्नत र सुरक्षित SQL
+
+=== window-functions
+# Window Functions ~ Window Function: row नघटाई हिसाब
+@intro
+A window function calculates across related rows without squeezing them into one.
+Window function ले row हरू एउटैमा नखाँदी सम्बन्धित row मा हिसाब गर्छ।
+@why
+Ranks and running totals become simple.
+Rank र क्रमिक जम्मा सजिलो हुन्छ।
+@life
+In a race each runner keeps their own name and also gets a position.
+दौडमा हरेक धावकको नाम रहन्छ र स्थान पनि पाइन्छ।
+@pics
+🏃 :: Every row stays ~ हरेक row रहन्छ
+🏅 :: Gets a rank ~ Rank पाउँछ
+➕ :: Running total ~ क्रमिक जम्मा
+@visual table
+> GROUP BY vs window ~ फरक
+GROUP BY | Window (OVER)
+one row per group | every row remains
+summary only | detail plus summary
+@points
+OVER () :: Turns an aggregate into a window function. ~ Aggregate लाई window function बनाउँछ।
+PARTITION BY :: Restarts the calculation for each group. ~ हरेक समूहमा नयाँ गणना।
+ROW_NUMBER, RANK, DENSE_RANK :: Number rows; RANK leaves gaps after ties. ~ क्रम दिने; बराबरीपछि RANK मा खाली ठाउँ।
+LAG and LEAD :: Look at the previous or next row. ~ अघिल्लो वा पछिल्लो row हेर्ने।
+@code sql
+SELECT name, city, marks,
+  RANK() OVER (PARTITION BY city ORDER BY marks DESC) AS city_rank
+FROM students
+ORDER BY city, city_rank;
+@lines
+2 :: Ranks students inside their own city. ~ आफ्नै सहरभित्र rank दिन्छ।
+4 :: Sorts the final result. ~ अन्तिम नतिजा मिलाउँछ।
+@output
+name | city | marks | city_rank
+Hari | Butwal | 45 | 1
+Ram | Kathmandu | 72 | 1
+Mina | Kathmandu | 67 | 2
+Gita | Pokhara | 95 | 1
+Sita | Pokhara | 88 | 2
+@run
+Each city has its own first place.
+हरेक सहरको आफ्नै पहिलो स्थान हुन्छ।
+@use
+Leaderboards and "top 3 per category" reports.
+Leaderboard र "हरेक वर्गका शीर्ष ३" report।
+@mcq
+? What does PARTITION BY do? ~ PARTITION BY ले के गर्छ?
++ Splits rows into groups for the calculation ~ हिसाबका लागि समूह बनाउँछ
+- Deletes rows ~ Row हटाउँछ
+- Splits the disk ~ Disk छुट्याउँछ
+! Rows are not collapsed. ~ Row घट्दैनन्।
+? A window function needs ~ Window function मा के चाहिन्छ?
++ OVER
+- HAVING
+- UNION
+! OVER defines the window. ~ OVER ले window तोक्छ।
+@qa
+? RANK vs ROW_NUMBER on ties? ~ बराबरी हुँदा फरक?
+! RANK gives the same number; ROW_NUMBER gives different ones. ~ RANK ले उही, ROW_NUMBER ले फरक नम्बर दिन्छ।
+@task
+? Number all students by marks, highest first. ~ अंक अनुसार सबैलाई नम्बर दिनुहोस्।
+SELECT name, ROW_NUMBER() OVER (ORDER BY marks DESC) AS position FROM students;
+@summary
+Window functions add ranks and totals while keeping rows.
+Window function ले row नघटाई rank र जम्मा थप्छ।
+
+=== procedures-triggers
+# Stored Procedures, Functions and Triggers ~ Procedure, Function र Trigger
+@intro
+A stored procedure is saved SQL you call by name. A trigger runs by itself when data changes.
+Stored procedure भनेको नामले बोलाइने save गरिएको SQL हो। Trigger data बदलिँदा आफैँ चल्छ।
+@why
+Repeated rules live inside the database and cannot be skipped by an app.
+दोहोरिने नियम database भित्रै रहन्छ, app ले छुटाउन सक्दैन।
+@life
+A motion-sensor light turns on by itself; a switch works when you press it.
+Sensor बत्ती आफैँ बल्छ; switch भने थिच्दा मात्र।
+@pics
+🔘 :: Procedure: you call it ~ Procedure: तपाईं बोलाउने
+🚨 :: Trigger: automatic ~ Trigger: आफैँ
+🗒️ :: Keep a log ~ Log राख्ने
+@visual chain
+UPDATE students
+Trigger fires ~ Trigger चल्छ
+Row added to log ~ Log मा थपिन्छ
+@points
+Procedure (MySQL) :: CREATE PROCEDURE top_students() SELECT ...; then CALL top_students(); ~ CALL ले बोलाइन्छ।
+Function :: Returns a value and can be used inside SELECT. ~ Value फिर्ता दिन्छ; SELECT भित्र प्रयोग हुन्छ।
+BEFORE and AFTER :: When the trigger runs. ~ Trigger कहिले चल्ने।
+OLD and NEW :: The row before and after the change. ~ परिवर्तन अघि र पछिको row।
+Care :: Hidden triggers can surprise developers; document them. ~ लुकेको trigger ले अचम्म पार्न सक्छ; लेखेर राख्नुहोस्।
+@code sql
+CREATE TABLE marks_log (student_id INT, old_marks INT, new_marks INT);
+CREATE TRIGGER log_marks AFTER UPDATE ON students
+FOR EACH ROW
+BEGIN
+  INSERT INTO marks_log VALUES (OLD.id, OLD.marks, NEW.marks);
+END;
+UPDATE students SET marks = 80 WHERE id = 2;
+SELECT * FROM marks_log;
+@lines
+2-3 :: Runs after each updated row. ~ हरेक update भएको row पछि चल्छ।
+5 :: Saves the old and new values. ~ पुरानो र नयाँ मान राख्छ।
+7 :: We only update; the log fills itself. ~ Update मात्र गर्छौँ; log आफैँ भरिन्छ।
+@output
+student_id | old_marks | new_marks
+2 | 72 | 80
+@run
+The trigger recorded Ram's change. In the MySQL command line, set DELIMITER before creating it.
+Trigger ले Ram को परिवर्तन लेख्यो। MySQL command line मा बनाउनुअघि DELIMITER बदल्नुपर्छ।
+@use
+Audit logs of who changed a salary or a grade.
+तलब वा grade कसले बदल्यो भन्ने audit log।
+@mcq
+? When does a trigger run? ~ Trigger कहिले चल्छ?
++ Automatically on a data event ~ Data घटनामा आफैँ
+- Only when called with CALL ~ CALL गर्दा मात्र
+- Once a year ~ वर्षमा एक पटक
+! INSERT, UPDATE or DELETE fire it. ~ INSERT, UPDATE, DELETE ले चलाउँछ।
+? How is a procedure run in MySQL? ~ MySQL मा procedure कसरी चलाउने?
++ CALL name()
+- SELECT name
+- RUN name
+! CALL executes procedures. ~ CALL ले चलाउँछ।
+@qa
+? What is NEW in a trigger? ~ Trigger मा NEW के हो?
+! The row's new values.
+@task
+? Write a MySQL procedure that lists all courses. ~ सबै course देखाउने MySQL procedure लेख्नुहोस्।
+CREATE PROCEDURE list_courses() SELECT * FROM courses;
+CALL list_courses();
+@summary
+Procedures are called; triggers fire on their own.
+Procedure बोलाइन्छ; trigger आफैँ चल्छ।
+
+=== security
+# Database Security ~ Database सुरक्षा
+@intro
+Security controls who can see and change data, and protects it from attacks and loss.
+सुरक्षाले कसले data हेर्न र बदल्न पाउने तोक्छ र आक्रमण तथा नोक्सानीबाट जोगाउँछ।
+@why
+Leaked data harms real people and businesses.
+Data चुहिए मानिस र व्यवसायलाई क्षति हुन्छ।
+@life
+In an office, not everyone gets the key to the cash drawer.
+कार्यालयमा पैसाको घर्राको साँचो सबैलाई दिइँदैन।
+@pics
+🔑 :: Give only needed keys ~ चाहिने साँचो मात्र
+🛡️ :: Block attacks ~ आक्रमण रोक्ने
+💾 :: Keep backups ~ Backup राख्ने
+@visual flow
+Input from a user ~ User को input :: ' OR '1'='1
+Joined into SQL text ~ SQL मा सिधै जोडियो :: dangerous
+Parameterised query ~ Parameter प्रयोग :: input stays data, safe
+@points
+GRANT and REVOKE :: Give and take away permissions. ~ अनुमति दिने र फिर्ता लिने।
+Least privilege :: Each account gets only what it needs. ~ चाहिने अधिकार मात्र।
+SQL injection :: Input that changes the meaning of a query. ~ Input ले query को अर्थ बदल्ने आक्रमण।
+Prepared statements :: Send SQL and values separately. ~ SQL र value अलग पठाउने।
+Passwords :: Store only salted hashes, using bcrypt or Argon2. ~ Password होइन, hash राख्ने।
+Backups :: Take them regularly and test restoring. ~ नियमित backup र restore जाँच।
+@code sql
+CREATE USER 'reader'@'localhost' IDENTIFIED BY 'use-a-long-password';
+GRANT SELECT ON school.students TO 'reader'@'localhost';
+REVOKE SELECT ON school.students FROM 'reader'@'localhost';
+@lines
+1 :: Creates a MySQL account. ~ MySQL मा खाता बनाउँछ।
+2 :: It may only read one table. ~ एउटा table पढ्न मात्र पाउँछ।
+3 :: Takes the permission back. ~ अनुमति फिर्ता लिन्छ।
+@run
+These MySQL commands need an administrator account and print only a success message.
+यी MySQL command लाई administrator चाहिन्छ र सफलताको सन्देश मात्र देखिन्छ।
+@use
+A reporting tool gets a read-only account.
+Report हेर्ने tool लाई read-only खाता दिइन्छ।
+@mcq
+? Best defence against SQL injection? ~ SQL injection बाट उत्तम बचाउ?
++ Prepared statements
+- Longer table names ~ लामो table नाम
+- More indexes ~ धेरै index
+! Input can no longer become SQL. ~ Input SQL बन्न सक्दैन।
+? Which gives a permission? ~ अनुमति दिने?
++ GRANT
+- REVOKE
+- COMMIT
+! REVOKE removes it. ~ REVOKE ले हटाउँछ।
+@qa
+? How should passwords be stored? ~ Password कसरी राख्ने?
+! As salted hashes, never plain text. ~ Salt सहितको hash; सादा text होइन।
+@task
+? Let user "clerk" only add students. ~ "clerk" लाई विद्यार्थी थप्न मात्र दिनुहोस्।
+GRANT INSERT ON school.students TO 'clerk'@'localhost';
+@summary
+Least privilege, prepared statements and backups.
+न्यूनतम अधिकार, prepared statement र backup।
+
+=== project
+# Database Project: Library System ~ Project: पुस्तकालय System
+@intro
+Design a small library database: books, members and loans.
+सानो पुस्तकालय database design गर्नुहोस्: किताब, सदस्य र सापटी।
+@why
+One project uses keys, joins, constraints and queries together.
+एउटै project मा key, join, constraint र query सबै प्रयोग हुन्छ।
+@life
+The library register records who took which book and when.
+पुस्तकालयको रजिस्टरमा कसले कुन किताब कहिले लग्यो लेखिन्छ।
+@pics
+📚 :: Books ~ किताब
+🧑 :: Members ~ सदस्य
+📆 :: Loans ~ सापटी
+@visual table
+> Design ~ ढाँचा
+Table | Columns
+books | id, title
+members | id, name
+loans | id, book_id, member_id, loaned_on, returned_on
+@points
+Entities first :: Find the things you store. ~ पहिले के-के राख्ने पहिचान गर्ने।
+Relationships :: loans links books and members. ~ loans ले किताब र सदस्य जोड्छ।
+Open loan :: returned_on IS NULL means not yet returned. ~ NULL भए फिर्ता भएको छैन।
+Next steps :: Add authors, fines and indexes. ~ लेखक, जरिवाना र index थप्नुहोस्।
+@code sql
+CREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(60) NOT NULL);
+CREATE TABLE members (id INT PRIMARY KEY, name VARCHAR(40) NOT NULL);
+CREATE TABLE loans (
+  id INT PRIMARY KEY,
+  book_id INT,
+  member_id INT,
+  loaned_on DATE NOT NULL,
+  returned_on DATE,
+  FOREIGN KEY (book_id) REFERENCES books(id),
+  FOREIGN KEY (member_id) REFERENCES members(id)
+);
+INSERT INTO books VALUES (1,'Muna Madan'), (2,'SQL Basics');
+INSERT INTO members VALUES (1,'Sita'), (2,'Ram');
+INSERT INTO loans VALUES (1,1,1,'2026-12-01','2026-12-05'), (2,2,2,'2026-12-07',NULL);
+SELECT m.name, b.title, l.loaned_on
+FROM loans l
+JOIN members m ON m.id = l.member_id
+JOIN books b ON b.id = l.book_id
+WHERE l.returned_on IS NULL;
+@lines
+3-11 :: Each loan points to one book and one member. ~ हरेक सापटीले एक किताब र एक सदस्य देखाउँछ।
+15-19 :: Who still has a book? ~ कसले किताब फिर्ता गरेको छैन?
+@output
+name | title | loaned_on
+Ram | SQL Basics | 2026-12-07
+@run
+Sita returned her book, so only Ram's loan is listed.
+Sita ले फिर्ता गरिसकेकी हुनाले Ram को मात्र देखिन्छ।
+@use
+The same design serves video rentals or equipment lending.
+यही design सामान भाडामा दिने system मा पनि काम लाग्छ।
+@mcq
+? Which table links books and members? ~ किताब र सदस्य जोड्ने table?
++ loans
+- books
+- members
+! It holds both foreign keys. ~ यसमा दुवै foreign key छन्।
+? returned_on IS NULL means ~ यसको अर्थ?
++ Not returned yet ~ अझै फिर्ता छैन
+- Lost forever ~ सधैँका लागि हरायो
+- Returned today ~ आज फिर्ता
+! No return date exists. ~ फिर्ता मिति छैन।
+@qa
+? Why not put the member's name in loans? ~ loans मा सदस्यको नाम किन नराख्ने?
+! It would repeat data; keep it in members and join. ~ Data दोहोरिन्छ; members मा राखी join गर्ने।
+@task
+? Mark Ram's loan as returned. ~ Ram को किताब फिर्ता भएको लेख्नुहोस्।
+UPDATE loans SET returned_on = '2026-12-10' WHERE id = 2;
+@summary
+Model entities, link them with keys, then query.
+Entity चिन्ने, key ले जोड्ने, अनि query गर्ने।

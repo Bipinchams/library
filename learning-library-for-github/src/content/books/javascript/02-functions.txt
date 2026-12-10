@@ -1,0 +1,484 @@
+%part Functions and collections ~ Function र संग्रह
+
+=== functions
+# Functions ~ Function: दोहोर्‍याएर चलाउने काम
+@intro
+A function is a named block of code that takes inputs and can return a result.
+Function भनेको input लिएर नतिजा फिर्ता दिन सक्ने, नाम दिइएको code को टुक्रा हो।
+@why
+Write once, use many times; each function does one clear job.
+एक पटक लेखेर धेरै पटक प्रयोग; हरेक function को एउटा स्पष्ट काम।
+@life
+A mixer grinder: put in fruit, press the button, get juice.
+Mixer: फल हाल्ने, button थिच्ने, जुस पाउने।
+@pics
+🍎 :: Input (arguments) ~ Input
+⚙️ :: The function works ~ Function ले काम गर्छ
+🧃 :: Output (return) ~ नतिजा
+@visual chain
+add(2, 3) ~ बोलाउने
+a = 2, b = 3 ~ parameter मा value
+return 5 ~ नतिजा फिर्ता
+@points
+Declaration :: function add(a, b) { ... } can be called before its line. ~ लेखिएको line अघि पनि बोलाउन मिल्छ।
+Expression and arrow :: const f = (n) => n * 2; ~ छोटो रूप।
+Parameters and arguments :: Names in the definition; values in the call. ~ परिभाषामा नाम; बोलाउँदा value।
+Default parameter :: Used when an argument is missing. ~ argument नदिँदा प्रयोग।
+Rest ...nums :: Collects extra arguments into an array. ~ बाँकी argument array मा।
+Callback :: A function passed to another function. ~ अर्को function लाई दिइने function।
+No return :: The result is undefined. ~ return नभए undefined।
+@code javascript
+function add(a, b) {
+  return a + b;
+}
+const square = (n) => n * n;
+const greet = (name = 'friend') => `Hello, ${name}`;
+const sum = (...nums) => nums.reduce((t, n) => t + n, 0);
+function apply(fn, value) {
+  return fn(value);
+}
+console.log(add(2, 3), square(4));
+console.log(greet(), '|', greet('Hari'));
+console.log(sum(1, 2, 3, 4));
+console.log(apply(square, 5));
+@lines
+1-3 :: A function declaration with return. ~ return सहितको function।
+4 :: An arrow function returns the expression. ~ Arrow function ले सिधै फिर्ता दिन्छ।
+5 :: A default value and a template string. ~ default value र template string।
+6 :: Accepts any number of arguments. ~ जति पनि argument लिन्छ।
+13 :: square is passed as a callback. ~ square लाई callback बनाइएको।
+@output
+5 16
+Hello, friend | Hello, Hari
+10
+25
+@run
+Each call runs the function body and hands back a value.
+हरेक call ले function चलाई value फिर्ता दिन्छ।
+@use
+A "calculate total" function is reused on the cart, checkout and invoice.
+"जम्मा हिसाब" function cart, checkout र बिलमा पुनः प्रयोग हुन्छ।
+@mcq
+? What does a function without return give? ~ return नभए के पाइन्छ?
++ undefined
+- 0
+- null
+! JavaScript returns undefined. ~ undefined फिर्ता आउँछ।
+? Which is an arrow function? ~ Arrow function कुन?
++ (x) => x + 1
+- function -> x
+- x := x + 1
+! It uses =>. ~ => प्रयोग हुन्छ।
+@qa
+? What is a callback? ~ Callback के हो?
+! A function passed in to be called later. ~ पछि बोलाइनका लागि पठाइएको function।
+@task
+? Write a function that doubles a number. ~ संख्यालाई दोब्बर गर्ने function लेख्नुहोस्।
+const double = (n) => n * 2;
+console.log(double(8));
+@summary
+Functions take input, do one job and return a result.
+Function ले input लिन्छ, एउटा काम गर्छ र नतिजा दिन्छ।
+
+=== scope-closures
+# Scope, Hoisting and Closures ~ Scope, Hoisting र Closure
+@intro
+Scope decides where a name can be seen. A closure is a function that remembers the variables around it.
+Scope ले नाम कहाँसम्म देखिन्छ भनी तय गर्छ। Closure भनेको वरिपरिका variable सम्झिराख्ने function हो।
+@why
+Scope prevents name clashes; closures keep private state.
+Scope ले नाम ठोक्किन दिँदैन; closure ले निजी state राख्छ।
+@life
+What is said in your room stays there, but you remember it even after leaving.
+कोठाभित्रको कुरा कोठामै रहन्छ, तर बाहिर निस्केपछि पनि तपाईं सम्झनुहुन्छ।
+@pics
+🏠 :: Scope: which room ~ Scope: कुन कोठा
+🎒 :: Closure: carries memory ~ Closure: सम्झना बोक्छ
+🔒 :: Private value ~ निजी value
+@visual layers
+Global scope ~ सबैतिर :: visible everywhere
+Function scope ~ Function भित्र :: parameters and local variables
+Block scope ~ { } भित्र :: let and const
+@points
+Inner sees outer :: Not the other way round. ~ भित्रले बाहिर देख्छ, उल्टो होइन।
+Shadowing :: An inner name hides the outer one. ~ भित्रको नामले बाहिरको छोप्छ।
+Hoisting :: Function declarations and var are registered before code runs; var starts as undefined. ~ चल्नुअघि नै दर्ता हुन्छन्।
+Temporal dead zone :: let and const cannot be used before their line. ~ line अघि प्रयोग गर्न मिल्दैन।
+Closure use :: Counters, private data, event handlers. ~ गन्ती, निजी data, event handler।
+@code javascript
+let place = 'global';
+function show() {
+  let place = 'local';
+  console.log(place);
+}
+show();
+console.log(place);
+
+console.log(typeof later, later);
+var later = 1;
+
+function makeCounter() {
+  let n = 0;
+  return () => ++n;
+}
+const next = makeCounter();
+console.log(next(), next(), next());
+@lines
+1-7 :: The inner variable does not touch the outer one. ~ भित्रको variable ले बाहिरलाई छुँदैन।
+9-10 :: var is hoisted, so it exists but is undefined. ~ var hoist भएर undefined हुन्छ।
+12-15 :: The returned function keeps n alive. ~ फिर्ता भएको function ले n जोगाउँछ।
+17 :: Each call increases the same n. ~ हरेक call ले उही n बढाउँछ।
+@output
+local
+global
+undefined undefined
+1 2 3
+@run
+Nobody outside can reach n; only the returned function can.
+बाहिरबाट n छुन मिल्दैन; फिर्ता भएको function ले मात्र।
+@use
+A "like" button remembers its own count through a closure.
+"Like" button ले closure बाट आफ्नो गन्ती सम्झन्छ।
+@mcq
+? Where is a let inside { } visible? ~ { } भित्रको let कहाँ देखिन्छ?
++ Only inside that block ~ त्यही block भित्र
+- Everywhere ~ सबैतिर
+- Only outside ~ बाहिर मात्र
+! let is block scoped. ~ let block scope हो।
+? A closure ~ Closure ले के गर्छ?
++ Remembers outer variables ~ बाहिरका variable सम्झन्छ
+- Closes the browser ~ Browser बन्द गर्छ
+- Ends a loop ~ Loop रोक्छ
+! It keeps access after the outer function ends. ~ बाहिरको function सकिए पनि पहुँच रहन्छ।
+@qa
+? What is hoisting? ~ Hoisting के हो?
+! Declarations are set up before the code runs. ~ code चल्नुअघि घोषणा तयार हुनु।
+@task
+? Make a closure that remembers a greeting. ~ अभिवादन सम्झने closure बनाउनुहोस्।
+const greeter = (word) => (name) => `${word}, ${name}`;
+console.log(greeter('Namaste')('Ram'));
+@summary
+Scope limits visibility; closures remember.
+Scope ले देखिने सीमा तोक्छ; closure ले सम्झन्छ।
+
+=== arrays
+# Arrays ~ Array: क्रमबद्ध सूची
+@intro
+An array is an ordered list of values, numbered from 0.
+Array भनेको 0 बाट नम्बर दिइएको value हरूको क्रमबद्ध सूची हो।
+@why
+One variable can hold a whole list of items.
+एउटै variable मा पूरा सूची राख्न सकिन्छ।
+@life
+A numbered shopping list: item 0, item 1, item 2.
+नम्बर लेखिएको किनमेल सूची: 0, 1, 2।
+@pics
+🛒 :: A list of items ~ सामानको सूची
+0️⃣ :: Counting starts at 0 ~ गन्ती 0 बाट
+➕ :: Add and remove ~ थप्ने र हटाउने
+@visual boxes
+0 ~ salt
+1 ~ tea
+2 ~ milk
+3 ~ rice
+@points
+Access :: list[0] is the first; list.at(-1) is the last. ~ पहिलो र अन्तिम।
+End :: push adds, pop removes. ~ अन्त्यमा थप्ने-हटाउने।
+Start :: unshift adds, shift removes. ~ सुरुमा थप्ने-हटाउने।
+slice vs splice :: slice copies a part; splice changes the array itself. ~ slice ले copy; splice ले मूल बदल्छ।
+Search :: includes and indexOf. ~ खोज्ने।
+sort :: Compares as text unless you pass a function. ~ function नदिए text जस्तै दाँज्छ।
+@code javascript
+const list = ['tea', 'milk'];
+list.push('rice');
+list.unshift('salt');
+console.log(list.join(', '));
+console.log(list[0], list.at(-1), list.length);
+list.pop();
+list.shift();
+console.log(list.join(', '));
+console.log(list.indexOf('milk'), list.includes('oil'));
+const nums = [10, 1, 5];
+nums.sort((a, b) => a - b);
+console.log(nums.join(' '));
+@lines
+2-3 :: Add at the end and at the start. ~ अन्त्य र सुरुमा थप्ने।
+5 :: First item, last item and size. ~ पहिलो, अन्तिम र संख्या।
+6-7 :: Remove from both ends. ~ दुवै छेउबाट हटाउने।
+11 :: a - b sorts numbers upward. ~ a - b ले बढ्दो क्रम।
+@output
+salt, tea, milk, rice
+salt rice 4
+tea, milk
+1 false
+1 5 10
+@run
+The list grows to four items and shrinks back to two.
+सूची चार item पुगेर फेरि दुईमा झर्छ।
+@use
+Chat messages, cart items and search results are arrays.
+Chat सन्देश, cart का सामान र खोज नतिजा array हुन्।
+@mcq
+? The first index is ~ पहिलो index कति?
++ 0
+- 1
+- -1
+! Arrays count from zero. ~ 0 बाट गनिन्छ।
+? Which adds to the end? ~ अन्त्यमा थप्ने?
++ push
+- shift
+- pop
+! pop removes the last item. ~ pop ले अन्तिम हटाउँछ।
+@qa
+? Why pass a function to sort numbers? ~ संख्या sort गर्दा function किन?
+! The default sorts them as text. ~ नत्र text जस्तै मिलाउँछ।
+@task
+? Add "momo" to a food list and print its length. ~ खाना सूचीमा "momo" थपी लम्बाइ देखाउनुहोस्।
+const food = ['dal', 'bhat'];
+food.push('momo');
+console.log(food.length);
+@summary
+Arrays are ordered lists with handy add, remove and search methods.
+Array क्रमबद्ध सूची हो; थप्ने, हटाउने, खोज्ने method छन्।
+
+=== array-methods
+# map, filter, reduce and Friends ~ Array का शक्तिशाली Method
+@intro
+These methods take a function and work through an array for you.
+यी method ले function लिएर array भरि आफैँ काम गर्छन्।
+@why
+They say what you want in less code than a loop.
+Loop भन्दा थोरै code मा के चाहिन्छ भन्न सकिन्छ।
+@life
+From exam papers: keep the passed ones, add bonus marks, then total them.
+उत्तरपुस्तिकाबाट: पास भएका छान्ने, bonus थप्ने, जम्मा गर्ने।
+@pics
+🔍 :: filter: choose ~ filter: छान्ने
+🔄 :: map: change each ~ map: हरेक बदल्ने
+🧮 :: reduce: combine ~ reduce: एउटैमा जोड्ने
+@visual chain
+[45, 88, 72, 30]
+filter >= 40 :: 45, 88, 72
+map + 5 :: 50, 93, 77
+reduce sum :: one value
+@points
+forEach :: Runs code for each item; returns nothing. ~ केही फिर्ता दिँदैन।
+map :: New array of the same length. ~ उत्तिकै लम्बाइको नयाँ array।
+filter :: New array of the items that pass. ~ सर्त मिल्नेको नयाँ array।
+find and findIndex :: The first match, or its position. ~ पहिलो मिल्ने वा त्यसको स्थान।
+reduce :: Builds a single result from all items. ~ सबैबाट एउटा नतिजा।
+some and every :: Is any, or is every, item passing? ~ कुनै वा सबै?
+Chaining :: filter(...).map(...) reads like a sentence. ~ एकपछि अर्को जोड्न मिल्छ।
+@code javascript
+const marks = [45, 88, 72, 30];
+const passed = marks.filter((m) => m >= 40);
+const bonus = passed.map((m) => m + 5);
+const total = marks.reduce((sum, m) => sum + m, 0);
+console.log(passed.join(', '));
+console.log(bonus.join(', '));
+console.log(total, total / marks.length);
+console.log(marks.find((m) => m > 80));
+console.log(marks.some((m) => m < 40), marks.every((m) => m >= 40));
+@lines
+2 :: Keeps marks of 40 or more. ~ 40 वा बढी राख्छ।
+3 :: Adds 5 to each of them. ~ हरेकमा 5 थप्छ।
+4 :: sum starts at 0 and grows. ~ sum 0 बाट बढ्दै जान्छ।
+8-9 :: Questions about the list. ~ सूचीबारे प्रश्न।
+@output
+45, 88, 72
+50, 93, 77
+235 58.75
+88
+true false
+@run
+The original marks array is not changed.
+मूल marks array बदलिँदैन।
+@use
+Filtering products by price and mapping them to cards.
+मूल्यअनुसार सामान छानी card बनाउने।
+@mcq
+? Which keeps the same length? ~ उत्तिकै लम्बाइ राख्ने?
++ map
+- filter
+- find
+! One output per input. ~ हरेक input को एक output।
+? Which returns a single value from many? ~ धेरैबाट एउटा value दिने?
++ reduce
+- forEach
+- map
+! reduce accumulates. ~ reduce ले जम्मा गर्दै जान्छ।
+@qa
+? Difference between forEach and map? ~ forEach र map को फरक?
+! map returns a new array; forEach returns nothing. ~ map ले नयाँ array दिन्छ; forEach ले दिँदैन।
+@task
+? Get only the even numbers of [1, 2, 3, 4]. ~ [1, 2, 3, 4] का जोर संख्या निकाल्नुहोस्।
+console.log([1, 2, 3, 4].filter((n) => n % 2 === 0));
+@summary
+filter chooses, map transforms, reduce combines.
+filter ले छान्छ, map ले बदल्छ, reduce ले जोड्छ।
+
+=== strings-numbers
+# Strings, Numbers, Math and Dates ~ Text, संख्या र मिति
+@intro
+JavaScript has ready-made tools for text, numbers and dates.
+JavaScript मा text, संख्या र मितिका तयारी औजार छन्।
+@why
+Almost every app cleans text, rounds prices and shows dates.
+प्रायः हरेक app ले text सफा गर्छ, मूल्य round गर्छ र मिति देखाउँछ।
+@life
+Writing a form neatly: remove extra spaces, round money, note today's date.
+Form सफा लेख्ने: बढी खाली ठाउँ हटाउने, पैसा मिलाउने, मिति लेख्ने।
+@pics
+🔤 :: Text methods ~ Text का method
+🧮 :: Math ~ गणित
+📅 :: Dates ~ मिति
+@visual table
+> Handy tools ~ काम लाग्ने औजार
+Tool | Example result
+'abc'.toUpperCase() | ABC
+'a,b'.split(',') | two parts
+Math.floor(4.9) | 4
+Math.random() | 0 up to 1
+(3.14159).toFixed(2) | 3.14
+@points
+Strings never change :: Methods return new strings. ~ नयाँ string फिर्ता आउँछ।
+Template literals :: Backticks allow ${value} inside text. ~ text भित्र value।
+parseInt and Number :: parseInt reads leading digits; Number needs the whole text to be numeric. ~ फरक व्यवहार।
+NaN :: "Not a Number"; test with Number.isNaN. ~ संख्या नभएको नतिजा।
+Months :: In Date, January is 0 and December is 11. ~ महिना 0 बाट गनिन्छ।
+Date maths :: Subtracting dates gives milliseconds. ~ घटाउँदा millisecond आउँछ।
+@code javascript
+const clean = '  Namaste Nepal  '.trim();
+console.log(clean.toUpperCase(), clean.length);
+console.log(clean.slice(0, 7), clean.split(' ').join('-'));
+console.log(clean.replace('Nepal', 'Japan'));
+console.log((1234.567).toFixed(2), Math.round(4.5), Math.floor(4.9));
+console.log(Math.max(3, 9, 2), parseInt('42px', 10), Number.isNaN(Number('abc')));
+const exam = new Date(2026, 11, 6);
+console.log(exam.getFullYear(), exam.getMonth() + 1, exam.getDate());
+console.log(Math.round((new Date(2027, 0, 1) - exam) / 86400000));
+@lines
+1 :: Removes the outer spaces. ~ बाहिरका खाली ठाउँ हटाउँछ।
+3 :: A piece of the text, and a split-and-join. ~ टुक्रा निकाल्ने र जोड्ने।
+7 :: Month 11 means December. ~ महिना 11 = December।
+9 :: Days between two dates. ~ दुई मितिबीचका दिन।
+@output
+NAMASTE NEPAL 13
+Namaste Namaste-Nepal
+Namaste Japan
+1234.57 5 4
+9 42 true
+2026 12 6
+26
+@run
+There are 26 days from 6 December 2026 to 1 January 2027.
+6 December 2026 देखि 1 January 2027 सम्म 26 दिन छन्।
+@use
+Countdown timers and price tags use these methods.
+Countdown र मूल्य देखाउन यी method लाग्छन्।
+@mcq
+? What is Math.floor(7.9)? ~ Math.floor(7.9) कति?
++ 7
+- 8
+- 7.9
+! floor rounds down. ~ तलतिर round।
+? new Date(2026, 0, 1) is in ~ कुन महिना?
++ January
+- February
+- December
+! Month 0 is January. ~ 0 = January।
+@qa
+? How do you put a variable inside text? ~ Text भित्र variable कसरी राख्ने?
+! With backticks and ${name}. ~ Backtick र ${name} ले।
+@task
+? Print "nepal" with a capital first letter. ~ "nepal" को पहिलो अक्षर ठूलो बनाउनुहोस्।
+const word = 'nepal';
+console.log(word[0].toUpperCase() + word.slice(1));
+@summary
+Use string methods, Math and Date for everyday data.
+दैनिक data का लागि string method, Math र Date प्रयोग गर्नुहोस्।
+
+=== objects
+# Objects and this ~ Object र this
+@intro
+An object groups related values as key and value pairs. Functions inside it are methods.
+Object ले सम्बन्धित value लाई key र value को जोडीमा राख्छ। भित्रका function लाई method भनिन्छ।
+@why
+Real things have several properties that belong together.
+वास्तविक वस्तुका धेरै गुण सँगै रहन्छन्।
+@life
+An ID card: name, address and photo on one card.
+परिचयपत्र: नाम, ठेगाना र फोटो एउटै card मा।
+@pics
+🪪 :: One card, many details ~ एक card, धेरै विवरण
+🔑 :: Keys ~ Key
+👆 :: this = "this object" ~ this = "यही object"
+@visual table
+> student ~ object
+Key | Value
+name | 'Mina'
+marks | 67
+intro | a method
+@points
+Access :: student.name or student['name']. ~ dot वा bracket।
+Add and delete :: student.city = 'X'; delete student.city. ~ थप्ने र हटाउने।
+this :: In a method it means the object before the dot. Arrow functions do not get their own this. ~ dot अघिको object; arrow को आफ्नै this हुँदैन।
+Object.keys, values, entries :: Turn an object into arrays you can loop over. ~ array बनाई घुम्न।
+References :: const b = a shares one object. ~ दुवै नामले एउटै object।
+Copy :: { ...a } makes a shallow copy; structuredClone(a) a deep one. ~ माथिल्लो वा पूरै copy।
+@code javascript
+const student = {
+  name: 'Mina',
+  marks: 67,
+  intro() {
+    return `${this.name} scored ${this.marks}`;
+  },
+};
+console.log(student.intro());
+student.city = 'Kathmandu';
+console.log(Object.keys(student).join(', '));
+const same = student;
+same.marks = 90;
+console.log(student.marks);
+const copy = { ...student, name: 'Anu' };
+console.log(copy.name, student.name);
+for (const [key, value] of Object.entries({ a: 1, b: 2 })) console.log(key, value);
+@lines
+4-6 :: A method using this. ~ this प्रयोग गर्ने method।
+11-13 :: same and student are one object. ~ दुवै एउटै object।
+14 :: A copy with one value changed. ~ एक value फेरिएको copy।
+16 :: Loops over key and value pairs. ~ key र value घुम्छ।
+@output
+Mina scored 67
+name, marks, intro, city
+90
+Anu Mina
+a 1
+b 2
+@run
+Changing same.marks changes student.marks; changing the copy does not.
+same बदल्दा student बदलिन्छ; copy बदल्दा बदलिँदैन।
+@use
+A user, a product or a weather report is an object, usually received as JSON.
+प्रयोगकर्ता, सामान वा मौसम report object हुन्, प्रायः JSON बाट आउँछन्।
+@mcq
+? How do you read a key stored in a variable k? ~ Variable k को key कसरी पढ्ने?
++ obj[k]
+- obj.k
+- obj(k)
+! obj.k looks for a key literally named k. ~ obj.k ले "k" नामकै key खोज्छ।
+? In student.intro(), this is ~ this के हो?
++ student
+- window
+- intro
+! It is the object before the dot. ~ dot अघिको object।
+@qa
+? Why can editing b change a? ~ b बदल्दा a किन बदलियो?
+! Both names point to the same object. ~ दुवै नामले एउटै object देखाउँछन्।
+@task
+? Make a book object and print its title. ~ book object बनाई title देखाउनुहोस्।
+const book = { title: 'JavaScript', pages: 300 };
+console.log(book.title);
+@summary
+Objects keep related data and behaviour together.
+Object ले सम्बन्धित data र व्यवहार सँगै राख्छ।

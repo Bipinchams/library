@@ -1,0 +1,640 @@
+%part Colours, text and decoration ~ रङ, अक्षर र सजावट
+
+=== colors
+# Colours ~ रङ
+@intro
+CSS colours can be written as names, hex codes, rgb() or hsl().
+CSS मा रङ नाम, hex code, rgb() वा hsl() बाट लेख्न सकिन्छ।
+@why
+Colour guides the eye and shows meaning, such as red for an error.
+रङले आँखालाई बाटो देखाउँछ र अर्थ जनाउँछ, जस्तै error मा रातो।
+@life
+A paint shop gives every shade a code so you get exactly the same colour again.
+रङ पसलले हरेक shade लाई code दिन्छ ताकि फेरि ठ्याक्कै त्यही रङ पाइयोस्।
+@pics
+🔴 :: red
+🟢 :: green
+🔵 :: blue
+@visual table
+> Same teal, four ways ~ एउटै रङ, चार तरिका
+Way | Example
+name | teal
+hex | #008080
+rgb | rgb(0 128 128)
+hsl | hsl(180 100% 25%)
+@points
+hex :: #rrggbb: red, green and blue in base 16. ~ #rrggbb: रातो, हरियो, निलो (base 16)।
+alpha :: Transparency: rgb(0 0 0 / 50%) is half black. ~ पारदर्शिता: आधा कालो।
+hsl :: Hue, saturation, lightness; easy to make lighter shades. ~ Hue, saturation, lightness; हल्का रङ बनाउन सजिलो।
+contrast :: Text must stand out clearly from its background. ~ अक्षर background बाट प्रस्ट देखिनुपर्छ।
+@code html
+<style>
+  div { padding: 8px; margin: 4px 0; }
+  .a { background: tomato; }
+  .b { background: #2563eb; color: white; }
+  .c { background: rgb(22 163 74 / 40%); }
+  .d { background: hsl(45 100% 70%); }
+</style>
+<div class="a">name: tomato</div>
+<div class="b">hex: #2563eb</div>
+<div class="c">rgb with 40% alpha</div>
+<div class="d">hsl: warm yellow</div>
+@lines
+3 :: A named colour. ~ नाम भएको रङ।
+4 :: A hex colour with white text for contrast. ~ सेतो अक्षरसहित hex रङ।
+5 :: 40% opacity lets the page show through. ~ ४०% पारदर्शिताले पछाडिको देखिन्छ।
+6 :: Hue 45 is yellow-orange; lightness 70% makes it soft. ~ Hue 45 पहेँलो-सुन्तला; 70% ले हल्का बनाउँछ।
+@run
+Four coloured boxes appear: red, blue, pale green and soft yellow.
+रातो, निलो, फिक्का हरियो र हल्का पहेँलो चार box देखिन्छन्।
+@use
+Brands keep their colour codes in one place so every page matches.
+Brand हरूले सबै page मिलोस् भनेर रङको code एकै ठाउँमा राख्छन्।
+@mcq
+? What is #ff0000? ~ #ff0000 के हो?
++ Red
+- Blue
+- White
+! The first pair ff is full red, the others zero. ~ पहिलो जोडी ff पूरा रातो।
+? What does the last value in rgb(0 0 0 / 20%) control? ~ अन्तिम value ले के गर्छ?
++ Transparency
+- Size
+- Brightness of red
+! It is the alpha channel. ~ यो alpha हो।
+@qa
+? Why is contrast important? ~ Contrast किन महत्त्वपूर्ण?
+! So everyone, including people with weak sight, can read. ~ कमजोर दृष्टि भएका सहित सबैले पढ्न सकून्।
+@task
+? Make a box with a dark blue background and white text. ~ गाढा निलो box र सेतो अक्षर बनाउनुहोस्।
+<div style="background: #1e3a8a; color: white; padding: 10px;">Hello</div>
+@summary
+Use names, hex, rgb or hsl, and keep good contrast.
+नाम, hex, rgb वा hsl प्रयोग गर्नुहोस् र contrast राम्रो राख्नुहोस्।
+
+=== units
+# Units and Sizes ~ Unit र आकार
+@intro
+Sizes need units. px is fixed; em, rem, % and vw change with something else.
+आकारलाई unit चाहिन्छ। px स्थिर हुन्छ; em, rem, % र vw अरू कुरासँग बदलिन्छन्।
+@why
+Flexible units make pages work on phones, laptops and for users who enlarge text.
+लचिलो unit ले phone, laptop र अक्षर ठूलो बनाउने user का लागि page मिलाउँछ।
+@life
+"Two steps" depends on who walks; "two metres" never changes.
+"दुई पाइला" हिँड्ने मान्छेमा भर पर्छ; "दुई मिटर" कहिल्यै बदलिँदैन।
+@pics
+📏 :: px: fixed ~ px: स्थिर
+🔤 :: rem: follows text size ~ rem: अक्षरको आकार अनुसार
+🖥️ :: vw, vh: follow the window ~ vw, vh: window अनुसार
+@visual table
+Unit | Relative to | Common use
+px | one CSS pixel | borders, small details
+rem | root font size (usually 16px) | text and spacing
+em | this element's font size | padding that grows with text
+% | the parent | widths
+vw / vh | 1% of the window width / height | large sections
+ch | width of the 0 character | line length
+@points
+rem :: 1rem is usually 16px and respects user settings. ~ 1rem प्रायः 16px हुन्छ र user setting मान्छ।
+calc() :: Mixes units, such as calc(100% - 2rem). ~ Unit मिसाउँछ।
+clamp() :: clamp(min, preferred, max) keeps a size in range. ~ आकार सीमाभित्र राख्छ।
+zero :: 0 needs no unit. ~ 0 लाई unit चाहिँदैन।
+@code html
+<style>
+  html { font-size: 16px; }
+  .rem { font-size: 1.5rem; }
+  .half { width: 50%; background: #ddd6fe; }
+  .calc { width: calc(100% - 80px); background: #bbf7d0; }
+  .clamp { font-size: clamp(1rem, 5vw, 2rem); }
+</style>
+<p class="rem">1.5rem = 24px</p>
+<div class="half">50% of the parent</div>
+<div class="calc">100% minus 80px</div>
+<p class="clamp">This text grows with the window.</p>
+@lines
+3 :: 1.5 times the root size. ~ Root आकारको १.५ गुणा।
+4 :: Half of the parent width. ~ Parent को आधा चौडाइ।
+5 :: A percentage and pixels combined. ~ प्रतिशत र pixel मिसाइएको।
+6 :: Never smaller than 1rem and never larger than 2rem. ~ 1rem भन्दा सानो र 2rem भन्दा ठूलो हुँदैन।
+@run
+You see larger text, a half-width bar, a nearly full bar and a line whose size follows the window.
+ठूलो अक्षर, आधा चौडाइको पट्टी, झन्डै पूरा पट्टी र window अनुसार बदलिने line देखिन्छ।
+@use
+Responsive sites size headings with clamp() so they fit every screen.
+Responsive site ले हरेक screen मा मिल्न heading लाई clamp() ले आकार दिन्छन्।
+@mcq
+? Which unit follows the root font size? ~ Root font अनुसार हुने unit?
++ rem
+- px
+- vh
+! rem means "root em". ~ rem भनेको root em।
+? What is 50vw? ~ 50vw भनेको?
++ Half the window width
+- 50 pixels
+- Half the parent
+! vw is percent of the viewport width. ~ vw viewport चौडाइको प्रतिशत हो।
+@qa
+? Why prefer rem for text? ~ अक्षरमा rem किन?
+! It grows when the user increases the browser font size. ~ User ले browser font ठूलो गर्दा बढ्छ।
+@task
+? Make a box 80% wide but at most 400px. ~ ८०% चौडा तर बढीमा 400px को box बनाउनुहोस्।
+<div style="width: 80%; max-width: 400px; background: #fde68a; padding: 8px;">Box</div>
+@summary
+Use rem for text, % for widths, and clamp() or calc() when values must adapt.
+अक्षरमा rem, चौडाइमा %, र अनुकूलनका लागि clamp() वा calc() प्रयोग गर्नुहोस्।
+
+=== text
+# Text Styling ~ अक्षर सजावट
+@intro
+CSS controls how text is aligned, spaced, decorated and made bold or italic.
+CSS ले अक्षरको मिलान, ठाउँ, सजावट र bold वा italic नियन्त्रण गर्छ।
+@why
+Most of a web page is text. If it is hard to read, people leave.
+Web page को धेरैजसो भाग अक्षर हो। पढ्न गाह्रो भए मानिस छोड्छन्।
+@life
+A good textbook has clear headings, space between lines and short rows.
+राम्रो पाठ्यपुस्तकमा प्रस्ट शीर्षक, line बीच ठाउँ र छोटा लहर हुन्छन्।
+@pics
+📖 :: readable text ~ पढ्न सजिलो
+↔️ :: alignment ~ मिलान
+🅱️ :: weight ~ मोटाइ
+@visual table
+Property | Example | Effect
+text-align | center | left, right, center, justify
+line-height | 1.6 | space between lines
+letter-spacing | 0.05em | space between letters
+text-transform | capitalize | changes letter case
+text-decoration | underline wavy | lines on text
+font-weight | 700 | bold
+text-overflow | ellipsis | shows ... when cut
+@points
+line-height :: About 1.5 is comfortable for paragraphs. ~ Paragraph मा करिब 1.5 आरामदायी।
+line length :: 45 to 75 characters is easy to read: max-width: 65ch. ~ ४५ देखि ७५ अक्षर सजिलो।
+ellipsis :: Needs overflow: hidden and white-space: nowrap. ~ overflow: hidden र nowrap चाहिन्छ।
+text-shadow :: Adds a shadow behind letters. ~ अक्षरपछाडि छायाँ।
+@code html
+<style>
+  h2 { text-align: center; text-shadow: 2px 2px 0 #fbcfe8; }
+  p { line-height: 1.7; max-width: 45ch; }
+  .up { text-transform: uppercase; letter-spacing: 0.1em; }
+  .cut { width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+<h2>Reading comfort</h2>
+<p>Good spacing between lines and a short line length help the eyes move easily.</p>
+<p class="up">breaking news</p>
+<p class="cut">This sentence is far too long for its small box.</p>
+@lines
+2 :: Centres the heading and gives it a pink shadow. ~ Heading बीचमा राखी गुलाबी छायाँ दिन्छ।
+3 :: Open line spacing and a limited width. ~ खुला line spacing र सीमित चौडाइ।
+4 :: Shows capitals with extra space between letters. ~ ठूला अक्षर र थप ठाउँ।
+5 :: Cuts long text and shows three dots. ~ लामो text काटेर तीन थोप्ला देखाउँछ।
+@run
+A centred heading, a comfortable paragraph, spaced capitals and a line ending in dots.
+बीचको heading, आरामदायी paragraph, फाटेका ठूला अक्षर र थोप्लामा टुङ्गिने line देखिन्छ।
+@use
+News cards cut long titles with an ellipsis.
+समाचार card ले लामो शीर्षक ellipsis ले काट्छन्।
+@mcq
+? Which sets space between lines? ~ Line बीचको ठाउँ मिलाउने?
++ line-height
+- letter-spacing
+- text-indent
+! letter-spacing is between letters. ~ letter-spacing अक्षर बीचको हो।
+? Which makes text bold? ~ Bold बनाउने?
++ font-weight: 700
+- font-style: italic
+- text-align: bold
+! Weight controls thickness. ~ Weight ले मोटाइ तय गर्छ।
+@qa
+? Why limit line length? ~ Line को लम्बाइ किन सीमित?
+! Very long lines make it hard to find the next line. ~ धेरै लामो line मा अर्को line भेट्न गाह्रो हुन्छ।
+@task
+? Centre a paragraph and make it italic. ~ Paragraph बीचमा राखी italic बनाउनुहोस्।
+<p style="text-align: center; font-style: italic;">Namaste</p>
+@summary
+Alignment, line height, length and weight make text readable.
+मिलान, line height, लम्बाइ र weight ले अक्षर पढ्न सजिलो बनाउँछन्।
+
+=== fonts
+# Fonts ~ अक्षरको शैली (font)
+@intro
+font-family chooses the typeface. You list a favourite and fallbacks in case it is missing.
+font-family ले अक्षरको शैली रोज्छ। मन परेको font र नभेटिए प्रयोग हुने विकल्प लेखिन्छ।
+@why
+Fonts give a site its personality and affect how easy it is to read, including Nepali and Japanese.
+Font ले site को व्यक्तित्व दिन्छ र नेपाली, जापानी सहित पढ्न सजिलोपनमा असर गर्छ।
+@life
+Wedding cards use fancy writing; road signs use plain, clear letters.
+विवाह कार्डमा सजिला घुमाउरा अक्षर हुन्छन्; सडकका board मा सादा प्रस्ट अक्षर।
+@pics
+✒️ :: serif: small feet ~ serif: अक्षरमा सानो खुट्टा
+🔠 :: sans-serif: no feet ~ sans-serif: खुट्टा बिना
+⌨️ :: monospace: for code ~ monospace: code का लागि
+@visual flow
+Preferred font ~ पहिलो रोजाइ :: "Inter"
+Fallback ~ विकल्प :: Arial
+Generic family ~ सामान्य family :: sans-serif
+@points
+quotes :: Names with spaces need quotes. ~ Space भएको नाममा quote चाहिन्छ।
+@font-face :: Loads your own font file. ~ आफ्नै font file load गर्छ।
+web fonts :: Services such as Google Fonts give a link to add in head. ~ Google Fonts ले head मा राख्ने link दिन्छ।
+font shorthand :: font: italic 700 18px/1.5 serif; ~ धेरै कुरा एकै line मा।
+@code html
+<style>
+  @font-face {
+    font-family: "MyFont";
+    src: local("Georgia");
+  }
+  .a { font-family: "MyFont", serif; }
+  .b { font-family: Arial, Helvetica, sans-serif; }
+  .c { font-family: Consolas, monospace; }
+  .d { font: italic 700 20px/1.4 serif; }
+</style>
+<p class="a">My own font name (serif)</p>
+<p class="b">Clean sans-serif — नमस्ते</p>
+<p class="c">let total = 10;</p>
+<p class="d">Short form of font settings</p>
+@lines
+2-5 :: Defines a font name. A real site would use src: url("font.woff2"). ~ Font को नाम बनाउँछ। वास्तविक site मा src: url("font.woff2") हुन्छ।
+6-8 :: Each stack ends with a generic family. ~ हरेक सूची सामान्य family मा टुङ्गिन्छ।
+9 :: Style, weight, size/line-height and family. ~ Style, weight, आकार/line-height र family।
+@run
+Four paragraphs show a serif, a sans-serif, a code font and an italic bold line.
+Serif, sans-serif, code font र italic bold गरी चार paragraph देखिन्छन्।
+@use
+Sites serve .woff2 files because they are small and load fast.
+Site ले सानो र छिटो हुने भएकाले .woff2 file पठाउँछन्।
+@mcq
+? Why add a generic family at the end? ~ अन्त्यमा generic family किन?
++ So some suitable font is always used
+- To make text bigger
+- It is only decoration
+! It is the last fallback. ~ यो अन्तिम विकल्प हो।
+? Which rule loads a custom font? ~ आफ्नै font load गर्ने?
++ @font-face
+- @media
+- font-color
+! @font-face names a font and its file. ~ @font-face ले नाम र file दिन्छ।
+@qa
+? Which font type suits code and why? ~ Code मा कुन font र किन?
+! Monospace, because every character has the same width. ~ Monospace, किनकि हरेक अक्षरको चौडाइ बराबर हुन्छ।
+@task
+? Give the body an Arial stack. ~ body मा Arial सूची राख्नुहोस्।
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; }
+</style>
+<p>Text</p>
+@summary
+Give font-family a list ending with a generic family; use @font-face for your own fonts.
+font-family मा generic मा टुङ्गिने सूची दिनुहोस्; आफ्नै font का लागि @font-face।
+
+=== backgrounds
+# Backgrounds and Gradients ~ Background र gradient
+@intro
+An element can have a background colour, an image or a gradient, which is a smooth change between colours.
+Element मा background रङ, तस्बिर वा gradient (रङ बिस्तारै बदलिने) राख्न सकिन्छ।
+@why
+Backgrounds separate sections and set the mood without extra HTML.
+Background ले थप HTML बिना भाग छुट्याउँछ र वातावरण बनाउँछ।
+@life
+Wallpaper behind pictures on a wall, or the sky changing colour at sunset.
+पर्खालको wallpaper, वा साँझ रङ बदल्ने आकाश।
+@pics
+🌅 :: gradient
+🖼️ :: image
+🔁 :: repeat ~ दोहोरिने
+@visual table
+Property | Values
+background-color | any colour
+background-image | url(...) or a gradient
+background-size | cover, contain, or a length
+background-position | center, top right
+background-repeat | no-repeat, repeat-x
+@points
+cover :: Fills the whole box, cropping if needed. ~ पूरा box भर्छ, चाहिए काट्छ।
+contain :: Shows the whole image inside the box. ~ पूरा तस्बिर box भित्र देखाउँछ।
+linear-gradient :: Colours change along a straight line. ~ सिधा दिशामा रङ बदलिन्छ।
+radial-gradient :: Colours spread from a centre. ~ बीचबाट रङ फैलिन्छ।
+@code html
+<style>
+  div { height: 70px; margin: 6px; border-radius: 8px; }
+  .a { background: linear-gradient(90deg, #6366f1, #ec4899); }
+  .b { background: radial-gradient(circle, #fde047, #ea580c); }
+  .c {
+    background-color: #e2e8f0;
+    background-image: repeating-linear-gradient(45deg, #94a3b8 0 8px, transparent 8px 16px);
+  }
+</style>
+<div class="a"></div>
+<div class="b"></div>
+<div class="c"></div>
+@lines
+3 :: A left-to-right gradient. ~ बायाँबाट दायाँ gradient।
+4 :: A round gradient like a sun. ~ सूर्य जस्तो गोलो gradient।
+5-8 :: A colour with a striped pattern on top. ~ रङ माथि धर्के नमुना।
+@run
+You see a purple to pink bar, a glowing circle effect and a striped bar.
+बैजनी देखि गुलाबी पट्टी, चम्किलो गोलो र धर्के पट्टी देखिन्छ।
+@use
+Landing pages use gradients behind headings instead of heavy image files.
+Landing page ले भारी तस्बिरको सट्टा heading पछाडि gradient राख्छन्।
+@mcq
+? Which size value fills the box completely? ~ Box पूरै भर्ने value?
++ cover
+- contain
+- auto
+! cover may crop the image. ~ cover ले तस्बिर काट्न सक्छ।
+? What is a gradient? ~ Gradient के हो?
++ A smooth change between colours
+- A kind of font
+- A border style
+! CSS draws it without an image file. ~ CSS ले तस्बिर file बिनै कोर्छ।
+@qa
+? Why set a background colour with a background image? ~ तस्बिरसँगै रङ किन?
+! The colour shows while the image loads or if it fails. ~ तस्बिर load हुँदा वा नआउँदा रङ देखिन्छ।
+@task
+? Make a green to blue top-to-bottom gradient. ~ माथिबाट तल हरियोदेखि निलो gradient बनाउनुहोस्।
+<div style="height: 80px; background: linear-gradient(green, blue);"></div>
+@summary
+Use colours, images and gradients, and control size, position and repeat.
+रङ, तस्बिर, gradient प्रयोग गरी आकार, स्थान र दोहोरिने मिलाउनुहोस्।
+
+=== borders
+# Borders, Rounded Corners and Shadows ~ Border, गोलो कुना र छायाँ
+@intro
+border draws a line around an element, border-radius rounds its corners and box-shadow adds depth.
+border ले element वरिपरि रेखा कोर्छ, border-radius ले कुना गोलो र box-shadow ले गहिराइ दिन्छ।
+@why
+They show where one thing ends and what can be clicked.
+यसले एउटा कुरा कहाँ सकिन्छ र के click गर्न मिल्छ भनी देखाउँछ।
+@life
+A framed photo on a table casts a small shadow.
+Table मा राखेको frame भएको photo को सानो छायाँ पर्छ।
+@pics
+🖼️ :: border: frame ~ border: frame
+⭕ :: radius: round ~ radius: गोलो
+🌑 :: shadow ~ छायाँ
+@visual table
+Property | Example
+border | 2px solid #334155
+border-style | solid, dashed, dotted
+border-radius | 8px or 50%
+box-shadow | x y blur spread colour
+outline | line outside the border; takes no space
+@points
+shorthand :: border: width style colour. ~ border: चौडाइ, style, रङ।
+circle :: border-radius: 50% on a square makes a circle. ~ वर्गमा 50% ले गोलो बन्छ।
+inset :: An inset shadow goes inside the box. ~ inset ले भित्री छायाँ बनाउँछ।
+outline :: Do not remove it unless you give another focus style. ~ अर्को focus style नदिई नहटाउनुहोस्।
+@code html
+<style>
+  div { width: 120px; padding: 14px; margin: 12px; text-align: center; }
+  .a { border: 3px dashed #7c3aed; }
+  .b { border-radius: 16px; box-shadow: 0 8px 20px rgb(0 0 0 / 25%); }
+  .c { width: 70px; height: 70px; border-radius: 50%; background: #f97316; }
+</style>
+<div class="a">dashed</div>
+<div class="b">card</div>
+<div class="c"></div>
+@lines
+3 :: A dashed purple border. ~ धर्के बैजनी border।
+4 :: Rounded corners with a soft shadow below. ~ गोलो कुना र तलतिर नरम छायाँ।
+5 :: A square with 50% radius becomes a circle. ~ वर्ग 50% radius ले गोलो हुन्छ।
+@run
+A dashed box, a floating card and an orange circle appear.
+धर्के box, तैरिए जस्तो card र सुन्तला गोलो देखिन्छ।
+@use
+Profile photos are often made round with border-radius: 50%.
+Profile photo प्रायः border-radius: 50% ले गोलो बनाइन्छ।
+@mcq
+? Which makes a circle from a square? ~ वर्गलाई गोलो बनाउने?
++ border-radius: 50%
+- border: circle
+- box-shadow: round
+! 50% rounds each corner fully. ~ 50% ले हरेक कुना पूरा गोलो बनाउँछ।
+? In box-shadow: 0 8px 20px black, what is 20px? ~ 20px के हो?
++ Blur
+- Horizontal offset
+- Border width
+! Order is x, y, blur. ~ क्रम x, y, blur हो।
+@qa
+? What is the difference between border and outline? ~ border र outline को फरक?
+! A border takes space in layout; an outline does not. ~ Border ले ठाउँ लिन्छ; outline ले लिँदैन।
+@task
+? Make a card with a 1px border and 10px corners. ~ 1px border र 10px कुना भएको card बनाउनुहोस्।
+<div style="border: 1px solid #ccc; border-radius: 10px; padding: 12px;">Card</div>
+@summary
+border, border-radius and box-shadow shape the edges of elements.
+border, border-radius र box-shadow ले element का किनारा सजाउँछन्।
+
+=== lists-tables
+# Styling Links, Lists and Tables ~ Link, list र table सजावट
+@intro
+Browsers give links, lists and tables a plain default look that CSS can change.
+Browser ले link, list र table लाई सादा रूप दिन्छ, जसलाई CSS ले बदल्न सकिन्छ।
+@why
+Menus are lists of links, and data is shown in tables, so you style them often.
+Menu link को list हो र data table मा देखाइन्छ, त्यसैले यिनलाई बारम्बार सजाइन्छ।
+@life
+A restaurant menu is a neat list; a timetable is a table with clear lines.
+Restaurant को menu मिलेको list हो; समय तालिका प्रस्ट रेखा भएको table हो।
+@pics
+🔗 :: links
+📋 :: lists
+🗓️ :: tables
+@visual table
+> Link states, written in this order ~ Link को अवस्था, यही क्रममा
+State | Meaning
+:link | not visited
+:visited | already opened
+:hover | pointer over it
+:active | being clicked
+@points
+list-style :: none removes the bullets. ~ none ले bullet हटाउँछ।
+border-collapse :: collapse joins the double lines of a table. ~ Table का दोहोरो रेखा जोड्छ।
+padding :: Gives table cells room. ~ Table cell मा ठाउँ दिन्छ।
+underline :: Keep links easy to recognise. ~ Link चिनिने बनाउनुहोस्।
+@code html
+<style>
+  ul { list-style: none; padding: 0; display: flex; gap: 12px; }
+  a { color: #6d28d9; text-underline-offset: 4px; }
+  a:hover { color: #db2777; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px; text-align: left; }
+  tbody tr:nth-child(even) { background: #f1f5f9; }
+</style>
+<ul><li><a href="#">Home</a></li><li><a href="#">Shop</a></li></ul>
+<table>
+  <thead><tr><th>Item</th><th>Price</th></tr></thead>
+  <tbody><tr><td>Tea</td><td>20</td></tr><tr><td>Momo</td><td>120</td></tr></tbody>
+</table>
+@lines
+2 :: A list without bullets, set side by side. ~ Bullet बिनाको छेउछेउमा list।
+3-4 :: Link colour and hover colour. ~ Link को रङ र hover रङ।
+5-6 :: One neat line between cells. ~ Cell बीच एउटै सफा रेखा।
+7 :: Every second row is shaded. ~ हरेक दोस्रो row छायादार।
+@run
+You see a horizontal menu and a neat table with a shaded row.
+तेर्सो menu र छायादार row भएको सफा table देखिन्छ।
+@use
+Admin dashboards show orders in striped tables.
+Admin dashboard ले order धर्के table मा देखाउँछन्।
+@mcq
+? Which removes list bullets? ~ Bullet हटाउने?
++ list-style: none
+- text-decoration: none
+- border: none
+! text-decoration is for underlines. ~ text-decoration underline का लागि हो।
+? Which joins table borders? ~ Table border जोड्ने?
++ border-collapse: collapse
+- border-spacing: join
+- display: single
+! collapse merges adjacent borders. ~ collapse ले छेउका border मिलाउँछ।
+@qa
+? Why keep links visibly different? ~ Link फरक किन देखाउने?
+! So users know what they can click. ~ के click हुन्छ भनी थाहा पाउन।
+@task
+? Remove the underline from menu links. ~ Menu link को underline हटाउनुहोस्।
+<style>
+  nav a { text-decoration: none; }
+</style>
+<nav><a href="#">Home</a></nav>
+@summary
+Style link states, list markers and table borders for clear menus and data.
+प्रस्ट menu र data का लागि link, list र table सजाउनुहोस्।
+
+=== forms-style
+# Styling Forms and Buttons ~ Form र button सजावट
+@intro
+Inputs and buttons can be given size, colour, spacing and clear focus and disabled states.
+Input र button लाई आकार, रङ, ठाउँ र प्रस्ट focus, disabled अवस्था दिन सकिन्छ।
+@why
+Forms are where users sign up and pay. A confusing form loses people.
+Form मा user दर्ता गर्छन् र पैसा तिर्छन्। अलमल्याउने form ले user गुमाउँछ।
+@life
+A good paper form has big boxes and shows where to write.
+राम्रो कागजको form मा ठूला कोठा हुन्छन् र कहाँ लेख्ने प्रस्ट हुन्छ।
+@pics
+📝 :: form
+🔘 :: button
+🚫 :: disabled
+@visual flow
+Normal ~ सामान्य
+Focus ~ रोजिएको :: :focus-visible
+Valid or invalid ~ ठीक वा गलत :: :user-invalid
+Disabled ~ बन्द :: :disabled
+@points
+font: inherit :: Makes inputs use the page font. ~ Input लाई page को font दिन्छ।
+padding :: At least about 44px tall buttons are easy to tap. ~ करिब 44px अग्लो button थिच्न सजिलो।
+accent-color :: Colours checkboxes and radio buttons. ~ Checkbox, radio को रङ।
+cursor :: pointer shows that something can be clicked. ~ pointer ले click हुने जनाउँछ।
+@code html
+<style>
+  input, button { font: inherit; padding: 10px; border-radius: 8px; }
+  input { border: 2px solid #cbd5e1; display: block; margin-bottom: 8px; }
+  input:focus-visible { outline: 3px solid #a78bfa; border-color: #7c3aed; }
+  button { background: #7c3aed; color: white; border: 0; cursor: pointer; }
+  button:disabled { background: #94a3b8; cursor: not-allowed; }
+  input[type="checkbox"] { display: inline; accent-color: #16a34a; }
+</style>
+<input placeholder="Your name">
+<label><input type="checkbox" checked> Agree</label><br>
+<button>Send</button> <button disabled>Wait</button>
+@lines
+2 :: Same font and comfortable space for both. ~ दुवैमा एउटै font र आरामदायी ठाउँ।
+4 :: A clear ring when the field is selected. ~ Field रोजिँदा प्रस्ट घेरा।
+5-6 :: Active and disabled buttons look different. ~ चल्ने र बन्द button फरक देखिन्छन्।
+7 :: A green checkbox. ~ हरियो checkbox।
+@run
+A styled text box, a green tick box, a purple button and a grey disabled button.
+सजिएको text box, हरियो tick, बैजनी button र खैरो बन्द button।
+@use
+Payment pages disable the button after one click to avoid double payment.
+Payment page ले दोहोरो भुक्तानी रोक्न एक click पछि button बन्द गर्छ।
+@mcq
+? Which styles a button that cannot be used? ~ प्रयोग गर्न नमिल्ने button?
++ button:disabled
+- button:hover
+- button:off
+! :disabled matches the disabled attribute. ~ :disabled ले disabled attribute मिलाउँछ।
+? Which colours a checkbox? ~ Checkbox रङ्ग्याउने?
++ accent-color
+- text-color
+- fill-box
+! accent-color is made for form controls. ~ यो form control का लागि हो।
+@qa
+? Why must focus be visible? ~ Focus किन देखिनुपर्छ?
+! Keyboard users need to know which field is active. ~ Keyboard user ले कुन field मा छु भनी थाहा पाउन।
+@task
+? Make a full-width button. ~ पूरा चौडाइको button बनाउनुहोस्।
+<button style="width: 100%; padding: 12px;">Continue</button>
+@summary
+Give forms space, readable text and clear focus and disabled states.
+Form लाई ठाउँ, पढिने अक्षर र प्रस्ट focus, disabled अवस्था दिनुहोस्।
+
+=== images
+# Images and object-fit ~ तस्बिर र object-fit
+@intro
+CSS controls image size so pictures fit their space without stretching.
+CSS ले तस्बिर नतन्की ठाउँमा मिल्ने गरी आकार नियन्त्रण गर्छ।
+@why
+A large photo can break a phone layout or look squashed.
+ठूलो photo ले phone को layout बिगार्न वा थिचिएको देखिन सक्छ।
+@life
+Putting a photo in a frame: you can trim the edges or leave white space.
+Frame मा photo राख्दा किनारा काट्न वा खाली ठाउँ छोड्न सकिन्छ।
+@pics
+🏞️ :: photo
+✂️ :: cover: crop ~ cover: काट्ने
+📦 :: contain: fit inside ~ contain: भित्र अटाउने
+@visual boxes
+fill ~ तन्काउने (default) :: stretched
+cover ~ भर्ने :: cropped
+contain ~ अटाउने :: gaps
+@points
+max-width: 100% :: Stops images from overflowing. ~ तस्बिर बाहिर जान दिँदैन।
+height: auto :: Keeps the shape. ~ अनुपात कायम राख्छ।
+aspect-ratio :: Reserves a shape such as 16 / 9. ~ 16 / 9 जस्तो आकार राख्छ।
+object-position :: Chooses which part stays when cropped. ~ काट्दा कुन भाग राख्ने।
+@code html
+<style>
+  img { width: 110px; height: 110px; margin: 6px; border: 2px solid #334155; }
+  .cover { object-fit: cover; }
+  .contain { object-fit: contain; }
+</style>
+<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100'><rect width='200' height='100' fill='%23fbbf24'/><circle cx='100' cy='50' r='40' fill='%23dc2626'/></svg>" alt="stretched">
+<img class="cover" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100'><rect width='200' height='100' fill='%23fbbf24'/><circle cx='100' cy='50' r='40' fill='%23dc2626'/></svg>" alt="cropped">
+<img class="contain" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='100'><rect width='200' height='100' fill='%23fbbf24'/><circle cx='100' cy='50' r='40' fill='%23dc2626'/></svg>" alt="contained">
+@lines
+2 :: Every image gets a square box. ~ हरेक तस्बिरलाई वर्ग box।
+3 :: Fill the square and crop the sides. ~ वर्ग भरी छेउ काट्ने।
+4 :: Show the whole picture with gaps. ~ खाली ठाउँसहित पूरा तस्बिर।
+6 :: With no object-fit the circle is squashed. ~ object-fit नहुँदा गोलो थिचिन्छ।
+@run
+The same wide picture appears squashed, then cropped with the circle still round, then complete with empty space.
+उही चौडा तस्बिर पहिले थिचिएको, त्यसपछि काटिएको तर गोलो नै रहेको, अनि खाली ठाउँसहित पूरा देखिन्छ।
+@use
+Product grids use object-fit: cover so every card has equal pictures.
+Product grid ले हरेक card को तस्बिर बराबर बनाउन object-fit: cover प्रयोग गर्छ।
+@mcq
+? Which fills the box without stretching? ~ नतन्की box भर्ने?
++ object-fit: cover
+- object-fit: fill
+- width: 100vw
+! cover crops instead of stretching. ~ cover ले तन्काउँदैन, काट्छ।
+? Which stops an image from being wider than its parent? ~ Parent भन्दा चौडा हुन नदिने?
++ max-width: 100%
+- min-width: 100%
+- float: left
+! max-width sets the upper limit. ~ max-width ले माथिल्लो सीमा तोक्छ।
+@qa
+? What does height: auto do? ~ height: auto ले के गर्छ?
+! Keeps the image's proportion when width changes. ~ चौडाइ बदल्दा अनुपात कायम राख्छ।
+@task
+? Make images never overflow their container. ~ तस्बिर container बाहिर नजाने बनाउनुहोस्।
+<style>
+  img { max-width: 100%; height: auto; }
+</style>
+@summary
+Use max-width, height: auto and object-fit to fit pictures well.
+तस्बिर मिलाउन max-width, height: auto र object-fit प्रयोग गर्नुहोस्।

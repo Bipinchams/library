@@ -1,0 +1,463 @@
+%part JavaScript basics ~ JavaScript का आधार
+
+=== js-intro
+# Introduction to JavaScript ~ JavaScript को परिचय
+@intro
+JavaScript is the programming language that makes web pages react. It runs in every browser, and with Node.js on servers too.
+JavaScript वेब page लाई प्रतिक्रिया दिने बनाउने programming भाषा हो। यो हरेक browser मा चल्छ, र Node.js बाट server मा पनि।
+@why
+HTML gives structure and CSS gives style; JavaScript gives behaviour such as menus, form checks and live updates.
+HTML ले ढाँचा र CSS ले रूप दिन्छ; JavaScript ले menu, form जाँच र live update जस्तो व्यवहार दिन्छ।
+@life
+If a web page is a house, HTML is the walls, CSS is the paint and JavaScript is the electricity.
+Web page घर हो भने HTML भित्ता, CSS रङ र JavaScript बिजुली हो।
+@pics
+🧱 :: HTML: structure ~ HTML: ढाँचा
+🎨 :: CSS: style ~ CSS: सजावट
+⚡ :: JavaScript: action ~ JavaScript: चाल
+@visual chain
+You click ~ तपाईं click गर्नुहुन्छ
+JavaScript runs ~ JavaScript चल्छ
+The page changes ~ Page बदलिन्छ
+@points
+History :: Created by Brendan Eich in 1995; standardised as ECMAScript. ~ 1995 मा Brendan Eich ले बनाए; मानक ECMAScript।
+ES2015 (ES6) :: The big update that added let, const, classes and arrows; new versions arrive yearly. ~ ठूलो update; अहिले हरेक वर्ष नयाँ version।
+Not Java :: The names are similar, but they are different languages. ~ नाम मिल्छ, तर भाषा फरक।
+In HTML :: Write inside a script tag, or link a file with script src="app.js" defer. ~ script tag भित्र वा छुट्टै file।
+Console :: Press F12 in a browser to open it and try code. ~ F12 थिचेर code जाँच्नुहोस्।
+Tools :: VS Code to write, a browser to run, Node.js to run outside the browser. ~ लेख्न VS Code, चलाउन browser वा Node.js।
+@code javascript
+// This is a comment
+console.log('Namaste, JavaScript!');
+console.log(5 + 3);
+console.log('5 + 3 =', 5 + 3);
+@lines
+1 :: A comment explains code and is not run. ~ Comment चल्दैन; बुझाउन लेखिन्छ।
+2 :: console.log prints a message. ~ console.log ले सन्देश देखाउँछ।
+3 :: It prints the result of a calculation. ~ हिसाबको नतिजा देखाउँछ।
+4 :: A comma prints several values on one line. ~ Comma ले धेरै value एकै line मा।
+@output
+Namaste, JavaScript!
+8
+5 + 3 = 8
+@run
+The statements run from top to bottom, one after another.
+Statement माथिबाट तल क्रमशः चल्छन्।
+@use
+Search suggestions, maps and chat apps are all driven by JavaScript.
+खोज सुझाव, नक्सा र chat app सबै JavaScript ले चल्छन्।
+@mcq
+? What does JavaScript mainly add to a page? ~ JavaScript ले page मा मुख्य के थप्छ?
++ Behaviour ~ व्यवहार
+- Electricity ~ बिजुली
+- Only colours ~ रङ मात्र
+! It makes pages react. ~ यसले page लाई प्रतिक्रिया दिने बनाउँछ।
+? Which prints a message? ~ सन्देश देखाउने?
++ console.log()
+- print.screen()
+- echo()
+! console.log writes to the console. ~ console मा लेख्छ।
+@qa
+? Name two places where JavaScript runs. ~ JavaScript चल्ने दुई ठाउँ?
+! In browsers and on servers with Node.js. ~ Browser र Node.js भएको server।
+@task
+? Print your name and your city on two lines. ~ आफ्नो नाम र सहर दुई line मा देखाउनुहोस्।
+console.log('Bipin');
+console.log('Saitama');
+@summary
+JavaScript adds behaviour to web pages and runs in browsers and Node.js.
+JavaScript ले web page मा व्यवहार थप्छ; browser र Node.js मा चल्छ।
+
+=== variables
+# Variables: let, const and var ~ Variable: let, const र var
+@intro
+A variable is a named place to keep a value. Use const by default and let when the value must change.
+Variable भनेको value राख्ने नाम दिइएको ठाउँ हो। सामान्यतया const, र value बदल्नुपरे let प्रयोग गर्नुहोस्।
+@why
+Programs must remember things: a name, a score, a total.
+Program ले नाम, score, जम्मा जस्ता कुरा सम्झनुपर्छ।
+@life
+A labelled jar in the kitchen: the label is the name, what is inside is the value.
+भान्साको label टाँसिएको भाँडो: label नाम हो, भित्रको सामान value।
+@pics
+🫙 :: Jar = variable ~ भाँडो = variable
+🏷️ :: Label = name ~ Label = नाम
+🔁 :: let can change ~ let बदलिन्छ
+@visual table
+> Three keywords ~ तीन keyword
+Keyword | Reassign? | Scope
+const | no | block
+let | yes | block
+var | yes | function (old style)
+@points
+Declare and assign :: let x; creates it, x = 5; gives a value. ~ बनाउने र value दिने।
+Naming :: Letters, digits, _ and $; cannot start with a digit. ~ अंकबाट सुरु हुँदैन।
+camelCase :: The usual style: totalMarks, userName. ~ प्रचलित शैली।
+Case sensitive :: age and Age are different. ~ ठूलो-सानो अक्षर फरक।
+const objects :: The name cannot be reassigned, but the contents can change. ~ नाम बदलिँदैन, भित्रको कुरा बदलिन सक्छ।
+@code javascript
+const name = 'Sita';
+let age = 20;
+age = age + 1;
+console.log(name, age);
+
+const marks = [70, 80];
+marks.push(90);
+console.log(marks.length);
+@lines
+1 :: name is fixed. ~ name स्थिर छ।
+2-3 :: age is read and then changed. ~ age पढेर बदलिन्छ।
+6-7 :: A const array can still receive items. ~ const array मा पनि item थप्न मिल्छ।
+@output
+Sita 21
+3
+@run
+age becomes 21 and the array grows to three items.
+age 21 हुन्छ र array मा तीन item पुग्छन्।
+@use
+A shopping cart keeps the item count in a variable.
+Shopping cart ले सामानको संख्या variable मा राख्छ।
+@mcq
+? Which keyword should you use by default? ~ सामान्यतया कुन प्रयोग गर्ने?
++ const
+- var
+- name
+! It prevents accidental reassignment. ~ गल्तीले बदलिनबाट रोक्छ।
+? Which name is valid? ~ कुन नाम मान्य छ?
++ userName2
+- 2user
+- user-name
+! No leading digit and no hyphen. ~ अंकबाट सुरु र hyphen मिल्दैन।
+@qa
+? What happens if you reassign a const? ~ const बदल्दा के हुन्छ?
+! A TypeError is thrown. ~ TypeError आउँछ।
+@task
+? Keep a score of 0, add 10, then print it. ~ score 0 राखी 10 थपेर देखाउनुहोस्।
+let score = 0;
+score = score + 10;
+console.log(score);
+@summary
+const for fixed names, let for changing ones; avoid var.
+स्थिरका लागि const, बदलिनेका लागि let; var नचलाउनुहोस्।
+
+=== data-types
+# Data Types and Conversion ~ Data Type र रूपान्तरण
+@intro
+Every value has a type: string, number, boolean, undefined, null, bigint, symbol or object.
+हरेक value को type हुन्छ: string, number, boolean, undefined, null, bigint, symbol वा object।
+@why
+The type decides what an operation does: adding numbers differs from joining text.
+Type ले नतिजा तय गर्छ: संख्या जोड्नु र text जोड्नु फरक हो।
+@life
+Water, rice and coins are all things, but you measure each differently.
+पानी, चामल र पैसा सबै वस्तु हुन्, तर नाप्ने तरिका फरक।
+@pics
+🔤 :: String: text ~ String: text
+🔢 :: Number ~ संख्या
+✅ :: Boolean: true or false ~ Boolean: साँचो वा झूटो
+@visual tree
+Value ~ Value
+  Primitive ~ आधारभूत
+    string, number, boolean ~ text, संख्या, साँचो-झूटो
+    undefined, null ~ खाली अवस्थाहरू
+    bigint, symbol ~ ठूलो संख्या, अनौठो चिनो
+  Object ~ Object
+    object, array, function ~ संग्रह र function
+@points
+typeof :: Tells the type of a value. ~ type बताउँछ।
+undefined vs null :: undefined = not given yet; null = deliberately empty. ~ undefined: दिइएको छैन; null: जानेर खाली।
+typeof null :: Returns "object", an old mistake kept for compatibility. ~ पुरानो गल्ती।
+Number() and String() :: Convert on purpose. ~ जानेर type बदल्ने।
+Coercion :: '25' + 5 joins text, because one side is a string. ~ एकातिर string भए जोडिन्छ।
+Falsy values :: false, 0, "", null, undefined, NaN (and 0n). Everything else is truthy. ~ यी बाहेक सबै truthy।
+@code javascript
+console.log(typeof 'Ram', typeof 42, typeof true);
+let x;
+console.log(x, typeof x);
+console.log(typeof null, typeof [1, 2]);
+console.log(Number('25') + 5, '25' + 5);
+console.log(String(99).length, Boolean(''), Boolean('0'));
+console.log(0.1 + 0.2);
+@lines
+1 :: Three primitive types. ~ तीन आधारभूत type।
+2-3 :: A variable without a value is undefined. ~ value नदिएको variable undefined।
+4 :: null and arrays both report "object". ~ दुवै "object" देखिन्छन्।
+5 :: Converting first adds; otherwise text is joined. ~ पहिले बदले जोडिन्छ, नत्र text टाँसिन्छ।
+7 :: Decimals are stored in binary, so tiny errors appear. ~ दशमलवमा सानो त्रुटि आउन सक्छ।
+@output
+string number boolean
+undefined undefined
+object object
+30 255
+2 false true
+0.30000000000000004
+@run
+The string '0' is truthy because it is not empty.
+'0' खाली होइन, त्यसैले truthy हो।
+@use
+Form inputs arrive as strings and must be converted before adding.
+Form को input string हुन्छ; जोड्नुअघि number मा बदल्नुपर्छ।
+@mcq
+? What is '10' + 2? ~ '10' + 2 को नतिजा?
++ "102"
+- 12
+- Error
+! Text is joined with 2. ~ text सँग टाँसिन्छ।
+? How do you check for an array? ~ Array हो भनी कसरी जाँच्ने?
++ Array.isArray(x)
+- typeof x === 'array'
+- x.type
+! typeof says "object". ~ typeof ले "object" भन्छ।
+@qa
+? Name three falsy values. ~ तीन falsy value?
+! false, 0 and "" (also null, undefined, NaN).
+@task
+? Convert '7' and '3' to numbers and add them. ~ '7' र '3' लाई number बनाई जोड्नुहोस्।
+console.log(Number('7') + Number('3'));
+@summary
+Values have types; convert deliberately before calculating.
+Value को type हुन्छ; हिसाबअघि जानेर रूपान्तरण गर्नुहोस्।
+
+=== operators
+# Operators ~ Operator: काम गर्ने चिन्ह
+@intro
+Operators do work on values: calculate, compare, combine conditions and assign.
+Operator ले value मा काम गर्छन्: हिसाब, तुलना, सर्त मिलाउने र value राख्ने।
+@why
+Every decision and calculation in a program uses them.
+Program को हरेक निर्णय र हिसाबमा यी लाग्छन्।
+@life
+A calculator has + and −; a shopkeeper also compares "is the money enough?"
+Calculator मा + र − हुन्छ; पसलेले "पैसा पुग्यो?" भनी तुलना पनि गर्छन्।
+@pics
+➕ :: Arithmetic ~ गणित
+⚖️ :: Comparison ~ तुलना
+🧠 :: Logic ~ तर्क
+@visual table
+> Operator families ~ Operator का प्रकार
+Family | Examples
+Arithmetic | + - * / % **
+Comparison | === !== < > <= >=
+Logical | && (and), ! (not), and "or"
+Assignment | = += -= *= /=
+Other | ?: and ?? and ?.
+@points
+=== vs == :: === compares value and type; == converts first. Prefer ===. ~ === ले type पनि हेर्छ।
+% remainder :: 17 % 5 is 2; handy to test even or odd. ~ बाँकी; जोर-बिजोर जाँच्न।
+++ and -- :: Add or subtract one. ~ एक थप्ने वा घटाउने।
+?? :: Uses the right side only when the left is null or undefined. ~ बायाँ null/undefined भए मात्र दायाँ।
+?. :: Stops safely if something is missing. ~ नभेटिए error नदिई रोकिन्छ।
+|| and && :: Return one of their operands and stop early (short circuit). ~ छिट्टै रोकिएर कुनै एक value फिर्ता।
+@code javascript
+console.log(17 % 5, 2 ** 3);
+console.log(5 == '5', 5 === '5');
+console.log(true && false, true || false, !true);
+const user = { name: 'Gita' };
+console.log(user.address?.city ?? 'No city');
+console.log(0 || 10, 0 ?? 10);
+let total = 100;
+total += 20;
+console.log(total);
+@lines
+1 :: Remainder and power. ~ बाँकी र घात।
+2 :: == ignores the type; === does not. ~ === ले type पनि जाँच्छ।
+5 :: address is missing, so the fallback is used. ~ address नभएकाले विकल्प देखिन्छ।
+6 :: || treats 0 as empty; ?? keeps it. ~ || ले 0 लाई खाली मान्छ; ?? ले मान्दैन।
+8 :: Same as total = total + 20. ~ total = total + 20 जस्तै।
+@output
+2 8
+true false
+false true false
+No city
+10 0
+120
+@run
+The missing address does not crash the program.
+address नहुँदा पनि program बन्द हुँदैन।
+@use
+Login checks use && to require both the right email and password.
+Login मा email र password दुवै सही चाहिन && लाग्छ।
+@mcq
+? What is 10 % 3? ~ 10 % 3 कति?
++ 1
+- 3
+- 0
+! 10 = 3×3 + 1. ~ बाँकी 1।
+? Which is true? ~ कुन साँचो?
++ 7 === 7
+- 7 === '7'
+- null === undefined
+! Same value and same type. ~ value र type दुवै उही।
+@qa
+? When is ?? better than ||? ~ || भन्दा ?? कहिले राम्रो?
+! When 0 or "" are valid values. ~ 0 वा "" मान्य value हुँदा।
+@task
+? Test whether 24 is even. ~ 24 जोर हो कि जाँच्नुहोस्।
+console.log(24 % 2 === 0);
+@summary
+Use === for comparison; ?? and ?. handle missing values safely.
+तुलनामा ===; हराएका value का लागि ?? र ?.।
+
+=== conditionals
+# Conditional Statements ~ सर्तअनुसार चल्ने Statement
+@intro
+Conditions let a program choose which code to run: if, else if, else and switch.
+सर्तले कुन code चलाउने भनी रोज्न दिन्छ: if, else if, else र switch।
+@why
+Different input needs different actions.
+फरक input मा फरक काम चाहिन्छ।
+@life
+If it rains, take an umbrella; otherwise wear sunglasses.
+पानी परे छाता बोक्ने, नत्र चस्मा लगाउने।
+@pics
+🌧️ :: Condition is true ~ सर्त साँचो
+☂️ :: Do this ~ यो गर्ने
+🕶️ :: Otherwise that ~ नत्र त्यो
+@visual flow
+marks >= 80 ? :: Distinction
+else marks >= 40 ? :: Pass
+else :: Fail
+@points
+if :: Runs a block when the condition is truthy. ~ सर्त साँचो भए चल्छ।
+else if :: Checks another condition only if the earlier ones failed. ~ अघिल्लो नमिले मात्र।
+switch :: Compares one value with many cases using ===. ~ एउटा value धेरै case सँग।
+break :: Stops a switch case from falling into the next. ~ अर्को case मा नझर्न।
+Ternary :: condition ? a : b gives a value in one line. ~ एक line मा value रोज्ने।
+Order :: Put the strictest condition first. ~ कडा सर्त पहिले राख्नुहोस्।
+@code javascript
+const marks = 72;
+if (marks >= 80) {
+  console.log('Distinction');
+} else if (marks >= 40) {
+  console.log('Pass');
+} else {
+  console.log('Fail');
+}
+
+const day = 'Sat';
+switch (day) {
+  case 'Sat':
+    console.log('Holiday');
+    break;
+  default:
+    console.log('School day');
+}
+console.log(marks % 2 === 0 ? 'Even' : 'Odd');
+@lines
+2-8 :: Exactly one of the three blocks runs. ~ तीनमध्ये एउटा मात्र चल्छ।
+11-17 :: switch jumps to the matching case. ~ मिल्ने case मा पुग्छ।
+18 :: The ternary chooses a word. ~ Ternary ले शब्द रोज्छ।
+@output
+Pass
+Holiday
+Even
+@run
+72 is below 80 but at least 40, so the program prints Pass.
+72 अंक 80 भन्दा कम तर 40 भन्दा बढी, त्यसैले Pass।
+@use
+A site shows a login button or a profile picture depending on whether you are signed in.
+Login भएको-नभएको हेरी site ले button वा photo देखाउँछ।
+@mcq
+? What happens without break in a switch case? ~ break नभए के हुन्छ?
++ The next case also runs ~ अर्को case पनि चल्छ
+- The program stops ~ Program रोकिन्छ
+- Syntax error ~ Syntax error
+! This is called fall-through. ~ यसलाई fall-through भनिन्छ।
+? Which writes if-else as a value? ~ if-else लाई value बनाउने?
++ a ? b : c
+- a ?? b
+- a ?. b
+! That is the ternary operator. ~ यो ternary हो।
+@qa
+? When is switch clearer than if? ~ if भन्दा switch कहिले सजिलो?
+! When one value is compared with many fixed choices. ~ एउटा value धेरै स्थिर विकल्पसँग दाँज्दा।
+@task
+? Print "Adult" or "Minor" for age 17. ~ उमेर 17 को लागि "Adult" वा "Minor" देखाउनुहोस्।
+const age = 17;
+console.log(age >= 18 ? 'Adult' : 'Minor');
+@summary
+if, switch and the ternary choose what runs.
+if, switch र ternary ले के चल्ने रोज्छन्।
+
+=== loops
+# Loops ~ Loop (दोहोर्‍याउने)
+@intro
+A loop repeats code: for, while, do...while, for...of and for...in.
+Loop ले code दोहोर्‍याउँछ: for, while, do...while, for...of र for...in।
+@why
+Writing the same line a hundred times is slow and error prone.
+उही line सय पटक लेख्नु ढिलो र गल्ती हुने काम हो।
+@life
+Climbing stairs: take one step, check if you have arrived, repeat.
+भर्‍याङ चढ्दा: एक खुड्किलो, पुगियो कि हेर्ने, फेरि।
+@pics
+🔁 :: Repeat ~ दोहोर्‍याउने
+🪜 :: Step by step ~ खुड्किलो-खुड्किलो
+🛑 :: Stop condition ~ रोकिने सर्त
+@visual loop
+Start ~ सुरु :: i = 1
+Check ~ जाँच :: i <= 3 ?
+Run body ~ काम
+Update ~ बढाउने :: i++
+@points
+for :: Best when you know how many times. ~ कति पटक थाहा हुँदा।
+while :: Repeats while a condition stays true. ~ सर्त साँचो रहुन्जेल।
+do...while :: Runs at least once. ~ कम्तीमा एक पटक चल्छ।
+for...of :: Visits the values of an array or string. ~ value हरू घुम्छ।
+for...in :: Visits the keys of an object. ~ object का key हरू।
+break and continue :: Leave the loop, or skip to the next turn. ~ निस्कने वा अर्को चक्कर।
+Infinite loop :: Happens when the condition never becomes false. ~ सर्त कहिल्यै झूटो नभए।
+@code javascript
+for (let i = 1; i <= 3; i++) console.log('Step', i);
+
+let n = 3;
+while (n > 0) n--;
+console.log('n is', n);
+
+for (const fruit of ['mango', 'apple']) console.log(fruit);
+
+for (let i = 1; i <= 6; i++) {
+  if (i % 2 === 0) continue;
+  if (i > 4) break;
+  console.log('odd', i);
+}
+@lines
+1 :: Start; condition; update. ~ सुरु; सर्त; बढाउने।
+4 :: Counts down until the condition fails. ~ सर्त झूटो नहुन्जेल घटाउँछ।
+7 :: One turn for each array item. ~ हरेक item को एक चक्कर।
+10-11 :: Skip even numbers; stop above 4. ~ जोर छोड्ने; 4 नाघे रोक्ने।
+@output
+Step 1
+Step 2
+Step 3
+n is 0
+mango
+apple
+odd 1
+odd 3
+@run
+The last loop prints only 1 and 3 before break ends it.
+अन्तिम loop ले break अघि 1 र 3 मात्र देखाउँछ।
+@use
+Showing every product in a list is a loop.
+सूचीका सबै सामान देखाउनु loop कै काम हो।
+@mcq
+? Which loop always runs once? ~ कम्तीमा एक पटक चल्ने?
++ do...while
+- while
+- for
+! It checks the condition after the body. ~ काम पछि सर्त जाँच्छ।
+? Which visits array values? ~ Array का value घुम्ने?
++ for...of
+- for...in
+- if
+! for...in gives keys. ~ for...in ले key दिन्छ।
+@qa
+? What does continue do? ~ continue ले के गर्छ?
+! It skips the rest of this turn. ~ यो चक्करको बाँकी छोड्छ।
+@task
+? Print the table of 5 up to 5 × 3. ~ 5 को पहाडा 5 × 3 सम्म देखाउनुहोस्।
+for (let i = 1; i <= 3; i++) console.log(`5 x ${i} = ${5 * i}`);
+@summary
+Loops repeat work until a condition ends them.
+Loop ले सर्त टुंगिनुन्जेल काम दोहोर्‍याउँछ।

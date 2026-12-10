@@ -1,0 +1,212 @@
+%part Meaningful and usable pages ~ अर्थपूर्ण र प्रयोगयोग्य page
+
+=== semantic
+# Semantic HTML ~ अर्थपूर्ण (Semantic) HTML
+@intro
+Semantic elements say what a part of the page is: header, nav, main, article, section, aside, footer.
+Semantic element ले page को भाग के हो भन्छ: header, nav, main, article, section, aside, footer।
+@why
+Search engines and screen readers understand the page, and your code is easier to read.
+Search engine र screen reader ले page बुझ्छन्, code पढ्न पनि सजिलो हुन्छ।
+@life
+A hospital has signs: Reception, Ward, Pharmacy. Unlabelled rooms would confuse everyone.
+अस्पतालमा Reception, Ward, Pharmacy लेखिएका हुन्छन्। नाम नभए सबै अल्मलिन्थे।
+@pics
+🪧 :: Signs for each area ~ हरेक भागको नाम
+🔎 :: Search engines read them ~ Search engine ले बुझ्छ
+🦮 :: Screen readers jump to them ~ Screen reader सिधै पुग्छ
+@visual layers
+body
+header :: logo, nav
+main :: article, section, aside
+footer :: contact, copyright
+@points
+main :: The unique content; only one visible main per page. ~ मुख्य सामग्री; एउटा मात्र।
+article :: A piece that makes sense on its own, like a news story. ~ आफैँमा पूरा हुने लेख।
+section :: A themed group with a heading. ~ शीर्षक भएको विषय समूह।
+aside :: Side information. ~ छेउको जानकारी।
+div and span :: Boxes with no meaning; use when nothing semantic fits. ~ अर्थ नभएका बाकस।
+@code html
+<header><h1>Daily News</h1>
+  <nav><a href="#">Home</a> <a href="#">Sports</a></nav>
+</header>
+<main>
+  <article>
+    <h2>Library opens</h2>
+    <p>The new library opened today.</p>
+  </article>
+  <aside><h3>Weather</h3><p>Sunny</p></aside>
+</main>
+<footer><small>© 2026 Daily News</small></footer>
+@lines
+1-3 :: The top of the page with navigation. ~ Page को माथिल्लो भाग र navigation।
+4-10 :: The main content. ~ मुख्य सामग्री।
+5-8 :: One complete news story. ~ एउटा पूरा समाचार।
+11 :: Closing information. ~ अन्तिम जानकारी।
+@run
+It looks simple, but the browser now knows the role of every part.
+देख्दा साधारण छ, तर browser लाई हरेक भागको भूमिका थाहा हुन्छ।
+@use
+Blogs and news sites use these so articles can be found and read aloud.
+Blog र समाचार site ले लेख भेटियोस् र पढेर सुनाउन सकियोस् भनेर प्रयोग गर्छन्।
+@mcq
+? Which element holds navigation links? ~ Navigation link कुनमा?
++ nav
+- main
+- aside
+! nav marks major links. ~ nav ले मुख्य link चिनाउँछ।
+? Which has no meaning? ~ कुनको अर्थ हुँदैन?
++ div
+- article
+- footer
+! div is a plain box. ~ div सादा बाकस हो।
+@qa
+? article vs section? ~ article र section को फरक?
+! article can stand alone; section is a part of a topic. ~ article एक्लै पूरा; section विषयको भाग।
+@task
+? Mark up a blog page with header, main and footer. ~ header, main, footer भएको blog बनाउनुहोस्।
+<header><h1>My Blog</h1></header>
+<main><article><h2>Day 1</h2><p>I learned HTML.</p></article></main>
+<footer>Bye</footer>
+@summary
+Use the element that names the job.
+कामको नाम जनाउने element प्रयोग गर्नुहोस्।
+
+=== head-meta
+# Head, Meta and SEO ~ Head, Meta र SEO
+@intro
+The head holds information about the page: title, description, character set, screen settings and linked files.
+head मा page बारे जानकारी हुन्छ: title, विवरण, charset, screen setting र जोडिएका file।
+@why
+It affects how the page looks on phones and in search results.
+यसले मोबाइलमा र search को नतिजामा page कस्तो देखिन्छ भन्ने असर गर्छ।
+@life
+The back cover of a book tells you what it is before you open it.
+किताबको पछाडिको आवरणले खोल्नुअघि नै के हो बताउँछ।
+@pics
+🏷️ :: title: the tab name ~ title: tab को नाम
+📱 :: viewport: fits phones ~ viewport: मोबाइलमा मिल्ने
+🔎 :: description: for search ~ description: search का लागि
+@visual flow
+title :: shown on the tab and as the search headline
+meta description :: the short text under it
+link rel="stylesheet" :: loads CSS
+script defer :: loads JavaScript after parsing
+@points
+meta charset :: UTF-8, placed first in head. ~ head मा सुरुमै।
+meta viewport :: width=device-width makes the layout fit small screens. ~ सानो screen मा मिलाउँछ।
+link :: Connects CSS files and the favicon. ~ CSS र favicon जोड्छ।
+script defer :: Runs after the HTML is read. ~ HTML पढिसकेपछि चल्छ।
+Open Graph :: meta tags that set the preview when a page is shared. ~ Share गर्दा देखिने preview।
+SEO :: Clear titles, headings and useful content help search engines. ~ स्पष्ट title र उपयोगी सामग्रीले search मा मद्दत गर्छ।
+@code html
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Momo House | Pokhara</title>
+  <meta name="description" content="Fresh momo near Lakeside.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body><p>The head above is not shown. Only this body is.</p></body>
+@lines
+3 :: Without it phones show a tiny desktop page. ~ यो नभए मोबाइलमा धेरै सानो देखिन्छ।
+4 :: A specific title per page. ~ हरेक page को छुट्टै title।
+5 :: Summary used by search engines. ~ Search engine ले प्रयोग गर्ने सार।
+8 :: Loads the script without blocking the page. ~ Page नरोकी script load गर्छ।
+@run
+Only the body sentence appears; everything in head works behind the scenes.
+Body को वाक्य मात्र देखिन्छ; head का कुरा पछाडिबाट काम गर्छन्।
+@use
+Restaurants rank better with clear titles and descriptions.
+स्पष्ट title र विवरणले restaurant को page search मा माथि आउन मद्दत पाउँछ।
+@mcq
+? Which makes a page fit a phone screen? ~ मोबाइल screen मा मिलाउने?
++ meta viewport
+- meta charset
+- title
+! viewport sets the layout width. ~ viewport ले चौडाइ मिलाउँछ।
+? What does defer do? ~ defer ले के गर्छ?
++ Runs the script after HTML is parsed ~ HTML पढेपछि script चलाउँछ
+- Deletes the script ~ Script हटाउँछ
+- Hides the page ~ Page लुकाउँछ
+! The elements exist when it runs. ~ चल्दा element तयार हुन्छन्।
+@qa
+? Where is the page title shown? ~ title कहाँ देखिन्छ?
+! On the browser tab and in search results. ~ Tab मा र search नतिजामा।
+@task
+? Write a title and description for a school page. ~ विद्यालय page का title र description लेख्नुहोस्।
+<title>Sunrise School, Butwal</title>
+<meta name="description" content="Classes 1 to 10 in Butwal.">
+@summary
+The head describes the page to browsers and search engines.
+head ले browser र search engine लाई page चिनाउँछ।
+
+=== accessibility
+# Accessibility ~ Accessibility (सबैका लागि पहुँच)
+@intro
+Accessibility means everyone can use your page, including people who cannot see, hear or use a mouse.
+Accessibility भनेको देख्न, सुन्न वा mouse चलाउन नसक्ने सहित सबैले page प्रयोग गर्न सक्नु हो।
+@why
+It is fair, often required by law, and makes pages better for everyone.
+यो न्यायोचित हो, धेरै ठाउँमा कानुनी आवश्यकता हो, र सबैका लागि राम्रो हुन्छ।
+@life
+A ramp beside stairs helps wheelchair users and also people with heavy bags.
+सिँढीसँगको ramp ले wheelchair मात्र होइन, गह्रौँ झोला बोक्नेलाई पनि मद्दत गर्छ।
+@pics
+♿ :: Everyone gets in ~ सबैलाई पहुँच
+🔊 :: Screen reader speaks ~ Screen reader ले पढ्छ
+⌨️ :: Keyboard works ~ Keyboard ले चल्छ
+@visual table
+> Quick checks ~ छिटो जाँच
+Check | How
+Pictures | meaningful alt
+Forms | every input has a label
+Keyboard | Tab reaches every control
+Colour | strong contrast, not colour alone
+Language | lang attribute set
+@points
+Native elements :: A real button works with the keyboard for free. ~ साँचो button आफैँ keyboard मा चल्छ।
+Heading order :: People jump between headings. ~ मानिसले शीर्षकबाट page घुम्छन्।
+Focus :: Never remove the focus outline without a replacement. ~ Focus को घेरा विकल्प बिना नहटाउनुहोस्।
+ARIA :: Extra labels such as aria-label when HTML alone is not enough. ~ HTML ले नपुगे मात्र ARIA।
+Contrast :: Body text should reach at least 4.5 to 1. ~ Text र पृष्ठभूमिको अनुपात कम्तीमा 4.5:1।
+@code html
+<h2>Order tea</h2>
+<label for="cups">Number of cups</label>
+<input id="cups" type="number" value="1" min="1">
+<button>Order</button>
+<button aria-label="Close">✕</button>
+<p><div onclick="alert('hi')">Fake button (try Tab: you cannot reach it)</div></p>
+@lines
+2-3 :: A screen reader says "Number of cups". ~ Screen reader ले label पढ्छ।
+4 :: A real button: focus and Enter work. ~ साँचो button: Tab र Enter चल्छ।
+5 :: The symbol gets a spoken name. ~ चिन्हलाई बोलिने नाम।
+6 :: A div is not a control; avoid this. ~ div control होइन; यसो नगर्नुहोस्।
+@run
+Press Tab in the preview: the number box and buttons get focus, the fake button does not.
+Preview मा Tab थिच्नुहोस्: number box र button मा focus जान्छ, नक्कली button मा जाँदैन।
+@use
+Government and bank sites are tested with screen readers.
+सरकारी र bank का site screen reader बाट जाँचिन्छन्।
+@mcq
+? Which is best for a clickable action? ~ Click गर्ने कामका लागि उत्तम?
++ button
+- div
+- span
+! button is focusable and announced correctly. ~ button मा focus जान्छ र सही चिनिन्छ।
+? What should an informative image have? ~ जानकारी दिने तस्बिरमा के चाहिन्छ?
++ Descriptive alt ~ वर्णन गर्ने alt
+- No alt ~ alt नराख्ने
+- Only a border ~ Border मात्र
+! alt gives the same information in words. ~ alt ले त्यही जानकारी शब्दमा दिन्छ।
+@qa
+? How can you test keyboard access? ~ Keyboard पहुँच कसरी जाँच्ने?
+! Use only Tab, Shift+Tab, Enter and Space. ~ Tab, Shift+Tab, Enter र Space मात्र प्रयोग गरेर।
+@task
+? Fix: <img src="map.png"> showing the way to school. ~ विद्यालयको बाटो देखाउने यो img सुधार्नुहोस्।
+<img src="map.png" alt="Map: the school is next to the bus park">
+@summary
+Use real elements, labels, alt text, contrast and keyboard support.
+साँचो element, label, alt, contrast र keyboard सहयोग प्रयोग गर्नुहोस्।

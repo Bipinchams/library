@@ -1,0 +1,150 @@
+%part Forms ~ Form
+
+=== forms
+# Forms ~ फारम (Form)
+@intro
+A form collects what the user types and sends it somewhere.
+Form ले user ले भरेको कुरा जम्मा गरी पठाउँछ।
+@why
+Login, search, registration and shopping all use forms.
+Login, search, दर्ता र किनमेल सबै form बाट हुन्छ।
+@life
+An admission form has boxes to fill and is handed to the office.
+भर्ना form मा खाली ठाउँ भरेर कार्यालयमा बुझाइन्छ।
+@pics
+📝 :: Fill the form ~ Form भर्ने
+📤 :: Submit ~ बुझाउने
+🏢 :: The server receives it ~ Server ले पाउँछ
+@visual chain
+User types ~ User ले लेख्छ
+Submit button ~ Submit थिच्छ
+Request :: name=Sita&age=18
+Server :: saves it
+@points
+action :: The address that receives the data. ~ Data पाउने ठेगाना।
+method :: get puts data in the URL; post puts it in the request body. ~ get मा URL मा, post मा request body मा।
+name :: Only inputs with a name are sent. ~ name भएका input मात्र पठाइन्छ।
+label :: Names an input; clicking it focuses the field. ~ Input को नाम; थिच्दा field मा पुग्छ।
+button type="submit" :: Sends the form. ~ Form पठाउँछ।
+fieldset and legend :: Group related fields under a title. ~ सम्बन्धित field को समूह।
+Security :: Use post and HTTPS for passwords; the server must check data too. ~ Password मा post र HTTPS; server ले पनि जाँच्नुपर्छ।
+@code html
+<form action="/register" method="post" onsubmit="event.preventDefault(); out.textContent = 'Sent: ' + who.value;">
+  <fieldset>
+    <legend>Register</legend>
+    <label for="who">Name</label>
+    <input id="who" name="who" type="text">
+    <button type="submit">Send</button>
+  </fieldset>
+</form>
+<output id="out"></output>
+@lines
+1 :: Where and how to send. The onsubmit part only shows the result here, since there is no real server. ~ कहाँ र कसरी पठाउने। यहाँ server नभएकाले onsubmit ले नतिजा मात्र देखाउँछ।
+4 :: for="who" connects the label to the input with id="who". ~ label लाई input को id सँग जोड्छ।
+5 :: name is the key sent with the value. ~ name नै पठाइने key हो।
+@run
+Type your name and press Send; the text below confirms what would be sent.
+नाम लेखी Send थिच्नुहोस्; के पठाइन्थ्यो तल देखिन्छ।
+@use
+Every sign-up page you have used is a form.
+तपाईंले प्रयोग गरेका सबै sign-up page form हुन्।
+@mcq
+? Which method suits passwords? ~ Password का लागि कुन method?
++ post
+- get
+- link
+! get would show it in the address bar. ~ get ले ठेगानामा देखाउँछ।
+? How is a label tied to an input? ~ Label र input कसरी जोडिन्छन्?
++ for matches the input's id ~ for र id मिलेर
+- Same class ~ उही class
+- Same colour ~ उही रङ
+! You can also place the input inside the label. ~ Input लाई label भित्रै पनि राख्न सकिन्छ।
+@qa
+? Why does an input need name? ~ Input मा name किन?
+! Without it the value is not submitted. ~ नभए value पठाइँदैन।
+@task
+? Make a search form with one box and a button. ~ एउटा box र button भएको search form बनाउनुहोस्।
+<form action="/search" method="get">
+  <label>Search <input name="q" type="search"></label>
+  <button>Go</button>
+</form>
+@summary
+Forms collect named values and send them with get or post.
+Form ले name सहितका value get वा post बाट पठाउँछ।
+
+=== form-controls
+# Form Controls and Validation ~ Form का Control र Validation
+@intro
+HTML offers many input types and built-in rules that check data before it is sent.
+HTML मा धेरै input type र पठाउनुअघि data जाँच्ने नियम छन्।
+@why
+The right control gives the right phone keyboard and prevents mistakes.
+सही control ले मोबाइलमा सही keyboard दिन्छ र गल्ती घटाउँछ।
+@life
+A bank form says "required" next to some boxes and accepts only numbers in others.
+Bank को form मा केही अनिवार्य हुन्छन् र केहीमा संख्या मात्र लेखिन्छ।
+@pics
+⌨️ :: Right input type ~ सही input type
+🚦 :: Rules check it ~ नियमले जाँच्छ
+✅ :: Valid data goes ~ सही data पठाइन्छ
+@visual table
+> Common controls ~ धेरै प्रयोग हुने control
+Control | Use
+type="text / email / password / number" | typed values
+type="date / time / color / range / file" | pickers
+type="checkbox" | many choices
+type="radio" (same name) | one choice
+select + option | drop-down list
+textarea | long text
+@points
+required :: The field cannot be empty. ~ खाली छोड्न मिल्दैन।
+min, max, step :: Limits for numbers and dates. ~ संख्या र मितिको सीमा।
+minlength, maxlength :: Limits on text length. ~ Text को लम्बाइको सीमा।
+pattern :: A regular expression the value must match। ~ Value ले मिल्नुपर्ने ढाँचा।
+placeholder :: A hint only; it does not replace a label. ~ सङ्केत मात्र; label को विकल्प होइन।
+datalist :: Suggestions for a text box. ~ Text box का सुझाव।
+@code html
+<form onsubmit="event.preventDefault(); alert('All good!')">
+  <p><label>Email <input type="email" name="email" required></label></p>
+  <p><label>Age <input type="number" name="age" min="5" max="99"></label></p>
+  <p>
+    <label><input type="radio" name="lang" value="ne" checked> Nepali</label>
+    <label><input type="radio" name="lang" value="en"> English</label>
+  </p>
+  <p><label>City
+    <select name="city"><option>Pokhara</option><option>Butwal</option></select>
+  </label></p>
+  <p><label>Message <textarea name="msg" maxlength="100"></textarea></label></p>
+  <button>Send</button>
+</form>
+@lines
+2 :: Must be filled and look like an email. ~ भर्नैपर्छ र email जस्तो हुनुपर्छ।
+3 :: Only 5 to 99 is accepted. ~ 5 देखि 99 मात्र।
+5-6 :: Same name, so only one can be chosen. ~ एउटै name भएकाले एउटा मात्र रोजिन्छ।
+8-10 :: A drop-down list. ~ Drop-down सूची।
+@run
+Pressing Send with an empty or wrong email shows the browser's warning instead of sending.
+Email खाली वा गलत हुँदा Send थिचे browser ले चेतावनी दिन्छ र पठाउँदैन।
+@use
+Online exam and ticket forms validate input this way.
+Online परीक्षा र ticket form यसरी जाँच गर्छन्।
+@mcq
+? Which allows only one choice from a group? ~ समूहबाट एउटा मात्र रोज्ने?
++ radio buttons with the same name
+- checkboxes
+- textarea
+! Checkboxes allow several. ~ Checkbox मा धेरै रोज्न मिल्छ।
+? Which attribute forces a value? ~ Value अनिवार्य गर्ने attribute?
++ required
+- placeholder
+- name
+! required blocks empty submission. ~ required ले खाली पठाउन दिँदैन।
+@qa
+? Is browser validation enough for security? ~ Browser को validation सुरक्षाका लागि पुग्छ?
+! No. The server must check again. ~ पुग्दैन। Server ले फेरि जाँच्नुपर्छ।
+@task
+? Make a password field of at least 8 characters. ~ कम्तीमा 8 अक्षरको password field बनाउनुहोस्।
+<label>Password <input type="password" minlength="8" required></label>
+@summary
+Choose the right control and add simple rules.
+सही control रोज्नुहोस् र सरल नियम थप्नुहोस्।

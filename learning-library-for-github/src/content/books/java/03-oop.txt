@@ -1,0 +1,716 @@
+%part Object-oriented programming ~ Object-oriented programming
+
+=== oop
+# Object-Oriented Programming ~ Object-मुखी Programming (OOP)
+@intro
+OOP builds a program from objects. Each object holds data and the actions that work on that data.
+OOP मा program object हरू मिलाएर बनाइन्छ। हरेक object सँग आफ्नो data र त्यसमा काम गर्ने action हुन्छ।
+@why
+Large programs become easier to understand when each part looks after its own data.
+हरेक भागले आफ्नो data आफैँ सम्हाले ठूलो program बुझ्न सजिलो हुन्छ।
+@life
+A school has students, teachers and books. Each has details and does certain things.
+विद्यालयमा विद्यार्थी, शिक्षक र किताब हुन्छन्। सबैको आफ्नै विवरण र काम हुन्छ।
+@pics
+🧑‍🎓 :: Student: studies ~ विद्यार्थी: पढ्छ
+🧑‍🏫 :: Teacher: teaches ~ शिक्षक: पढाउँछ
+📘 :: Book: is read ~ किताब: पढिन्छ
+@visual tree
+OOP :: four main ideas
+  Encapsulation ~ डेटा सुरक्षित राख्ने
+  Inheritance ~ गुण पाउने
+  Polymorphism ~ धेरै रूप
+  Abstraction ~ झन्झट लुकाउने
+@points
+Object :: A real thing in the program with state and behaviour. ~ अवस्था र व्यवहार भएको वस्तु।
+Class :: The plan used to make objects. ~ Object बनाउने नक्सा।
+Encapsulation :: Keep data and methods together and protect the data. ~ Data र method सँगै राखी data जोगाउने।
+Inheritance :: A new class reuses an existing one. ~ नयाँ class ले पुरानोको गुण पाउने।
+Polymorphism :: One call, different behaviour. ~ एउटै call, फरक व्यवहार।
+Abstraction :: Show what it does, hide how. ~ के गर्छ देखाउने, कसरी लुकाउने।
+@code java
+public class Main {
+    static class Dog {
+        String name;
+        void bark() {
+            System.out.println(name + " says woof");
+        }
+    }
+
+    public static void main(String[] args) {
+        Dog first = new Dog();
+        first.name = "Kali";
+        Dog second = new Dog();
+        second.name = "Bhote";
+        first.bark();
+        second.bark();
+    }
+}
+@lines
+2-7 :: Dog is a class with data (name) and an action (bark). ~ Dog class मा data (name) र action (bark) छन्।
+10 :: new creates one Dog object. ~ new ले एउटा Dog object बनाउँछ।
+12-13 :: A second, separate object. ~ अर्को अलग्गै object।
+@output
+Kali says woof
+Bhote says woof
+@run
+Both objects use the same method, but each reads its own name.
+दुवै object ले एउटै method चलाउँछन्, तर आफ्नै name पढ्छन्।
+@use
+A ride app has Driver, Passenger and Trip objects.
+Ride app मा Driver, Passenger र Trip object हुन्छन्।
+@mcq
+? Which is NOT one of the four main OOP ideas? ~ OOP का चार मुख्य विचारमा कुन पर्दैन?
++ Compilation
+- Inheritance
+- Encapsulation
+! Compilation is how code is translated. ~ Compilation त code अनुवाद गर्ने काम हो।
+? An object combines ~ Object मा के-के मिल्छ?
++ Data and behaviour ~ Data र व्यवहार
+- Only numbers ~ संख्या मात्र
+- Only file names ~ File को नाम मात्र
+! Fields hold data, methods give behaviour. ~ Field ले data, method ले व्यवहार दिन्छ।
+@qa
+? Name the four OOP ideas. ~ OOP का चार विचार भन्नुहोस्।
+! Encapsulation, inheritance, polymorphism, abstraction.
+@task
+? List two fields and one method for a Phone object. ~ Phone object का दुई field र एउटा method लेख्नुहोस्।
+// Fields: brand, batteryLevel
+// Method: charge()
+@summary
+OOP models a program as objects that hold data and act on it.
+OOP ले program लाई data राख्ने र काम गर्ने object का रूपमा बनाउँछ।
+
+=== classes-objects
+# Classes and Objects ~ Class र Object
+@intro
+A class is a blueprint. An object is a real thing made from that blueprint.
+Class भनेको नक्सा हो। Object त्यही नक्साबाट बनेको वास्तविक वस्तु हो।
+@why
+One class can create thousands of objects, each with its own values.
+एउटै class बाट हजारौँ object बन्छन्, हरेकको आफ्नै value हुन्छ।
+@life
+One house plan can be used to build many houses. Each house has its own colour and owner.
+एउटै घरको नक्साबाट धेरै घर बन्छन्। हरेक घरको रङ र मालिक फरक हुन्छ।
+@pics
+📐 :: Class: the plan ~ Class: नक्सा
+🏠 :: Object 1 ~ पहिलो object
+🏡 :: Object 2 ~ दोस्रो object
+@visual tree
+class Student :: name, marks, show()
+  s1 :: name = "Sita", marks = 88
+  s2 :: name = "Ram", marks = 72
+@points
+Field :: A variable that belongs to an object. ~ Object को आफ्नो variable।
+Method :: An action the object can do. ~ Object ले गर्ने काम।
+new :: Creates an object and returns a reference to it. ~ Object बनाई त्यसको reference दिन्छ।
+this :: Means "the current object". ~ "यही object" भन्ने अर्थ।
+static member :: Belongs to the class and is shared by all objects. ~ Class को हुन्छ, सबै object ले साझा गर्छन्।
+null :: A reference that points to no object. ~ कुनै object नदेखाउने reference।
+@code java
+public class Main {
+    static class Student {
+        static int count = 0;
+        String name;
+        int marks;
+
+        void setDetails(String name, int marks) {
+            this.name = name;
+            this.marks = marks;
+            count++;
+        }
+
+        void show() {
+            System.out.println(name + ": " + marks);
+        }
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.setDetails("Sita", 88);
+        Student s2 = new Student();
+        s2.setDetails("Ram", 72);
+        s1.show();
+        s2.show();
+        System.out.println("Students: " + Student.count);
+    }
+}
+@lines
+3 :: One counter shared by every student. ~ सबै student को साझा counter।
+8-9 :: this.name is the field; name alone is the parameter. ~ this.name field हो; name parameter हो।
+26 :: Static members are read with the class name. ~ static कुरा class को नामबाट पढिन्छ।
+@output
+Sita: 88
+Ram: 72
+Students: 2
+@run
+Two objects keep separate names and marks, while count goes up for both.
+दुई object का नाम र अंक अलग छन्, तर count दुवैका लागि बढ्छ।
+@use
+A school system makes one Student object per admitted student.
+विद्यालयको system ले हरेक भर्ना भएका विद्यार्थीको एउटा Student object बनाउँछ।
+@mcq
+? Which keyword creates an object? ~ Object कुन keyword ले बन्छ?
++ new
+- class
+- make
+! new allocates the object. ~ new ले object बनाउँछ।
+? A static field is ~ static field कस्तो हुन्छ?
++ Shared by all objects ~ सबै object को साझा
+- Copied into every object ~ हरेक object मा copy
+- Always constant ~ सधैँ नबदलिने
+! There is only one copy, in the class. ~ Class मा एउटै copy हुन्छ।
+@qa
+? What does this.name mean? ~ this.name को अर्थ के?
+! The name field of the current object. ~ अहिलेको object को name field।
+@task
+? Make a Car class with a colour and print it. ~ colour भएको Car class बनाई देखाउनुहोस्।
+public class Main {
+    static class Car { String colour; }
+    public static void main(String[] args) {
+        Car c = new Car();
+        c.colour = "Red";
+        System.out.println(c.colour);
+    }
+}
+@summary
+Class is the design; object is the instance made from it.
+Class डिजाइन हो; object त्यसबाट बनेको वस्तु हो।
+
+=== constructors
+# Constructors ~ Constructor: object तयार पार्ने
+@intro
+A constructor is a special block that runs when an object is created. It sets the starting values.
+Constructor भनेको object बन्दा चल्ने विशेष block हो। यसले सुरुका value राख्छ।
+@why
+It makes sure no object starts half-filled.
+कुनै object अधुरो अवस्थामा सुरु नहोस् भन्ने पक्का गर्छ।
+@life
+A new SIM card is activated with your number before you use it.
+नयाँ SIM प्रयोग गर्नुअघि तपाईंको नम्बरसहित activate गरिन्छ।
+@pics
+🆕 :: new object ~ नयाँ object
+🛠️ :: Constructor sets it up ~ Constructor ले तयार पार्छ
+✅ :: Ready to use ~ प्रयोगका लागि तयार
+@visual flow
+new Account("Sita", 500)
+Memory is made for the object ~ Object का लागि memory
+Constructor fills the fields ~ Constructor ले field भर्छ
+Reference is returned ~ Reference फिर्ता आउँछ
+@points
+Same name :: A constructor has the class name and no return type. ~ नाम class कै हुन्छ, return type हुँदैन।
+Default constructor :: Java adds an empty one only if you write none. ~ आफूले नलेखे मात्र Java ले खाली constructor दिन्छ।
+Parameterized :: Takes values as inputs. ~ Input लिने constructor।
+Overloading :: A class may have several constructors. ~ एउटै class मा धेरै constructor हुन सक्छन्।
+this(...) :: Calls another constructor of the same class; must be first. ~ त्यही class को अर्को constructor बोलाउँछ; पहिलो line हुनुपर्छ।
+@code java
+public class Main {
+    static class Account {
+        String owner;
+        int balance;
+
+        Account(String owner) {
+            this(owner, 0);
+        }
+
+        Account(String owner, int balance) {
+            this.owner = owner;
+            this.balance = balance;
+        }
+    }
+
+    public static void main(String[] args) {
+        Account a = new Account("Sita", 500);
+        Account b = new Account("Ram");
+        System.out.println(a.owner + " " + a.balance);
+        System.out.println(b.owner + " " + b.balance);
+    }
+}
+@lines
+6-8 :: With only a name, it passes 0 as the balance. ~ नाम मात्र दिए balance 0 पठाउँछ।
+10-13 :: The main constructor stores both values. ~ मुख्य constructor ले दुवै राख्छ।
+18 :: Picks the one-argument constructor. ~ एउटा argument वाला constructor रोज्छ।
+@output
+Sita 500
+Ram 0
+@run
+Java chooses the constructor that matches the arguments given to new.
+new मा दिइएका argument सँग मिल्ने constructor Java ले रोज्छ।
+@use
+Opening a bank account always requires an owner name.
+Bank खाता खोल्दा मालिकको नाम अनिवार्य हुन्छ।
+@mcq
+? A constructor's return type is ~ Constructor को return type के हो?
++ Nothing, not even void ~ केही पनि हुँदैन, void पनि होइन
+- void
+- int
+! Writing void would turn it into a normal method. ~ void लेखे सामान्य method बन्छ।
+? When does a constructor run? ~ Constructor कहिले चल्छ?
++ When an object is created ~ Object बन्दा
+- When the program ends ~ Program सकिँदा
+- Only if called by name ~ नामले बोलाए मात्र
+! new triggers it. ~ new ले चलाउँछ।
+@qa
+? What is constructor overloading? ~ Constructor overloading के हो?
+! Several constructors with different parameters. ~ फरक parameter भएका धेरै constructor।
+@task
+? Write a Book class whose constructor takes a title. ~ title लिने constructor भएको Book class लेख्नुहोस्।
+public class Main {
+    static class Book {
+        String title;
+        Book(String title) { this.title = title; }
+    }
+    public static void main(String[] args) {
+        System.out.println(new Book("Java").title);
+    }
+}
+@summary
+Constructors give new objects their first values.
+Constructor ले नयाँ object लाई सुरुका value दिन्छ।
+
+=== inheritance
+# Inheritance ~ Inheritance: गुण पाउनु
+@intro
+Inheritance lets a class take the fields and methods of another class and add its own.
+Inheritance ले एउटा class लाई अर्को class का field र method पाउन तथा आफ्नै थप्न दिन्छ।
+@why
+Common code is written once in the parent instead of being copied.
+साझा code copy नगरी parent मा एक पटक लेखिन्छ।
+@life
+A child may get eye colour from a parent and also learn something new, like swimming.
+बच्चाले आमाबुवाबाट आँखाको रङ पाउन सक्छ र पौडी जस्तो नयाँ सीप पनि सिक्छ।
+@pics
+👩 :: Parent class ~ Parent class
+👧 :: Child class gets features ~ Child ले गुण पाउँछ
+🏊 :: and adds its own ~ आफ्नै थप्छ
+@visual tree
+Animal :: eat()
+  Dog extends Animal :: bark()
+  Cat extends Animal :: meow()
+@points
+extends :: Joins a child class to its parent. ~ Child लाई parent सँग जोड्छ।
+super :: Refers to the parent; super() calls its constructor. ~ Parent लाई जनाउँछ; super() ले त्यसको constructor बोलाउँछ।
+Types :: Single, multilevel and hierarchical are allowed for classes. ~ Single, multilevel र hierarchical मिल्छ।
+No multiple inheritance :: A class extends only one class. ~ एउटा class ले एउटा class मात्र extend गर्छ।
+final class :: Cannot be extended. ~ final class लाई extend गर्न मिल्दैन।
+Object :: Every Java class finally inherits from Object. ~ हरेक class अन्ततः Object बाट आउँछ।
+@code java
+public class Main {
+    static class Animal {
+        String name;
+        Animal(String name) { this.name = name; }
+        void eat() { System.out.println(name + " eats"); }
+    }
+
+    static class Dog extends Animal {
+        Dog(String name) { super(name); }
+        void bark() { System.out.println(name + " barks"); }
+    }
+
+    public static void main(String[] args) {
+        Dog d = new Dog("Kali");
+        d.eat();
+        d.bark();
+        System.out.println(d instanceof Animal);
+    }
+}
+@lines
+8 :: Dog is a child of Animal. ~ Dog, Animal को child हो।
+9 :: super(name) lets the parent store the name. ~ super(name) ले parent लाई name राख्न दिन्छ।
+15 :: eat() was inherited, not rewritten. ~ eat() पुनः नलेखी पाइयो।
+17 :: A Dog is also an Animal. ~ Dog पनि Animal हो।
+@output
+Kali eats
+Kali barks
+true
+@run
+The parent constructor runs first, then the child can use both methods.
+पहिले parent को constructor चल्छ, अनि child ले दुवै method चलाउन सक्छ।
+@use
+Teacher and Student classes can both extend Person.
+Teacher र Student class दुवैले Person लाई extend गर्न सक्छन्।
+@mcq
+? Which keyword creates a child class? ~ Child class कुन keyword ले बनाउने?
++ extends
+- implements
+- inherits
+! implements is used for interfaces. ~ implements interface का लागि हो।
+? How many classes can one class extend? ~ एउटा class ले कतिवटा class extend गर्न सक्छ?
++ One ~ एउटा
+- Two ~ दुई
+- Any number ~ जति पनि
+! Java allows only one parent class. ~ Java मा parent class एउटै हुन्छ।
+@qa
+? What does super() do? ~ super() ले के गर्छ?
+! Calls the parent class constructor. ~ Parent class को constructor बोलाउँछ।
+@task
+? Make Car extend Vehicle and use a parent method. ~ Car ले Vehicle extend गरी parent को method चलाओस्।
+public class Main {
+    static class Vehicle { void start() { System.out.println("Starting"); } }
+    static class Car extends Vehicle { }
+    public static void main(String[] args) { new Car().start(); }
+}
+@summary
+A child class reuses its parent with extends.
+Child class ले extends मार्फत parent को code पुनः प्रयोग गर्छ।
+
+=== polymorphism
+# Polymorphism ~ Polymorphism: एउटै नाम, धेरै रूप
+@intro
+Polymorphism means "many forms". The same method call can behave differently depending on the object.
+Polymorphism भनेको "धेरै रूप"। एउटै method call ले object अनुसार फरक काम गर्न सक्छ।
+@why
+Code can work with a general type and still get specific behaviour.
+सामान्य type सँग लेखिएको code ले पनि विशेष व्यवहार पाउँछ।
+@life
+Say "speak" to a dog and a cat. The order is the same, the sounds differ.
+कुकुर र बिरालोलाई "बोल" भन्नुहोस्। आदेश एउटै, आवाज फरक।
+@pics
+🗣️ :: Same call: speak ~ एउटै आदेश: बोल
+🐶 :: Woof ~ भौ
+🐱 :: Meow ~ म्याउ
+@visual flow
+Animal a = new Dog(); a.speak(); ~ Parent type, child object
+Java checks the real object ~ Java ले वास्तविक object हेर्छ
+Dog's speak() runs ~ Dog को speak() चल्छ
+@points
+Overloading :: Same name, different parameters; chosen when compiling. ~ फरक parameter; compile गर्दा रोजिन्छ।
+Overriding :: A child rewrites a parent method; chosen while running. ~ Child ले parent को method पुनः लेख्छ; चल्दा रोजिन्छ।
+@Override :: Asks the compiler to check that you really override. ~ साँच्चै override भयो कि compiler लाई जाँच्न लगाउँछ।
+Upcasting :: Storing a child object in a parent variable. ~ Child object लाई parent variable मा राख्नु।
+instanceof :: Tests the real type; it can also name a variable. ~ वास्तविक type जाँच्छ।
+@code java
+public class Main {
+    static class Animal {
+        void speak() { System.out.println("..."); }
+    }
+    static class Dog extends Animal {
+        @Override
+        void speak() { System.out.println("Woof"); }
+        void fetch() { System.out.println("Fetching"); }
+    }
+    static class Cat extends Animal {
+        @Override
+        void speak() { System.out.println("Meow"); }
+    }
+
+    public static void main(String[] args) {
+        Animal[] pets = { new Dog(), new Cat() };
+        for (Animal pet : pets) {
+            pet.speak();
+            if (pet instanceof Dog dog) {
+                dog.fetch();
+            }
+        }
+    }
+}
+@lines
+6-7 :: Dog replaces the parent's speak. ~ Dog ले parent को speak बदल्छ।
+16 :: One array holds different animals. ~ एउटै array मा फरक जनावर।
+18 :: The object decides which speak runs. ~ कुन speak चल्ने object ले तय गर्छ।
+19-20 :: Checks the type before using a Dog-only method. ~ Dog को मात्र method चलाउनुअघि type जाँच्छ।
+@output
+Woof
+Fetching
+Meow
+@run
+The loop uses one line, pet.speak(), yet two different methods run.
+Loop मा एउटै pet.speak() छ, तर दुई फरक method चल्छन्।
+@use
+A payment screen calls pay() on a card, wallet or bank object.
+Payment screen ले card, wallet वा bank object मा pay() बोलाउँछ।
+@mcq
+? Overriding happens between ~ Overriding कसका बीच हुन्छ?
++ Parent and child classes ~ Parent र child class
+- Two unrelated classes ~ दुई असम्बन्धित class
+- Two variables ~ दुई variable
+! The child gives its own version. ~ Child ले आफ्नै version दिन्छ।
+? Which is chosen at compile time? ~ Compile time मा कुन रोजिन्छ?
++ Overloading
+- Overriding
+- Both ~ दुवै
+! The compiler reads the argument types. ~ Compiler ले argument को type हेर्छ।
+@qa
+? Why use a parent type for variables? ~ Variable मा parent type किन?
+! The same code then works for every child. ~ त्यही code सबै child मा चल्छ।
+@task
+? Override area() in a Square class. ~ Square class मा area() override गर्नुहोस्।
+public class Main {
+    static class Shape { double area() { return 0; } }
+    static class Square extends Shape {
+        @Override double area() { return 4 * 4; }
+    }
+    public static void main(String[] args) {
+        Shape s = new Square();
+        System.out.println(s.area());
+    }
+}
+@summary
+One interface to call, many behaviours underneath.
+बोलाउने तरिका एउटै, भित्रका व्यवहार धेरै।
+
+=== encapsulation
+# Encapsulation ~ Encapsulation: data जोगाएर राख्नु
+@intro
+Encapsulation keeps data private and lets others use it only through methods.
+Encapsulation ले data लाई private राख्छ र method मार्फत मात्र प्रयोग गर्न दिन्छ।
+@why
+It stops wrong values, such as a negative bank balance.
+ऋणात्मक balance जस्ता गलत value रोक्छ।
+@life
+You cannot reach inside an ATM. You must use its buttons, and it checks every request.
+ATM भित्र हात हाल्न मिल्दैन। Button प्रयोग गर्नुपर्छ, र हरेक अनुरोध जाँचिन्छ।
+@pics
+🔒 :: Private data ~ Private data
+🎛️ :: Public methods ~ Public method
+🛡️ :: Rules are checked ~ नियम जाँचिन्छ
+@visual layers
+class BankAccount
+public deposit() and getBalance() ~ बाहिरबाट प्रयोग हुने
+private balance ~ भित्र सुरक्षित
+@points
+private :: Visible only inside the same class. ~ त्यही class भित्र मात्र।
+Default (no word) :: Visible inside the same package. ~ त्यही package भित्र।
+protected :: Package plus child classes. ~ Package र child class।
+public :: Visible everywhere. ~ जताततै।
+Getter and setter :: Methods that read and safely change a field. ~ Field पढ्ने र जाँचेर बदल्ने method।
+Package :: A folder-like group of related classes, declared with package. ~ सम्बन्धित class को समूह।
+@code java
+public class Main {
+    static class BankAccount {
+        private int balance;
+
+        public int getBalance() {
+            return balance;
+        }
+
+        public boolean deposit(int amount) {
+            if (amount <= 0) return false;
+            balance += amount;
+            return true;
+        }
+    }
+
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+        System.out.println(acc.deposit(1000));
+        System.out.println(acc.deposit(-50));
+        System.out.println(acc.getBalance());
+    }
+}
+@lines
+3 :: No one outside can write acc.balance directly. ~ बाहिरबाट balance सिधै बदल्न मिल्दैन।
+9-13 :: The rule lives in one place and rejects bad amounts. ~ नियम एकै ठाउँमा छ र गलत रकम अस्वीकार गर्छ।
+@output
+true
+false
+1000
+@run
+The negative deposit is refused, so the balance stays correct.
+ऋणात्मक रकम अस्वीकार भएकाले balance ठीक रहन्छ।
+@use
+Medical, school and bank software protect records this way.
+अस्पताल, विद्यालय र bank को software ले record यसरी जोगाउँछ।
+@mcq
+? Which modifier hides a field from other classes? ~ Field लुकाउने modifier कुन?
++ private
+- public
+- static
+! private limits access to the class. ~ private ले class भित्र सीमित गर्छ।
+? A setter is useful because it can ~ Setter किन उपयोगी?
++ Check a value before saving it ~ राख्नुअघि value जाँच्न
+- Make code run faster ~ Code छिटो बनाउन
+- Delete the class ~ Class हटाउन
+! Validation protects the data. ~ जाँचले data जोगाउँछ।
+@qa
+? What are getters and setters? ~ Getter र setter के हुन्?
+! Public methods to read and change private fields. ~ Private field पढ्ने र बदल्ने public method।
+@task
+? Add a setAge that rejects negative ages. ~ ऋणात्मक उमेर नलिने setAge लेख्नुहोस्।
+public class Main {
+    static class Person {
+        private int age;
+        public void setAge(int a) { if (a >= 0) age = a; }
+        public int getAge() { return age; }
+    }
+    public static void main(String[] args) {
+        Person p = new Person();
+        p.setAge(-5);
+        System.out.println(p.getAge());
+    }
+}
+@summary
+Private fields plus checked methods keep objects valid.
+Private field र जाँच गर्ने method ले object सही राख्छन्।
+
+=== abstraction
+# Abstraction ~ Abstraction: जटिलता लुकाउनु
+@intro
+Abstraction shows what something does and hides how it does it. Abstract classes are one Java tool for this.
+Abstraction ले के गर्छ देखाउँछ र कसरी गर्छ लुकाउँछ। Abstract class यसको एउटा तरिका हो।
+@why
+Users of a class can work with a simple idea without learning the details.
+भित्री विवरण नसिकी सरल तरिकाले class प्रयोग गर्न सकिन्छ।
+@life
+You press the accelerator to go faster. You do not need to know how the engine burns fuel.
+गाडी छिटो चलाउन accelerator थिच्नुहुन्छ। Engine भित्र के हुन्छ जान्नु पर्दैन।
+@pics
+🚗 :: You drive ~ तपाईं चलाउनुहुन्छ
+🦶 :: Press one pedal ~ एउटा pedal थिच्ने
+⚙️ :: The engine stays hidden ~ Engine लुकेको हुन्छ
+@visual tree
+abstract Shape :: area() has no body
+  Circle :: area = πr²
+  Rectangle :: area = w × h
+@points
+abstract class :: Cannot be created with new; it is meant to be extended. ~ new ले बनाउन मिल्दैन; extend गर्नका लागि हो।
+abstract method :: Has no body; every concrete child must write it. ~ Body हुँदैन; child ले लेख्नैपर्छ।
+Concrete method :: An abstract class may also contain finished methods. ~ पूरा लेखिएका method पनि राख्न मिल्छ।
+Constructor :: An abstract class may have one, called through super(). ~ super() बाट बोलाइने constructor हुन सक्छ।
+@code java
+public class Main {
+    static abstract class Shape {
+        abstract double area();
+        void describe() {
+            System.out.println("Area: " + area());
+        }
+    }
+    static class Rectangle extends Shape {
+        double area() { return 5 * 3; }
+    }
+    static class Circle extends Shape {
+        double area() { return Math.round(Math.PI * 4 * 100) / 100.0; }
+    }
+
+    public static void main(String[] args) {
+        new Rectangle().describe();
+        new Circle().describe();
+    }
+}
+@lines
+3 :: A promise: every shape can give its area. ~ वाचा: हरेक shape ले area दिन्छ।
+4-6 :: Shared code that uses the promise. ~ त्यो वाचा प्रयोग गर्ने साझा code।
+12 :: Area of radius 2, rounded to two decimals. ~ त्रिज्या 2 को क्षेत्रफल, दुई दशमलवसम्म।
+@output
+Area: 15.0
+Area: 12.57
+@run
+describe() is written once and calls the area() of whichever shape it is.
+describe() एक पटक लेखिएको छ र जुन shape हो त्यसकै area() बोलाउँछ।
+@use
+A game defines abstract Enemy and each enemy type writes its own attack.
+Game मा abstract Enemy हुन्छ र हरेक शत्रुले आफ्नै attack लेख्छ।
+@mcq
+? Can you write new Shape() if Shape is abstract? ~ Shape abstract भए new Shape() लेख्न मिल्छ?
++ No ~ मिल्दैन
+- Yes ~ मिल्छ
+- Only in main ~ main मा मात्र
+! Abstract classes are incomplete. ~ Abstract class अधुरो हुन्छ।
+? An abstract method has ~ Abstract method मा के हुन्छ?
++ No body ~ Body हुँदैन
+- Two bodies ~ दुई body
+- Only a return statement ~ return मात्र
+! The child provides the body. ~ Body child ले दिन्छ।
+@qa
+? How is abstraction different from encapsulation? ~ Abstraction र encapsulation कसरी फरक?
+! Abstraction hides complexity of design; encapsulation protects data. ~ Abstraction ले जटिलता लुकाउँछ; encapsulation ले data जोगाउँछ।
+@task
+? Make an abstract Vehicle with abstract wheels(). ~ abstract wheels() भएको Vehicle बनाउनुहोस्।
+public class Main {
+    static abstract class Vehicle { abstract int wheels(); }
+    static class Bike extends Vehicle { int wheels() { return 2; } }
+    public static void main(String[] args) {
+        System.out.println(new Bike().wheels());
+    }
+}
+@summary
+Abstract classes describe what children must do and share common code.
+Abstract class ले child ले गर्नुपर्ने कुरा तोक्छ र साझा code दिन्छ।
+
+=== interfaces
+# Interfaces ~ Interface: काम गर्ने सम्झौता
+@intro
+An interface is a list of abilities a class promises to have.
+Interface भनेको class ले पूरा गर्ने वाचा गरेका क्षमताको सूची हो।
+@why
+Unrelated classes can share one ability, and one class can have many abilities.
+असम्बन्धित class ले एउटै क्षमता पाउन सक्छन्, र एउटा class ले धेरै क्षमता लिन सक्छ।
+@life
+Any plug that fits the socket standard works, whether it is a fan or a charger.
+Socket को मापदण्ड मिल्ने जुनसुकै plug चल्छ, पंखा होस् वा charger।
+@pics
+🔌 :: The standard socket ~ मापदण्ड socket
+🌀 :: A fan fits ~ पंखा मिल्छ
+🔋 :: A charger fits ~ Charger मिल्छ
+@visual tree
+interface Chargeable :: charge()
+  Phone implements Chargeable
+  Car implements Chargeable
+@points
+implements :: A class agrees to write the interface methods. ~ Class ले interface का method लेख्न स्वीकार्छ।
+Many interfaces :: A class can implement several at once. ~ एकैपटक धेरै implement गर्न मिल्छ।
+default method :: Since Java 8, an interface method may have a body. ~ Java 8 पछि interface method मा body हुन सक्छ।
+static method :: Called through the interface name. ~ Interface को नामबाट बोलाइन्छ।
+Constants :: Fields are public static final automatically. ~ Field आफैँ public static final हुन्छन्।
+Functional interface :: Has exactly one abstract method, so a lambda can fill it. ~ एउटा मात्र abstract method; lambda लेख्न मिल्छ।
+@code java
+public class Main {
+    interface Chargeable {
+        void charge();
+        default void status() { System.out.println("Ready"); }
+    }
+    interface Callable {
+        void call();
+    }
+    static class Phone implements Chargeable, Callable {
+        public void charge() { System.out.println("Phone charging"); }
+        public void call() { System.out.println("Calling..."); }
+    }
+
+    public static void main(String[] args) {
+        Phone p = new Phone();
+        p.charge();
+        p.call();
+        p.status();
+    }
+}
+@lines
+4 :: A ready-made method that classes get for free. ~ Class ले सित्तैँ पाउने method।
+9 :: Phone takes on two abilities. ~ Phone ले दुई क्षमता लिन्छ।
+10-11 :: Implemented methods must be public. ~ Implement गरेका method public हुनुपर्छ।
+@output
+Phone charging
+Calling...
+Ready
+@run
+Phone supplies its own charge and call, and reuses the default status.
+Phone ले आफ्नै charge र call दिन्छ, status भने default प्रयोग गर्छ।
+@use
+Java sorting works with any class that implements Comparable.
+Comparable implement गर्ने जुनसुकै class लाई Java ले sort गर्न सक्छ।
+@mcq
+? Which keyword connects a class to an interface? ~ Class लाई interface सँग जोड्ने keyword?
++ implements
+- extends
+- uses
+! Classes implement; interfaces extend other interfaces. ~ Class ले implements, interface ले extends गर्छ।
+? How many interfaces can a class implement? ~ Class ले कति interface implement गर्न सक्छ?
++ Many ~ धेरै
+- Only one ~ एउटा मात्र
+- None ~ कुनै पनि होइन
+! This is Java's safe form of multiple inheritance. ~ यो Java को multiple inheritance को सुरक्षित रूप हो।
+@qa
+? What is a default method? ~ Default method के हो?
+! An interface method with a body. ~ Body भएको interface method।
+@task
+? Make a Printable interface and implement it. ~ Printable interface बनाई implement गर्नुहोस्।
+public class Main {
+    interface Printable { void print(); }
+    public static void main(String[] args) {
+        Printable p = () -> System.out.println("Printed");
+        p.print();
+    }
+}
+@summary
+Interfaces describe abilities; classes implement them.
+Interface ले क्षमता बताउँछ; class ले पूरा गर्छ।

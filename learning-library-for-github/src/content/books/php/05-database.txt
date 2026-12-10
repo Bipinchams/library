@@ -1,0 +1,453 @@
+%part MySQL, security and project ~ MySQL, security र project
+
+=== db-connect
+# Connecting to MySQL with PDO ~ PDO बाट MySQL जोड्ने
+@intro
+PDO is PHP's standard way to talk to databases such as MySQL.
+PDO भनेको MySQL जस्ता database सँग बोल्ने PHP को मानक तरिका हो।
+@why
+Users, products and posts must survive after the script ends.
+Script सकिए पनि user, product, post रहनुपर्छ।
+@life
+Opening a phone line to the record office before asking questions.
+सोध्नुअघि कार्यालयमा फोन जोड्नु।
+@pics
+🔌 :: connect ~ जोड्ने
+🗄️ :: database
+🔑 :: user and password
+@visual chain
+PHP ~ script
+PDO ~ पुल
+MySQL ~ database
+@points
+DSN :: mysql:host=...;dbname=...;charset=utf8mb4 ~ कहाँ र कुन database।
+ERRMODE_EXCEPTION :: Errors become exceptions (default from PHP 8). ~ Error exception बन्छ।
+utf8mb4 :: Stores Nepali, Japanese and emoji correctly. ~ नेपाली, जापानी, emoji सही।
+secrets :: Keep the password out of public files and Git. ~ Password सार्वजनिक file र Git मा नराख्नुहोस्।
+@code php
+<?php
+// Needs a MySQL database "school" and a user "student" with password "secret"
+$dsn = "mysql:host=localhost;dbname=school;charset=utf8mb4";
+
+try {
+    $pdo = new PDO($dsn, "student", "secret", [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);
+    echo "Connected\n";
+} catch (PDOException $e) {
+    error_log($e->getMessage());
+    echo "Cannot connect right now\n";
+}
+@lines
+3 :: Server, database name and character set. ~ Server, database र character set।
+6-9 :: Opens the connection with useful options. ~ उपयोगी विकल्पसहित जोड्छ।
+11-13 :: Logs the real error but shows a plain message. ~ साँचो error log, user लाई सादा सन्देश।
+@output
+Connected
+@run
+With a running MySQL server and that account, it prints Connected.
+MySQL server र त्यो account भए Connected छापिन्छ।
+@use
+Most sites keep this code in db.php and require it on each page.
+धेरै site ले यो db.php मा राखी हरेक page मा require गर्छन्।
+@mcq
+? What does DSN describe? ~ DSN ले के बताउँछ?
++ The database type, host and name
+- The page colour
+- The user's browser
+! The user and password are separate arguments. ~ user, password अलग argument।
+? Which charset handles all languages and emoji? ~ सबै भाषा र emoji का लागि?
++ utf8mb4
+- latin1
+- ascii
+! utf8mb4 is full Unicode. ~ utf8mb4 पूरा Unicode।
+@qa
+? Why not print the database error to visitors? ~ Database error किन नदेखाउने?
+! It may reveal names, paths or passwords. ~ नाम, path वा password खुल्न सक्छ।
+@task
+? How do you create the database and user in MySQL? ~ MySQL मा database र user कसरी बनाउने?
+! CREATE DATABASE school; CREATE USER 'student'@'localhost' IDENTIFIED BY 'secret'; GRANT ALL ON school.* TO 'student'@'localhost';
+@summary
+new PDO with a DSN, user and password, inside try and catch.
+try-catch भित्र DSN, user, password सहित new PDO।
+
+=== crud
+# CRUD with Prepared Statements ~ Prepared statement बाट CRUD
+@intro
+CRUD means create, read, update and delete. Prepared statements send SQL and values separately.
+CRUD भनेको बनाउने, पढ्ने, बदल्ने र मेटाउने। Prepared statement ले SQL र value अलग पठाउँछ।
+@why
+Nearly every application does these four things, and values must never be glued into SQL.
+झन्डै हरेक application ले यी चार काम गर्छ, र value लाई SQL मा कहिल्यै जोड्नु हुँदैन।
+@life
+A library card box: add a card, find it, correct it, remove it.
+Library को card box: थप्ने, खोज्ने, सच्याउने, हटाउने।
+@pics
+➕ :: create
+📖 :: read
+✏️ :: update
+🗑️ :: delete
+@visual table
+Action | SQL
+Create | INSERT
+Read | SELECT
+Update | UPDATE ... WHERE
+Delete | DELETE ... WHERE
+@points
+prepare :: Writes SQL with ? or :name placeholders. ~ placeholder सहित SQL।
+execute :: Sends the values. ~ value पठाउँछ।
+fetch / fetchAll :: Get one row or all rows. ~ एक वा सबै row।
+WHERE :: Without it UPDATE and DELETE affect every row. ~ नभए सबै row।
+@code php
+<?php
+$pdo = new PDO("mysql:host=localhost;dbname=school;charset=utf8mb4", "student", "secret");
+$pdo->exec("DROP TABLE IF EXISTS students");
+$pdo->exec("CREATE TABLE students (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), marks INT)");
+
+$add = $pdo->prepare("INSERT INTO students (name, marks) VALUES (?, ?)");
+$add->execute(["Ram", 70]);
+$add->execute(["Gita", 85]);
+
+$pdo->prepare("UPDATE students SET marks = ? WHERE name = ?")->execute([75, "Ram"]);
+$pdo->prepare("DELETE FROM students WHERE name = :name")->execute(["name" => "Gita"]);
+
+$stmt = $pdo->query("SELECT id, name, marks FROM students");
+foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+    echo $row["id"], " ", $row["name"], " ", $row["marks"], "\n";
+}
+@lines
+3-4 :: Makes a fresh table for the demo. ~ Demo का लागि नयाँ table।
+6-8 :: One prepared INSERT used twice. ~ एउटै INSERT दुईपटक।
+10-11 :: Update and delete with a WHERE condition. ~ WHERE सहित बदल्ने र मेटाउने।
+13-16 :: Reads and prints what is left. ~ बाँकी पढी देखाउँछ।
+@output
+1 Ram 75
+@run
+Two students are added, Ram is changed and Gita removed.
+दुई विद्यार्थी थपिन्छन्, Ram बदलिन्छ, Gita हट्छ।
+@use
+Admin pages add, edit and remove products this way.
+Admin page ले यसरी product थप्छ, बदल्छ, हटाउँछ।
+@mcq
+? Which prevents SQL injection? ~ SQL injection रोक्ने?
++ Prepared statements
+- Joining strings
+- Using echo
+! Values are never read as SQL. ~ Value लाई SQL मानिँदैन।
+? What happens with DELETE without WHERE? ~ WHERE बिना DELETE?
++ All rows are deleted
+- Nothing happens
+- Only the last row
+! Always check the condition. ~ शर्त सधैँ जाँच्नुहोस्।
+@qa
+? What does ? mean in the SQL? ~ SQL मा ? को अर्थ?
+! A placeholder filled by execute. ~ execute ले भर्ने ठाउँ।
+@task
+? Prepare a query that finds students above a mark. ~ अंकभन्दा माथिका विद्यार्थी खोज्नुहोस्।
+<?php
+$pdo = new PDO("mysql:host=localhost;dbname=school", "student", "secret");
+$stmt = $pdo->prepare("SELECT name FROM students WHERE marks > ?");
+$stmt->execute([60]);
+print_r($stmt->fetchAll(PDO::FETCH_COLUMN));
+@summary
+Use prepare and execute for every value, and WHERE for updates and deletes.
+हरेक value मा prepare, execute; बदल्दा-मेटाउँदा WHERE।
+
+=== security
+# Web Security: XSS, SQL Injection and CSRF ~ Web सुरक्षा
+@intro
+The most common attacks put harmful script, SQL or fake requests into your site.
+सबैभन्दा सामान्य आक्रमणले site मा खराब script, SQL वा नक्कली request हाल्छन्।
+@why
+One weak input can expose every user's data.
+एउटा कमजोर input ले सबै user को data खोल्न सक्छ।
+@life
+Lock the doors, check who is calling and never sign a blank paper.
+ढोका बन्द गर्ने, को आयो जाँच्ने, खाली कागजमा सही नगर्ने।
+@pics
+🛡️ :: protect ~ जोगाउने
+💉 :: injection
+🎭 :: fake request ~ नक्कली request
+@visual table
+Attack | What it does | Defence
+XSS | runs script in other users' browsers | htmlspecialchars on output
+SQL injection | changes your query | prepared statements
+CSRF | makes a logged-in user send a request | secret token in forms
+@points
+never trust :: Treat all input as unsafe. ~ हरेक input असुरक्षित मान्नुहोस्।
+token :: Random, stored in the session, compared with hash_equals. ~ session मा राखी hash_equals ले तुलना।
+updates :: Keep PHP and libraries current. ~ PHP र library अद्यावधिक राख्नुहोस्।
+HTTPS :: Protects data on the way. ~ बाटोमा data जोगाउँछ।
+@code php
+<?php
+$comment = '<script>alert("hacked")</script>';
+echo htmlspecialchars($comment), "\n";
+
+// CSRF token
+$token = bin2hex(random_bytes(16));
+echo strlen($token), " characters\n";
+
+$sent = $token;           // from the form
+echo hash_equals($token, $sent) ? "request accepted" : "blocked", "\n";
+echo hash_equals($token, "guess") ? "request accepted" : "blocked", "\n";
+@lines
+2-3 :: The script is shown as text and cannot run. ~ Script text मात्र भई चल्दैन।
+6-7 :: A secret random value, different every time. ~ हरेक पटक फरक गोप्य value।
+9-11 :: Accept only a form that returns the same token. ~ उही token फर्काउने form मात्र।
+@output
+&lt;script&gt;alert(&quot;hacked&quot;)&lt;/script&gt;
+32 characters
+request accepted
+blocked
+@run
+The dangerous text is neutralised and a wrong token is refused.
+खतरनाक text निष्क्रिय हुन्छ र गलत token अस्वीकार।
+@use
+Frameworks add CSRF tokens and escaping automatically.
+Framework ले CSRF token र escape आफैँ थप्छन्।
+@mcq
+? Which stops XSS when showing a comment? ~ XSS रोक्ने?
++ htmlspecialchars
+- password_hash
+- trim
+! It turns < into a harmless entity. ~ < लाई निरापद बनाउँछ।
+? What does a CSRF token prove? ~ CSRF token ले के प्रमाणित गर्छ?
++ The form came from your own site
+- The password is correct
+- The page is fast
+! Other sites cannot know the token. ~ अरू site लाई token थाहा हुँदैन।
+@qa
+? How do prepared statements stop injection? ~ Prepared statement ले कसरी रोक्छ?
+! The SQL is fixed first and values are sent separately. ~ SQL पहिले तय हुन्छ, value अलग जान्छ।
+@task
+? Print a user's name safely inside HTML. ~ HTML भित्र नाम सुरक्षित देखाउनुहोस्।
+<?php
+$name = "<b>Bad</b>";
+echo "<p>", htmlspecialchars($name, ENT_QUOTES, "UTF-8"), "</p>\n";
+@summary
+Escape output, use prepared statements and protect forms with tokens.
+Output escape, prepared statement र form मा token प्रयोग गर्नुहोस्।
+
+=== passwords
+# Passwords and Login ~ Password र login
+@intro
+Passwords are never stored as text. password_hash makes a one-way hash and password_verify checks it.
+Password कहिल्यै text मा राखिँदैन। password_hash ले एकतर्फी hash बनाउँछ, password_verify ले जाँच्छ।
+@why
+If the database leaks, plain passwords would harm users everywhere.
+Database चुहिए सादा password ले user लाई सबैतिर हानि गर्छ।
+@life
+A seal that can be compared but not opened again.
+मिलाउन सकिने तर खोल्न नसकिने छाप।
+@pics
+🔑 :: password
+🧂 :: salt: added automatically ~ salt: आफैँ थपिन्छ
+✅ :: verify
+@visual flow
+Register: hash the password ~ दर्तामा hash :: password_hash
+Save only the hash ~ hash मात्र राख्ने
+Login: compare ~ login मा तुलना :: password_verify
+Start the session ~ session सुरु
+@points
+PASSWORD_DEFAULT :: The current recommended algorithm. ~ हालको सिफारिस algorithm।
+VARCHAR(255) :: Leave room for the hash. ~ hash का लागि ठाउँ।
+same message :: Say "wrong email or password", not which one. ~ कुन गलत भनी नखुलाउनुहोस्।
+session_regenerate_id :: Call it after a successful login. ~ सफल login पछि।
+@code php
+<?php
+$stored = password_hash("momo123", PASSWORD_DEFAULT);
+
+function login(string $try, string $hash): string
+{
+    return password_verify($try, $hash) ? "Welcome" : "Wrong email or password";
+}
+
+echo strlen($stored) >= 60 ? "hash saved" : "problem", "\n";
+echo $stored === "momo123" ? "plain text!" : "not plain text", "\n";
+echo login("momo123", $stored), "\n";
+echo login("chowmein", $stored), "\n";
+@lines
+2 :: Creates a hash with a random salt. ~ Random salt सहित hash।
+4-7 :: Compares a typed password with the hash. ~ लेखिएको password लाई hash सँग मिलाउँछ।
+9-12 :: The real password works, another does not. ~ सही password चल्छ, अर्को चल्दैन।
+@output
+hash saved
+not plain text
+Welcome
+Wrong email or password
+@run
+The hash is long and unreadable, yet the correct password is recognised.
+Hash लामो र नपढिने हुन्छ, तैपनि सही password चिनिन्छ।
+@use
+Every login system should work this way.
+हरेक login प्रणाली यसरी नै हुनुपर्छ।
+@mcq
+? Which checks a typed password? ~ लेखिएको password जाँच्ने?
++ password_verify
+- password_hash and ==
+- md5
+! A new hash differs every time. ~ नयाँ hash हरेक पटक फरक।
+? Should you use md5 for passwords? ~ md5 प्रयोग गर्ने?
++ No, it is too fast to crack
+- Yes, it is best
+- Only for admins
+! Use password_hash. ~ password_hash प्रयोग गर्नुहोस्।
+@qa
+? Why is the salt useful? ~ Salt किन?
+! The same password gives different hashes. ~ उही password ले फरक hash दिन्छ।
+@task
+? Hash "secret" and verify it. ~ "secret" hash गरी जाँच्नुहोस्।
+<?php
+$h = password_hash("secret", PASSWORD_DEFAULT);
+echo password_verify("secret", $h) ? "yes" : "no", "\n";
+@summary
+Store password_hash results, check with password_verify, and renew the session.
+password_hash राख्नुहोस्, password_verify ले जाँच्नुहोस्, session नयाँ पार्नुहोस्।
+
+=== composer
+# Composer and Frameworks ~ Composer र framework
+@intro
+Composer installs PHP libraries. Frameworks such as Laravel give a ready structure for big sites.
+Composer ले PHP library राख्छ। Laravel जस्ता framework ले ठूला site को तयार ढाँचा दिन्छन्।
+@why
+You reuse tested code for email, PDF and routing instead of writing it all.
+Email, PDF, routing आफैँ लेख्नुको सट्टा जाँचिएको code प्रयोग हुन्छ।
+@life
+Buying a ready engine instead of building one in your garage.
+घरमै engine बनाउनुको सट्टा तयार किन्नु।
+@pics
+📦 :: package
+🧰 :: framework
+🔒 :: composer.lock
+@visual tree
+project
+  composer.json ~ what you need
+  composer.lock ~ exact versions
+  vendor ~ downloaded code
+@points
+composer require :: Adds a package. ~ package थप्छ।
+autoload :: require 'vendor/autoload.php' loads all classes. ~ सबै class load हुन्छ।
+vendor :: Do not commit it to Git. ~ Git मा नराख्नुहोस्।
+MVC :: Model, View, Controller: the pattern many frameworks use. ~ धेरै framework को ढाँचा।
+@code bash
+composer init
+composer require vlucas/phpdotenv
+composer install
+composer create-project laravel/laravel my-app
+@lines
+1 :: Creates composer.json by asking questions. ~ प्रश्न सोधी composer.json बनाउँछ।
+2 :: Adds a library that reads .env settings. ~ .env पढ्ने library थप्छ।
+3 :: Installs what the lock file lists. ~ lock file अनुसार राख्छ।
+4 :: Starts a new Laravel project. ~ नयाँ Laravel project।
+@run
+Composer downloads packages from the internet into the vendor folder.
+Composer ले internet बाट package vendor folder मा ल्याउँछ।
+@use
+Teams share composer.json so everyone gets the same libraries.
+Team ले composer.json बाँड्छन् ताकि सबैले उही library पाऊन्।
+@mcq
+? Which file lists your required packages? ~ चाहिने package कुन file मा?
++ composer.json
+- index.html
+- php.ini
+! The lock file records exact versions. ~ lock file ले ठ्याक्कै version राख्छ।
+? Where are packages downloaded? ~ Package कहाँ आउँछ?
++ vendor/
+- public/
+- images/
+! vendor is rebuilt by composer install. ~ composer install ले फेरि बनाउँछ।
+@qa
+? Name a popular PHP framework. ~ प्रसिद्ध PHP framework?
+! Laravel (also Symfony and CodeIgniter). ~ Laravel (Symfony, CodeIgniter पनि)।
+@task
+? Which command adds a package? ~ Package थप्ने command?
+! composer require vendor/package
+@summary
+Composer manages libraries; frameworks give structure. Learn plain PHP first.
+Composer ले library, framework ले ढाँचा दिन्छ। पहिले सादा PHP सिक्नुहोस्।
+
+=== project
+# Project: A Guestbook with MySQL ~ परियोजना: MySQL guestbook
+@intro
+This project reads a form, validates it, saves to MySQL with PDO and shows the messages safely.
+यो project ले form पढ्छ, जाँच्छ, PDO बाट MySQL मा राख्छ र सन्देश सुरक्षित देखाउँछ।
+@why
+It joins almost everything in this book into one working page.
+यस किताबका झन्डै सबै कुरा एउटै page मा जोडिन्छन्।
+@life
+A visitor book at a museum: write your name and message, read others'.
+संग्रहालयको आगन्तुक पुस्तिका: आफ्नो लेख्ने, अरूको पढ्ने।
+@pics
+📝 :: form
+🗄️ :: database
+💬 :: messages ~ सन्देश
+@visual flow
+Show the form ~ form देखाउने
+Check the input ~ input जाँच्ने
+Insert safely ~ सुरक्षित राख्ने :: prepare
+List messages ~ सन्देश देखाउने :: htmlspecialchars
+@points
+one file :: Start small, then split into db.php and views. ~ सानोबाट सुरु गरी पछि छुट्याउनुहोस्।
+redirect :: After saving use header("Location: ..."). ~ राखेपछि redirect।
+CSRF :: Add the token from the security lesson. ~ Security पाठको token थप्नुहोस्।
+next step :: Add edit and delete for the owner. ~ Edit र delete थप्नुहोस्।
+@code php
+<?php
+$pdo = new PDO("mysql:host=localhost;dbname=school;charset=utf8mb4", "student", "secret");
+$pdo->exec("CREATE TABLE IF NOT EXISTS guestbook (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(50), message VARCHAR(200))");
+
+$name = trim($_POST["name"] ?? "");
+$message = trim($_POST["message"] ?? "");
+
+if (($_SERVER["REQUEST_METHOD"] ?? "GET") === "POST" && $name !== "" && $message !== "") {
+    $pdo->prepare("INSERT INTO guestbook (name, message) VALUES (?, ?)")->execute([$name, $message]);
+    header("Location: " . $_SERVER["PHP_SELF"]);
+    exit;
+}
+?>
+<form method="post">
+  <input name="name" maxlength="50" placeholder="Name" required>
+  <input name="message" maxlength="200" placeholder="Message" required>
+  <button>Sign</button>
+</form>
+<ul>
+<?php foreach ($pdo->query("SELECT name, message FROM guestbook ORDER BY id DESC") as $row): ?>
+  <li><b><?= htmlspecialchars($row["name"]) ?></b>: <?= htmlspecialchars($row["message"]) ?></li>
+<?php endforeach; ?>
+</ul>
+@lines
+2-3 :: Connects and creates the table once. ~ जोडी table एकपटक बनाउँछ।
+5-6 :: Reads and cleans the fields. ~ field पढी सफा गर्छ।
+8-12 :: Saves valid posts, then redirects. ~ सही post राखी redirect।
+14-18 :: The form. ~ Form।
+20-22 :: Shows every message safely. ~ हरेक सन्देश सुरक्षित देखाउँछ।
+@run
+Open it in a browser, sign the book and your message appears at the top of the list.
+Browser मा खोली sign गर्दा तपाईंको सन्देश सूचीको माथि देखिन्छ।
+@use
+Comment sections and contact boards are built on this pattern.
+Comment भाग र सम्पर्क board यही ढाँचामा बन्छन्।
+@mcq
+? Why redirect after saving? ~ राखेपछि redirect किन?
++ So a page refresh does not send the form again
+- To delete the data
+- To change the colour
+! This is the Post/Redirect/Get pattern. ~ यो Post/Redirect/Get ढाँचा हो।
+? Which protects the displayed message? ~ देखाइने सन्देश जोगाउने?
++ htmlspecialchars
+- execute
+- exit
+! It escapes HTML. ~ HTML escape गर्छ।
+@qa
+? What is still missing for a public site? ~ सार्वजनिक site मा अझै के चाहिन्छ?
+! A CSRF token, spam protection and error handling. ~ CSRF token, spam रोकथाम र error सम्हाल्ने।
+@task
+? Add a count of messages above the list. ~ सूचीमाथि सन्देश संख्या देखाउनुहोस्।
+<?php
+$pdo = new PDO("mysql:host=localhost;dbname=school", "student", "secret");
+$total = $pdo->query("SELECT COUNT(*) FROM guestbook")->fetchColumn();
+echo "<p>$total messages</p>";
+@summary
+Validate, insert with prepare, redirect and escape on output.
+जाँच, prepare ले राख्ने, redirect र output escape।

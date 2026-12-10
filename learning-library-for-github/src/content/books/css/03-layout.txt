@@ -1,0 +1,616 @@
+%part Box model and layout ~ Box model र layout
+
+=== box-model
+# The Box Model ~ बक्स मोडेल
+@intro
+Every element is a box made of content, padding, border and margin.
+हरेक element content, padding, border र margin मिलेर बनेको box हो।
+@why
+Almost every spacing problem is solved by knowing which of the four to change.
+ठाउँ सम्बन्धी झन्डै हरेक समस्या चारमध्ये कुन बदल्ने भन्ने जानेर सुल्झिन्छ।
+@life
+A gift: the item, bubble wrap (padding), the box wall (border) and space between parcels (margin).
+उपहार: भित्रको सामान, bubble wrap (padding), box को भित्ता (border) र parcel बीचको ठाउँ (margin)।
+@pics
+🎁 :: content and padding ~ content र padding
+📦 :: border
+↔️ :: margin: space outside ~ margin: बाहिरी ठाउँ
+@visual layers
+margin ~ बाहिरी ठाउँ
+border ~ किनारा
+padding ~ भित्री ठाउँ
+content ~ अक्षर वा तस्बिर
+@points
+box-sizing :: border-box makes width include padding and border. ~ border-box ले width भित्रै padding, border गन्छ।
+shorthand :: margin: top right bottom left (clockwise). ~ घडीको दिशामा: माथि, दायाँ, तल, बायाँ।
+auto :: margin: 0 auto centres a block with a width. ~ चौडाइ भएको block बीचमा राख्छ।
+collapse :: Vertical margins of blocks merge into the larger one. ~ ठाडो margin जोडिएर ठूलो मात्र रहन्छ।
+@code html
+<style>
+  div { width: 200px; padding: 16px; border: 4px solid #7c3aed; margin: 10px auto; background: #ede9fe; }
+  .a { box-sizing: content-box; }
+  .b { box-sizing: border-box; }
+</style>
+<div class="a">content-box: 240px wide</div>
+<div class="b">border-box: 200px wide</div>
+@lines
+2 :: Width 200, padding 16, border 4 and automatic side margins. ~ चौडाइ 200, padding 16, border 4 र छेउमा auto margin।
+3 :: Default: 200 + 32 + 8 = 240px. ~ Default: 200 + 32 + 8 = 240px।
+4 :: The total stays 200px. ~ जम्मा 200px नै रहन्छ।
+@run
+Both boxes are centred, but the first is wider than the second.
+दुवै box बीचमा हुन्छन्, तर पहिलो दोस्रोभन्दा चौडा हुन्छ।
+@use
+Most projects start with * { box-sizing: border-box; } to make sizes predictable.
+धेरै project ले आकार अनुमान गर्न सजिलो होस् भनेर * { box-sizing: border-box; } बाट सुरु गर्छन्।
+@mcq
+? Which space is inside the border? ~ Border भित्रको ठाउँ?
++ padding
+- margin
+- outline
+! margin is outside. ~ margin बाहिर हुन्छ।
+? With border-box, width: 300px and padding 20px, how wide is the box? ~ box कति चौडा?
++ 300px
+- 340px
+- 260px
+! Padding is counted inside the width. ~ padding width भित्रै गनिन्छ।
+@qa
+? What is margin collapsing? ~ Margin collapsing के हो?
+! Two touching vertical margins become one, the larger. ~ जोडिएका दुई ठाडो margin मध्ये ठूलो मात्र रहन्छ।
+@task
+? Give a box 20px inside space and 30px outside space. ~ 20px भित्री र 30px बाहिरी ठाउँ दिनुहोस्।
+<div style="padding: 20px; margin: 30px; border: 1px solid;">Box</div>
+@summary
+content, padding, border, margin: border-box makes sizing easy.
+content, padding, border, margin: border-box ले आकार मिलाउन सजिलो बनाउँछ।
+
+=== display
+# display and visibility ~ display र visibility
+@intro
+display decides how a box behaves: block takes a full line, inline flows with text, and none removes it.
+display ले box कसरी बस्ने तय गर्छ: block ले पूरा line लिन्छ, inline अक्षरसँग बग्छ, none ले हटाउँछ।
+@why
+Changing display turns a list into a menu or hides a panel.
+display बदलेर list लाई menu बनाउन वा panel लुकाउन सकिन्छ।
+@life
+Block is a bus that fills the lane; inline is people walking in a row.
+Block भनेको पूरा lane ओगट्ने bus; inline लहरमा हिँड्ने मानिस हुन्।
+@pics
+🧱 :: block
+➡️ :: inline
+👻 :: none: gone ~ none: हराएको
+@visual table
+Value | New line? | Width and height work?
+block | yes | yes
+inline | no | no
+inline-block | no | yes
+none | removed | -
+flex / grid | yes | yes, and children are laid out
+@points
+display: none :: Takes no space and is hidden from screen readers. ~ ठाउँ लिँदैन र screen reader लाई पनि देखिँदैन।
+visibility: hidden :: Invisible but still takes space. ~ देखिँदैन तर ठाउँ ओगट्छ।
+opacity: 0 :: Transparent but still clickable. ~ पारदर्शी तर click हुन्छ।
+inline-block :: Sits in a line yet accepts size. ~ Line मा बस्छ र आकार पनि लिन्छ।
+@code html
+<style>
+  span { background: #fde68a; width: 120px; padding: 4px; }
+  .block { display: block; }
+  .ib { display: inline-block; }
+  .hide { display: none; }
+  .ghost { visibility: hidden; }
+</style>
+<span>inline</span> <span class="ib">inline-block</span>
+<span class="block">block</span>
+<span class="hide">gone</span>
+<span class="ghost">ghost</span>
+<p>Text after the ghost.</p>
+@lines
+2 :: Width is ignored while the span is inline. ~ span inline हुँदा width मानिँदैन।
+3-4 :: Two ways that make width work. ~ width चल्ने दुई तरिका।
+5-6 :: Removed versus invisible. ~ हटाइएको र अदृश्यको फरक।
+@run
+The first span is only as wide as its word, the others are 120px. The ghost leaves an empty gap; the removed one leaves none.
+पहिलो span शब्द जति मात्र, अरू 120px चौडा। ghost ले खाली ठाउँ छोड्छ; हटाइएकोले छोड्दैन।
+@use
+Mobile menus switch from display: none to flex when opened.
+Mobile menu खोल्दा display: none बाट flex हुन्छ।
+@mcq
+? Which keeps the space but hides the element? ~ ठाउँ राखी लुकाउने?
++ visibility: hidden
+- display: none
+- display: block
+! none removes the box completely. ~ none ले box पूरै हटाउँछ।
+? Can an inline span take width: 200px? ~ inline span ले width लिन्छ?
++ No
+- Yes
+- Only on phones
+! Use inline-block or block. ~ inline-block वा block प्रयोग गर्नुहोस्।
+@qa
+? When use inline-block? ~ inline-block कहिले?
+! For items side by side that need their own size, like tags. ~ छेउछेउ बस्ने तर आकार चाहिने कुरामा, जस्तै tag।
+@task
+? Hide an element with class closed. ~ closed class भएको element लुकाउनुहोस्।
+<style>
+  .closed { display: none; }
+</style>
+<div class="closed">Secret</div>
+@summary
+display controls the box type; none removes, visibility hides.
+display ले box को प्रकार; none ले हटाउँछ, visibility ले लुकाउँछ।
+
+=== overflow
+# Size Limits and Overflow ~ आकारको सीमा र overflow
+@intro
+min and max sizes set limits; overflow says what happens when content is bigger than its box.
+min र max ले सीमा तोक्छन्; overflow ले content box भन्दा ठूलो हुँदा के गर्ने भन्छ।
+@why
+Real text is often longer than expected. Limits stop layouts from breaking.
+वास्तविक text सोचेभन्दा लामो हुन्छ। सीमाले layout बिग्रन दिँदैन।
+@life
+An overfull bag: things stick out, get cut, or you open a side pocket.
+भरिभराउ झोला: सामान बाहिर निस्कन्छ, काटिन्छ वा अर्को खल्ती खोलिन्छ।
+@pics
+🎒 :: too much content ~ धेरै content
+✂️ :: hidden: cut ~ hidden: काटिने
+📜 :: auto: scroll ~ auto: scroll
+@visual table
+overflow value | Result
+visible | spills out (default)
+hidden | cut off
+scroll | scroll bars always
+auto | scroll bars only when needed
+@points
+max-width :: Lets a box shrink on small screens. ~ सानो screen मा box सानो हुन दिन्छ।
+min-height :: At least this tall, but can grow. ~ कम्तीमा यति अग्लो, बढ्न मिल्छ।
+fit-content :: As wide as the content needs. ~ Content जति मात्र चौडा।
+overflow-wrap :: anywhere breaks very long words. ~ धेरै लामो शब्द टुक्र्याउँछ।
+@code html
+<style>
+  div { width: 180px; height: 60px; border: 2px solid #475569; margin-bottom: 40px; }
+  .auto { overflow: auto; }
+  .hidden { overflow: hidden; }
+</style>
+<div class="auto">auto: one two three four five six seven eight nine ten eleven twelve thirteen fourteen</div>
+<div class="hidden">hidden: one two three four five six seven eight nine ten eleven twelve thirteen fourteen</div>
+@lines
+2 :: A small fixed box. ~ सानो स्थिर box।
+3 :: Scroll bar appears because the text is long. ~ Text लामो भएकाले scroll bar आउँछ।
+4 :: Extra text is cut off. ~ बढी text काटिन्छ।
+@run
+The first box can be scrolled; the second simply cuts the rest.
+पहिलो box scroll हुन्छ; दोस्रोले बाँकी काट्छ।
+@use
+Chat windows use overflow: auto so old messages can be scrolled.
+Chat window ले पुराना सन्देश scroll गर्न overflow: auto प्रयोग गर्छ।
+@mcq
+? Which adds scroll bars only when needed? ~ चाहिँदा मात्र scroll?
++ overflow: auto
+- overflow: scroll
+- overflow: visible
+! scroll shows them always. ~ scroll ले सधैँ देखाउँछ।
+? Which lets a box be at most 600px but smaller on phones? ~ बढीमा 600px तर phone मा सानो?
++ max-width: 600px
+- width: 600px
+- min-width: 600px
+! A fixed width cannot shrink. ~ स्थिर width सानो हुँदैन।
+@qa
+? Why avoid a fixed height on text boxes? ~ Text box मा स्थिर height किन नराख्ने?
+! Longer text or larger fonts would spill out. ~ लामो text वा ठूलो font बाहिर जान्छ।
+@task
+? Make a 100px tall box that scrolls. ~ scroll हुने 100px अग्लो box बनाउनुहोस्।
+<div style="height: 100px; overflow: auto; border: 1px solid;">Long text<br>1<br>2<br>3<br>4<br>5<br>6</div>
+@summary
+Use max-width and min-height; choose overflow for extra content.
+max-width, min-height प्रयोग गर्नुहोस्; बढी content का लागि overflow रोज्नुहोस्।
+
+=== position
+# Positioning ~ ठाउँ तोक्ने (position)
+@intro
+position moves a box out of the normal flow or keeps it fixed on the screen.
+position ले box लाई सामान्य बहावबाट सार्छ वा screen मा स्थिर राख्छ।
+@why
+Badges, sticky headers and pop-ups need an exact place.
+Badge, टाँसिने header र popup लाई निश्चित ठाउँ चाहिन्छ।
+@life
+A sticky note on a page, or a clock fixed to the wall while you walk around.
+पानामा टाँसेको note, वा तपाईं हिँड्दा पनि भित्तामा स्थिर घडी।
+@pics
+📌 :: fixed
+🏷️ :: absolute: badge ~ absolute: badge
+🧲 :: sticky: sticks while scrolling ~ sticky: scroll गर्दा टाँसिने
+@visual table
+Value | Placed relative to | Keeps its space?
+static | normal flow | yes
+relative | its own normal place | yes
+absolute | nearest positioned ancestor | no
+fixed | the window | no
+sticky | normal until it reaches an edge | yes
+@points
+top, right, bottom, left :: Offsets for positioned elements. ~ Position गरिएका element को दूरी।
+z-index :: Higher numbers appear on top. ~ ठूलो अंक माथि देखिन्छ।
+containing block :: Give the parent position: relative for an absolute child. ~ absolute child का लागि parent मा relative राख्नुहोस्।
+inset: 0 :: Short for all four sides being 0. ~ चारै तर्फ 0 को छोटो रूप।
+@code html
+<style>
+  .card { position: relative; width: 200px; height: 70px; background: #e0e7ff; padding: 10px; }
+  .badge { position: absolute; top: -8px; right: -8px; background: #dc2626; color: white; border-radius: 50%; padding: 6px 10px; }
+  .bar { position: sticky; top: 0; background: #1e293b; color: white; padding: 6px; }
+</style>
+<div class="bar">I stick to the top</div>
+<br>
+<div class="card">Messages <span class="badge">3</span></div>
+<div style="height: 400px">Scroll down.</div>
+@lines
+2 :: The card becomes the reference for the badge. ~ Card badge को आधार बन्छ।
+3 :: The badge sits on the top right corner. ~ Badge माथिल्लो दायाँ कुनामा बस्छ।
+4 :: The bar stays at the top while scrolling. ~ Scroll गर्दा bar माथि नै रहन्छ।
+@run
+A red number sits on the card corner and the dark bar stays visible when you scroll.
+Card को कुनामा रातो अंक देखिन्छ र scroll गर्दा गाढा bar देखिइरहन्छ।
+@use
+Shopping carts show the item count as an absolute badge.
+Shopping cart ले सामानको संख्या absolute badge मा देखाउँछ।
+@mcq
+? Which stays in place while the page scrolls? ~ Scroll गर्दा पनि त्यहीँ रहने?
++ position: fixed
+- position: relative
+- position: static
+! fixed is tied to the window. ~ fixed window सँग बाँधिन्छ।
+? An absolute element is placed relative to what? ~ absolute कसको आधारमा?
++ The nearest positioned ancestor
+- Always the body text
+- Its next sibling
+! Add position: relative to the parent. ~ parent मा relative राख्नुहोस्।
+@qa
+? What does z-index do? ~ z-index ले के गर्छ?
+! Orders overlapping positioned elements front to back. ~ खप्टिएका element को अगाडि-पछाडि क्रम मिलाउँछ।
+@task
+? Fix a button to the bottom right. ~ तल दायाँ button स्थिर गर्नुहोस्।
+<button style="position: fixed; right: 16px; bottom: 16px;">Top</button>
+@summary
+relative, absolute, fixed and sticky place boxes; z-index orders them.
+relative, absolute, fixed, sticky ले ठाउँ दिन्छन्; z-index ले क्रम।
+
+=== float
+# Float and Clear ~ Float र clear
+@intro
+float pushes an element to one side so text wraps around it. clear moves content below floats.
+float ले element लाई एक छेउमा सार्छ र अक्षर वरिपरि घुम्छ। clear ले content लाई तल सार्छ।
+@why
+It is still the right tool for wrapping text around a picture, and old sites use it for layout.
+तस्बिर वरिपरि अक्षर घुमाउन अझै उपयोगी छ, र पुराना site ले layout मा प्रयोग गर्छन्।
+@life
+A newspaper photo with the story flowing around it.
+अखबारको photo र त्यसको वरिपरि बग्ने समाचार।
+@pics
+📰 :: text wraps ~ अक्षर घुम्छ
+⬅️ :: float: left
+🧹 :: clear
+@visual chain
+Float image ~ तस्बिर float
+Text wraps ~ अक्षर वरिपरि
+Clear ~ तल जानुहोस् :: clear: both
+@points
+float: left / right :: Moves the box to that side. ~ त्यो छेउमा सार्छ।
+clear: both :: Starts below any floats. ~ Float को तलबाट सुरु।
+flow-root :: display: flow-root makes a parent contain its floats. ~ Parent ले float भित्रै समेट्छ।
+layout :: Use Flexbox or Grid for page layout today. ~ आज page layout मा Flexbox वा Grid प्रयोग गर्नुहोस्।
+@code html
+<style>
+  .pic { float: left; width: 70px; height: 70px; background: #f59e0b; margin: 0 10px 6px 0; border-radius: 8px; }
+  .box { display: flow-root; border: 1px solid #94a3b8; padding: 8px; }
+  .after { clear: both; background: #dcfce7; }
+</style>
+<div class="box">
+  <div class="pic"></div>
+  This text flows around the orange square. Add more words and they continue below the square once there is no room beside it.
+</div>
+<p class="after">I start after the floats.</p>
+@lines
+2 :: The square floats left with a gap. ~ वर्ग बायाँ float हुन्छ र ठाउँ राख्छ।
+3 :: The parent grows to hold the float. ~ Parent float समेट्न बढ्छ।
+4 :: This paragraph never sits beside a float. ~ यो paragraph float को छेउमा बस्दैन।
+@run
+Text wraps around the square inside the bordered box, and the green line is below.
+Border भएको box भित्र अक्षर वर्ग वरिपरि घुम्छ र हरियो line तल हुन्छ।
+@use
+Blog posts float small photos beside the text.
+Blog ले साना photo text को छेउमा float गर्छन्।
+@mcq
+? Which makes content start below floats? ~ Float तल सुरु गराउने?
++ clear: both
+- float: none on the parent
+- overflow: visible
+! clear refuses floats on the chosen sides. ~ clear ले ती छेउका float अस्वीकार गर्छ।
+? What is float best for today? ~ आज float केमा उत्तम?
++ Wrapping text around an image
+- Building the whole page layout
+- Centring vertically
+! Flexbox and Grid replaced it for layout. ~ Layout मा Flexbox र Grid आए।
+@qa
+? Why does a parent collapse around floated children? ~ Parent किन खुम्चिन्छ?
+! Floats leave the normal flow, so the parent does not count their height. ~ Float सामान्य बहाव बाहिर हुने भएकाले parent ले उचाइ गन्दैन।
+@task
+? Float a box to the right. ~ Box लाई दायाँ float गर्नुहोस्।
+<div style="float: right; width: 60px; height: 60px; background: teal;"></div>
+<p>Text beside it.</p>
+@summary
+float wraps text; clear and flow-root control it.
+float ले अक्षर घुमाउँछ; clear र flow-root ले नियन्त्रण गर्छन्।
+
+=== flexbox
+# Flexbox: The Container ~ फ्लेक्सबक्स: container
+@intro
+display: flex lays out children in a row or column and shares space easily.
+display: flex ले child हरूलाई row वा column मा राखी ठाउँ सजिलै बाँड्छ।
+@why
+Centring, menus and equal spacing become one or two lines.
+बीचमा राख्ने, menu र बराबर ठाउँ एक-दुई line मा हुन्छ।
+@life
+Arranging books on a shelf: pushed left, centred, or spread with equal gaps.
+तखतामा किताब मिलाउनु: बायाँ, बीचमा वा बराबर दूरीमा फैलाएर।
+@pics
+📚 :: row of items ~ लहरमा
+↔️ :: main axis ~ मुख्य अक्ष
+↕️ :: cross axis ~ काट्ने अक्ष
+@visual table
+Property | Controls | Examples
+flex-direction | direction of the main axis | row, column
+justify-content | along the main axis | center, space-between
+align-items | across it | center, stretch
+flex-wrap | new lines | wrap
+gap | space between items | 12px
+@points
+main axis :: Follows flex-direction. ~ flex-direction अनुसार।
+centre :: justify-content: center; align-items: center; ~ दुवैले ठीक बीचमा राख्छन्।
+gap :: Better than margins between items. ~ Margin भन्दा सजिलो।
+wrap :: Lets items move to the next line. ~ अर्को line मा जान दिन्छ।
+@code html
+<style>
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 8px; }
+  .row div { background: #7c3aed; color: white; padding: 12px 18px; }
+  .center { display: flex; justify-content: center; align-items: center; height: 90px; background: #fef3c7; margin-top: 8px; }
+</style>
+<div class="row">
+  <div>Home</div><div>Courses</div><div>Contact</div>
+</div>
+<div class="center">Perfectly centred</div>
+@lines
+2 :: A row that spreads its items and centres them vertically. ~ Item फैलाउने र ठाडो रूपमा बीचमा राख्ने row।
+4 :: The common way to centre anything. ~ जुनसुकै कुरा बीचमा राख्ने सामान्य तरिका।
+@run
+Three purple boxes spread across the bar and the sentence sits in the middle of the yellow box.
+तीन बैजनी box पट्टीभर फैलिन्छन् र वाक्य पहेँलो box को बीचमा बस्छ।
+@use
+Navigation bars put the logo on one side and links on the other with space-between.
+Navigation bar ले space-between ले logo एकातिर र link अर्कोतिर राख्छ।
+@mcq
+? Which centres items along the main axis? ~ Main axis मा बीचमा राख्ने?
++ justify-content: center
+- align-items: center
+- text-align: middle
+! align-items works across. ~ align-items काट्ने अक्षमा चल्छ।
+? Which stacks items vertically? ~ ठाडो राख्ने?
++ flex-direction: column
+- flex-wrap: wrap
+- display: inline
+! column turns the main axis downward. ~ column ले main axis तलतिर पार्छ।
+@qa
+? What does gap do? ~ gap ले के गर्छ?
+! Adds space only between items. ~ Item बीचमा मात्र ठाउँ दिन्छ।
+@task
+? Put two buttons at opposite ends. ~ दुई button दुई छेउमा राख्नुहोस्।
+<div style="display: flex; justify-content: space-between;">
+  <button>Back</button><button>Next</button>
+</div>
+@summary
+flex container: direction, justify-content, align-items, wrap and gap.
+flex container: direction, justify-content, align-items, wrap, gap।
+
+=== flex-items
+# Flexbox: The Items ~ फ्लेक्सबक्स: item
+@intro
+Each flex item can grow, shrink, start at a basis size, align itself or change order.
+हरेक flex item बढ्न, घट्न, सुरुको आकार लिन, आफैँ मिल्न वा क्रम बदल्न सक्छ।
+@why
+You often want one part to take the remaining space, like a search box.
+प्रायः एउटा भागले बाँकी सबै ठाउँ लिओस् भन्ने चाहिन्छ, जस्तै search box।
+@life
+Sharing a pizza: one person takes two slices for every one slice of another.
+Pizza बाँड्दा एक जनाले अर्काको एक टुक्रामा दुई टुक्रा लिन्छ।
+@pics
+🍕 :: flex-grow: share ~ flex-grow: बाँडफाँड
+📐 :: flex-basis: start size ~ flex-basis: सुरुको आकार
+🔀 :: order
+@visual boxes
+A ~ flex: 1 :: 1 part
+B ~ flex: 2 :: 2 parts
+C ~ flex: 1 :: 1 part
+@points
+flex :: Short for grow shrink basis; flex: 1 is common. ~ grow, shrink, basis को छोटो रूप।
+flex-shrink :: 0 stops an item from getting smaller. ~ 0 ले सानो हुन दिँदैन।
+align-self :: One item aligns differently. ~ एउटा item फरक मिलाउने।
+margin-left: auto :: Pushes an item to the far end. ~ Item लाई अर्को छेउमा धकेल्छ।
+@code html
+<style>
+  .row { display: flex; gap: 6px; height: 90px; background: #f8fafc; }
+  .row div { background: #38bdf8; padding: 8px; }
+  .one { flex: 1; }
+  .two { flex: 2; }
+  .fixed { flex: 0 0 60px; align-self: flex-end; }
+</style>
+<div class="row">
+  <div class="one">1 part</div>
+  <div class="two">2 parts</div>
+  <div class="fixed">60px</div>
+</div>
+@lines
+4-5 :: The free space is shared 1 to 2. ~ खाली ठाउँ १:२ मा बाँडिन्छ।
+6 :: A fixed 60px item placed at the bottom. ~ तल राखिएको 60px को item।
+@run
+The second box is wider than the first, and the small box sits at the bottom.
+दोस्रो box पहिलोभन्दा चौडा हुन्छ र सानो box तल बस्छ।
+@use
+A chat input grows to fill the row while the send button stays small.
+Chat input ले row भर्छ भने send button सानै रहन्छ।
+@mcq
+? Which makes one item take the remaining space? ~ बाँकी ठाउँ लिने?
++ flex: 1
+- order: 1
+- align-self: stretch only
+! flex-grow shares free space. ~ flex-grow ले खाली ठाउँ बाँड्छ।
+? What does flex: 0 0 100px mean? ~ अर्थ के?
++ Always 100px, no grow or shrink
+- Grows up to 100 times
+- Hidden
+! grow 0, shrink 0, basis 100px. ~ grow 0, shrink 0, basis 100px।
+@qa
+? Why be careful with order? ~ order मा किन ध्यान?
+! It changes only the visual order; keyboard and screen readers follow HTML order. ~ देखिने क्रम मात्र बदल्छ; keyboard र screen reader HTML क्रम पछ्याउँछन्।
+@task
+? Make a search box fill the row beside a button. ~ Button छेउमा search box ले row भरोस्।
+<div style="display: flex; gap: 6px;">
+  <input style="flex: 1;" placeholder="Search"><button>Go</button>
+</div>
+@summary
+flex, align-self and order control single items.
+flex, align-self र order ले एक-एक item नियन्त्रण गर्छन्।
+
+=== grid
+# CSS Grid Basics ~ CSS Grid को आधार
+@intro
+Grid lays out children in rows and columns at the same time.
+Grid ले child लाई row र column दुवैमा एकैपटक मिलाउँछ।
+@why
+Galleries, dashboards and full page layouts become short and clear.
+Gallery, dashboard र पूरा page layout छोटो र प्रस्ट हुन्छ।
+@life
+An egg tray: fixed rows and columns, each egg in one cell.
+अण्डाको crate: row र column, हरेक अण्डा एउटा कोठामा।
+@pics
+🥚 :: cells ~ कोठा
+🗂️ :: columns
+📊 :: dashboard
+@visual table
+Syntax | Meaning
+repeat(3, 1fr) | three equal columns
+200px 1fr | fixed column plus the rest
+repeat(auto-fit, minmax(120px, 1fr)) | as many as fit
+gap: 8px | space between cells
+@points
+fr :: A share of the free space. ~ खाली ठाउँको हिस्सा।
+repeat() :: Avoids writing the same size many times. ~ उही आकार धेरैपटक लेख्नु पर्दैन।
+minmax() :: A size between two limits. ~ दुई सीमा बीचको आकार।
+auto-fit :: Makes a responsive grid without media queries. ~ Media query बिनै responsive grid।
+@code html
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .grid div { background: #bbf7d0; padding: 20px; text-align: center; border-radius: 8px; }
+</style>
+<div class="grid">
+  <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+</div>
+@lines
+2 :: Columns are at least 110px and share the rest; the number depends on width. ~ कम्तीमा 110px का column; संख्या चौडाइमा भर पर्छ।
+3 :: The look of each cell. ~ हरेक cell को रूप।
+@run
+Six green cards arrange themselves; on a narrow screen there are fewer per row.
+छ हरिया card आफैँ मिल्छन्; साँघुरो screen मा प्रति row कम हुन्छन्।
+@use
+Photo galleries and product lists use auto-fit grids.
+Photo gallery र product list ले auto-fit grid प्रयोग गर्छन्।
+@mcq
+? Which makes three equal columns? ~ तीन बराबर column?
++ grid-template-columns: repeat(3, 1fr)
+- grid-columns: 3
+- flex: 3
+! 1fr is one equal share. ~ 1fr एक बराबर हिस्सा हो।
+? When choose Grid over Flexbox? ~ Grid कहिले?
++ When you need rows and columns together
+- Only for text colour
+- When there is one item
+! Flexbox is mainly one direction. ~ Flexbox मुख्यतः एक दिशाको हो।
+@qa
+? What does 1fr mean? ~ 1fr को अर्थ?
+! One share of the space left after fixed sizes and gaps. ~ स्थिर आकार र gap पछि बाँकी ठाउँको एक हिस्सा।
+@task
+? Make two equal columns. ~ दुई बराबर column बनाउनुहोस्।
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+  <div>Left</div><div>Right</div>
+</div>
+@summary
+Grid: define columns with fr, repeat and minmax, and space with gap.
+Grid: fr, repeat, minmax ले column, gap ले ठाउँ।
+
+=== grid-areas
+# Placing Items in a Grid ~ Grid मा item राख्ने
+@intro
+Items can span several lines, or you can name areas and draw the layout in text.
+Item ले धेरै line ओगट्न सक्छ, वा area लाई नाम दिएर layout अक्षरमै कोर्न सकिन्छ।
+@why
+Header, sidebar, content and footer become easy to read and to rearrange.
+Header, sidebar, content र footer बुझ्न र सार्न सजिलो हुन्छ।
+@life
+A house plan where each room has a name and a place.
+घरको नक्सा जहाँ हरेक कोठाको नाम र ठाउँ हुन्छ।
+@pics
+🏠 :: header on top ~ माथि header
+📑 :: sidebar
+🦶 :: footer
+@visual table
+> Areas ~ Area
+Column 1 | Column 2
+head | head
+side | main
+foot | foot
+@points
+grid-column :: 1 / 3 means from line 1 to line 3. ~ line 1 देखि 3 सम्म।
+span :: grid-column: span 2 covers two columns. ~ दुई column ओगट्छ।
+grid-template-areas :: Draws the layout with names. ~ नामले layout कोर्छ।
+-1 :: The last line: 1 / -1 is the full width. ~ अन्तिम line: पूरा चौडाइ।
+@code html
+<style>
+  .page { display: grid; gap: 6px; grid-template-columns: 90px 1fr;
+    grid-template-areas: "head head" "side main" "foot foot"; }
+  .page > * { background: #c7d2fe; padding: 14px; }
+  header { grid-area: head; }
+  nav { grid-area: side; }
+  main { grid-area: main; }
+  footer { grid-area: foot; }
+</style>
+<div class="page">
+  <header>Header</header><nav>Menu</nav>
+  <main>Content</main><footer>Footer</footer>
+</div>
+@lines
+2-3 :: Two columns and a text picture of three rows. ~ दुई column र तीन row को अक्षर-चित्र।
+5-8 :: Each element is put in its named area. ~ हरेक element आफ्नो area मा राखिन्छ।
+@run
+A header spans the top, a menu and content sit side by side, and a footer spans the bottom.
+माथि header, बीचमा menu र content छेउछेउ, तल footer देखिन्छ।
+@use
+Admin panels and blogs use named areas for their page skeleton.
+Admin panel र blog ले page को ढाँचामा named area प्रयोग गर्छन्।
+@mcq
+? What does grid-column: 1 / -1 do? ~ अर्थ के?
++ Stretches across all columns
+- Hides the item
+- Uses one column only
+! -1 is the last line. ~ -1 अन्तिम line हो।
+? Which property names the layout in text? ~ अक्षरमा layout कोर्ने?
++ grid-template-areas
+- grid-auto-flow
+- grid-names
+! Each string is a row. ~ हरेक string एउटा row हो।
+@qa
+? Why are named areas helpful on phones? ~ Phone मा area किन सजिलो?
+! You redraw the areas in a media query without touching HTML. ~ HTML नछोई media query मा area फेरि कोर्न सकिन्छ।
+@task
+? Make an item cover two columns. ~ Item लाई दुई column ओगटाउनुहोस्।
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+  <div style="grid-column: span 2; background: #fde68a;">Wide</div>
+  <div style="background: #bae6fd;">One</div>
+</div>
+@summary
+Place items with grid-column, span and named areas.
+grid-column, span र named area ले item राख्नुहोस्।

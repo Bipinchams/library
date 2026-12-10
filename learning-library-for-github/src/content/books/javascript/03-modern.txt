@@ -1,0 +1,421 @@
+%part Modern JavaScript ~ आधुनिक JavaScript
+
+=== es6
+# Destructuring, Spread and Rest ~ आधुनिक Syntax
+@intro
+Modern syntax unpacks arrays and objects, copies them and collects values with very little code.
+आधुनिक syntax ले थोरै code मा array र object खोल्न, copy गर्न र value जम्मा गर्न दिन्छ।
+@why
+You will see it in every React project and modern website.
+हरेक React project र आधुनिक website मा यो देखिन्छ।
+@life
+Unpacking a suitcase: shirts to one shelf, shoes to another.
+सुटकेस खोल्दा कमिज एक तखतामा, जुत्ता अर्कोमा।
+@pics
+🧳 :: Destructuring: unpack ~ Destructuring: खोल्ने
+🫗 :: Spread: pour out ~ Spread: खन्याउने
+🧺 :: Rest: gather ~ Rest: जम्मा गर्ने
+@visual table
+> Three dots, two jobs ~ तीन थोप्लाका दुई काम
+Name | Where | Job
+spread | in a value | opens items out
+rest | in a pattern or parameter | collects the remaining ones
+@points
+Object destructuring :: const { name } = user; takes by key. ~ key अनुसार निकाल्ने।
+Array destructuring :: const [a, b] = list; takes by position. ~ स्थान अनुसार निकाल्ने।
+Default and skip :: [x, , z = 0] skips one and gives a fallback. ~ छोड्ने र विकल्प दिने।
+Spread copies :: [...list] and { ...obj } make shallow copies. ~ माथिल्लो copy।
+Shorthand :: { age } means { age: age }. ~ छोटो लेखाइ।
+Template literals :: Backtick strings with ${ } and several lines. ~ backtick string।
+@code javascript
+const user = { name: 'Ram', city: 'Pokhara', age: 22 };
+const { name, ...rest } = user;
+console.log(name, JSON.stringify(rest));
+
+const [first, , third = 'none'] = ['a', 'b'];
+console.log(first, third);
+
+const merged = [...[1, 2], ...[3, 4]];
+console.log(merged.join(''));
+
+const age = 30;
+const updated = { ...user, age };
+console.log(`${updated.name} is ${updated.age}`);
+@lines
+2 :: name is taken out; the others go into rest. ~ name निस्कन्छ; बाँकी rest मा।
+5 :: Skips the second item; third has a default. ~ दोस्रो छोड्छ; third को default।
+8 :: Two arrays joined by spreading. ~ Spread ले दुई array जोडिन्छ।
+12 :: A copy of user with a new age. ~ नयाँ age सहितको copy।
+@output
+Ram {"city":"Pokhara","age":22}
+a none
+1234
+Ram is 30
+@run
+user itself is never changed; each step builds new values.
+user बदलिँदैन; हरेक पटक नयाँ value बन्छ।
+@use
+React updates state by spreading the old object and replacing one field.
+React मा पुरानो object spread गरी एउटा field फेर्छन्।
+@mcq
+? const [a, b] = [5, 9]; what is b? ~ b कति?
++ 9
+- 5
+- undefined
+! Array destructuring goes by position. ~ स्थान अनुसार।
+? What does ...args in a parameter do? ~ parameter मा ...args ले के गर्छ?
++ Collects arguments into an array ~ Argument लाई array बनाउँछ
+- Deletes them ~ हटाउँछ
+- Prints them ~ देखाउँछ
+! That is the rest parameter. ~ यो rest parameter हो।
+@qa
+? Is a spread copy deep? ~ Spread copy गहिरो हुन्छ?
+! No, nested objects are still shared. ~ होइन, भित्रका object साझा रहन्छन्।
+@task
+? Swap two variables using destructuring. ~ Destructuring ले दुई variable साट्नुहोस्।
+let a = 1;
+let b = 2;
+[a, b] = [b, a];
+console.log(a, b);
+@summary
+Destructuring unpacks; spread expands; rest collects.
+Destructuring ले खोल्छ; spread ले फैलाउँछ; rest ले जम्मा गर्छ।
+
+=== classes
+# Classes and Prototypes ~ Class र Prototype
+@intro
+A class is a blueprint for objects. Underneath, JavaScript shares methods through prototypes.
+Class object बनाउने नक्सा हो। भित्र भने JavaScript ले prototype मार्फत method साझा गर्छ।
+@why
+Classes organise code that has many similar objects.
+धेरै उस्तै object हुँदा class ले code मिलाउँछ।
+@life
+One biscuit mould makes many biscuits of the same shape.
+एउटै साँचोबाट उस्तै आकारका धेरै बिस्कुट बन्छन्।
+@pics
+🏗️ :: Class: blueprint ~ Class: नक्सा
+🐕 :: Instance: a real object ~ Instance: वास्तविक object
+🧬 :: Inheritance ~ वंशाणु जस्तै पाउने
+@visual layers
+d (a Dog) :: its own data: name
+Dog.prototype :: speak for dogs
+Animal.prototype :: speak and energy
+Object.prototype :: shared by all objects
+@points
+constructor :: Runs when you call new. ~ new गर्दा चल्छ।
+extends and super :: A child class reuses the parent. ~ child ले parent को प्रयोग गर्छ।
+get and set :: Read or write like a property, with logic behind. ~ property जस्तै तर तर्क सहित।
+static :: Belongs to the class, not to each object. ~ class को आफ्नै।
+#private :: Cannot be reached from outside the class. ~ बाहिरबाट छुन नमिल्ने।
+Prototype chain :: A missing property is looked up in the prototype. ~ नभेटिए prototype मा खोज्छ।
+@code javascript
+class Animal {
+  #energy = 5;
+  static kingdom = 'Animalia';
+  constructor(name) {
+    this.name = name;
+  }
+  get energy() {
+    return this.#energy;
+  }
+  speak() {
+    return `${this.name} makes a sound`;
+  }
+}
+class Dog extends Animal {
+  speak() {
+    return `${super.speak()}: woof`;
+  }
+}
+const d = new Dog('Kali');
+console.log(d.speak());
+console.log(d.energy, Animal.kingdom);
+console.log(d instanceof Animal, Object.getPrototypeOf(d) === Dog.prototype);
+@lines
+2 :: A private field. ~ निजी field।
+4-6 :: Sets up each new object. ~ नयाँ object तयार पार्छ।
+7-9 :: A getter gives read access. ~ getter ले पढ्न मात्र दिन्छ।
+15-17 :: Overrides speak and still uses the parent's. ~ speak फेरी parent को पनि प्रयोग।
+@output
+Kali makes a sound: woof
+5 Animalia
+true true
+@run
+Dog has no energy of its own; it finds it up the prototype chain.
+Dog मा energy लेखिएको छैन; prototype chain माथि भेटिन्छ।
+@use
+Game characters and UI widgets are often written as classes.
+Game का पात्र र UI widget प्रायः class मा लेखिन्छन्।
+@mcq
+? Which creates an object from a class? ~ Class बाट object बनाउने?
++ new
+- make
+- create
+! new calls the constructor. ~ new ले constructor बोलाउँछ।
+? A #field is ~ #field के हो?
++ Private
+- A comment ~ Comment
+- Static
+! Only the class can use it. ~ class भित्र मात्र प्रयोग।
+@qa
+? What does super do? ~ super ले के गर्छ?
+! Calls the parent's constructor or method. ~ parent को constructor वा method बोलाउँछ।
+@task
+? Make a class Car with a brand and print it. ~ brand भएको Car class बनाउनुहोस्।
+class Car {
+  constructor(brand) { this.brand = brand; }
+}
+console.log(new Car('Suzuki').brand);
+@summary
+Classes are a clear way to use JavaScript's prototype system.
+Class भनेको prototype प्रणाली प्रयोग गर्ने स्पष्ट तरिका हो।
+
+=== error-handling
+# Errors and Debugging ~ Error र Debugging
+@intro
+try, catch and finally let a program recover from errors. Debugging is finding why code misbehaves.
+try, catch र finally ले error पछि पनि program सम्हाल्न दिन्छ। Debugging भनेको गल्तीको कारण खोज्नु हो।
+@why
+Without handling, one bad input can stop the rest of the script.
+नसम्हाले एउटा गलत input ले बाँकी script रोकिदिन्छ।
+@life
+A spare tyre does not stop punctures, but it gets you home.
+जगेडा टायरले puncture रोक्दैन, तर घर पुर्‍याउँछ।
+@pics
+🧪 :: try: attempt ~ try: प्रयास
+🥅 :: catch: handle ~ catch: समात्ने
+🔍 :: Debug: find the cause ~ Debug: कारण खोज्ने
+@visual flow
+try ~ प्रयास :: run risky code
+throw ~ error आयो :: jump out
+catch :: handle it
+finally :: always runs
+@points
+throw :: Raises an error yourself. ~ आफैँ error फाल्ने।
+Error types :: TypeError, ReferenceError, SyntaxError, RangeError. ~ error का प्रकार।
+error.message and stack :: What happened and where. ~ के भयो र कहाँ।
+Custom errors :: class AgeError extends Error {} ~ आफ्नै error class।
+Debugging tools :: console.log, console.table, breakpoints and the debugger statement. ~ खोज्ने औजार।
+Read the line number :: The console tells you the file and line. ~ console ले file र line देखाउँछ।
+@code javascript
+class AgeError extends Error {}
+
+function register(age) {
+  if (typeof age !== 'number') throw new TypeError('Age must be a number');
+  if (age < 13) throw new AgeError('Too young');
+  return 'Registered';
+}
+
+for (const input of [20, 10, 'abc']) {
+  try {
+    console.log(register(input));
+  } catch (error) {
+    console.log(error.constructor.name, '-', error.message);
+  } finally {
+    console.log('checked', input);
+  }
+}
+@lines
+1 :: Our own kind of error. ~ आफ्नै error।
+4-5 :: Throws when the input is wrong. ~ गलत input मा throw।
+10-16 :: Each input is tried; errors are caught. ~ हरेक input जाँचिन्छ; error समातिन्छ।
+@output
+Registered
+checked 20
+AgeError - Too young
+checked 10
+TypeError - Age must be a number
+checked abc
+@run
+The loop keeps going after each error.
+Error आए पनि loop चलिरहन्छ।
+@use
+A payment page shows a friendly message instead of freezing.
+Payment page अड्किनुको सट्टा बुझिने सन्देश देखाउँछ।
+@mcq
+? Which block always runs? ~ सधैँ चल्ने block?
++ finally
+- catch
+- try only ~ try मात्र
+! finally runs with or without an error. ~ error भए पनि नभए पनि।
+? Using an undeclared variable gives ~ घोषणा नगरेको variable प्रयोग गर्दा?
++ ReferenceError
+- RangeError
+- No error ~ Error आउँदैन
+! The name cannot be found. ~ नाम भेटिँदैन।
+@qa
+? What is a breakpoint? ~ Breakpoint के हो?
+! A line where the debugger pauses so you can inspect values. ~ value हेर्न code रोकिने line।
+@task
+? Catch the error from JSON.parse('{bad'). ~ JSON.parse('{bad') को error समात्नुहोस्।
+try {
+  JSON.parse('{bad');
+} catch (error) {
+  console.log(error.name);
+}
+@summary
+Handle expected failures with try/catch and find bugs with the tools.
+सम्भावित गल्ती try/catch ले सम्हाल्नुहोस्, bug औजारले खोज्नुहोस्।
+
+=== collections
+# Map, Set, Symbols and Generators ~ उन्नत संग्रह
+@intro
+Beyond arrays and objects, JavaScript offers Set, Map, symbols, iterators and generators.
+Array र object बाहेक JavaScript मा Set, Map, symbol, iterator र generator पनि छन्।
+@why
+Each solves a particular problem more cleanly.
+हरेकले कुनै खास समस्या सफा तरिकाले समाधान गर्छ।
+@life
+A Set is a guest list with no name twice; a Map is a phone book.
+Set दोहोरो नाम नहुने पाहुना सूची; Map फोन डायरी जस्तै।
+@pics
+🎟️ :: Set: unique values ~ Set: अनौठा value
+📒 :: Map: key to value ~ Map: key देखि value
+🏭 :: Generator: one at a time ~ Generator: एक-एक गरी
+@visual table
+> Which to use ~ कुन प्रयोग गर्ने
+Type | Use for
+Set | unique values
+Map | pairs with any kind of key
+WeakMap | extra data about objects, freed with them
+Symbol | a key that never clashes
+Generator | values produced on demand
+@points
+Set methods :: add, has, delete, size. ~ Set का method।
+Map methods :: set, get, has, delete, size. ~ Map का method।
+Iterable :: Anything for...of can walk: arrays, strings, Maps, Sets. ~ for...of ले घुम्न सकिने।
+Generator :: function* pauses at each yield. ~ yield मा रोकिन्छ।
+WeakMap and WeakSet :: Do not stop objects from being cleared from memory. ~ memory सफा हुन रोक्दैनन्।
+@code javascript
+const cities = new Set(['Pokhara', 'Butwal', 'Pokhara']);
+console.log(cities.size, [...cities].join(', '));
+
+const stock = new Map([['tea', 5]]);
+stock.set('milk', 2);
+console.log(stock.get('tea'), stock.has('rice'));
+
+function* ids() {
+  let n = 1;
+  while (true) yield n++;
+}
+const gen = ids();
+console.log(gen.next().value, gen.next().value);
+
+const key = Symbol('secret');
+const box = { [key]: 42, open: true };
+console.log(box[key], Object.keys(box).join());
+@lines
+1 :: The repeated city is stored once. ~ दोहोरिएको सहर एक पटक मात्र।
+4-6 :: A key and value store. ~ key-value भण्डार।
+8-11 :: An endless but patient generator. ~ मागेपछि मात्र value दिने।
+15-17 :: A symbol key is hidden from Object.keys. ~ symbol key Object.keys मा देखिँदैन।
+@output
+2 Pokhara, Butwal
+5 false
+1 2
+42 open
+@run
+The generator runs only as far as each next() asks.
+हरेक next() ले मागे जति मात्र generator चल्छ।
+@use
+Removing duplicate tags is one line with a Set.
+दोहोरिएका tag हटाउन Set को एक line काफी हुन्छ।
+@mcq
+? A Set holds ~ Set मा के हुन्छ?
++ Unique values ~ अनौठा value
+- Key-value pairs ~ key-value जोडी
+- Only numbers ~ संख्या मात्र
+! Duplicates are ignored. ~ दोहोरिएको लिँदैन।
+? Which keyword pauses a generator? ~ Generator रोक्ने keyword?
++ yield
+- break
+- await
+! yield hands back a value and waits. ~ value दिई कुर्छ।
+@qa
+? When is a Map better than an object? ~ Object भन्दा Map कहिले राम्रो?
+! When keys are not strings or change often. ~ key string नहुँदा वा धेरै बदलिँदा।
+@task
+? Remove duplicates from [1, 1, 2, 3, 3]. ~ [1, 1, 2, 3, 3] का दोहोरिएका हटाउनुहोस्।
+console.log([...new Set([1, 1, 2, 3, 3])]);
+@summary
+Set for unique values, Map for pairs, generators for values on demand.
+अनौठाका लागि Set, जोडीका लागि Map, मागअनुसार generator।
+
+=== regex
+# Regular Expressions ~ Regular Expression: text को ढाँचा
+@intro
+A regular expression is a pattern for finding, checking or replacing text.
+Regular expression भनेको text खोज्ने, जाँच्ने वा बदल्ने ढाँचा हो।
+@why
+Checking an email or pulling phone numbers from text becomes short.
+Email जाँच्न वा text बाट phone नम्बर निकाल्न छोटो हुन्छ।
+@life
+Searching a list for "words that start with S and end with a".
+"S बाट सुरु र a मा टुंगिने शब्द" खोज्नु जस्तै।
+@pics
+🔍 :: Search a pattern ~ ढाँचा खोज्ने
+✅ :: Validate input ~ Input जाँच्ने
+✂️ :: Replace text ~ Text बदल्ने
+@visual table
+> Common symbols ~ सामान्य चिन्ह
+Symbol | Meaning
+\d | a digit
+\w | letter, digit or _
+\s | a space
++ | one or more
+* | zero or more
+^ and $ | start and end
+[abc] | one of these
+@points
+Flags :: g finds all, i ignores case, m works line by line. ~ g सबै, i अक्षरको आकार बेवास्ता।
+test :: Gives true or false. ~ साँचो वा झूटो।
+match and matchAll :: Return the found text. ~ भेटिएको text।
+replace :: Changes the matches. ~ मिलेका भाग बदल्छ।
+Named groups :: (?<year>\d{4}) labels a part. ~ भागलाई नाम।
+Keep it simple :: Complex patterns are hard to read; comment them. ~ जटिल भए comment लेख्नुहोस्।
+@code javascript
+const emailLike = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+console.log(emailLike.test('sita@example.com'), emailLike.test('sita@com'));
+
+const text = 'Call 9801234567 or 9807654321';
+console.log(text.match(/\d{10}/g).join(', '));
+console.log(text.replace(/\d{4}\b/g, '****'));
+
+const { groups } = '2026-12-10'.match(/(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{2})/);
+console.log(groups.day, groups.month, groups.year);
+@lines
+1 :: Something, @, something, a dot, something. ~ केही, @, केही, थोप्लो, केही।
+5 :: All runs of ten digits. ~ दश अंकका सबै।
+6 :: Hides the last four digits. ~ अन्तिम चार अंक लुकाउँछ।
+8 :: Labels the parts of a date. ~ मितिका भागलाई नाम।
+@output
+true false
+9801234567, 9807654321
+Call 980123**** or 980765****
+10 12 2026
+@run
+This email check catches obvious mistakes, not every invalid address.
+यो जाँचले स्पष्ट गल्ती मात्र समात्छ, सबै गलत ठेगाना होइन।
+@use
+Sign-up forms and search-and-replace tools use patterns.
+Sign-up form र find-replace मा ढाँचा प्रयोग हुन्छ।
+@mcq
+? What does \d match? ~ \d ले के भेट्छ?
++ A digit ~ अंक
+- A letter ~ अक्षर
+- A space ~ खाली ठाउँ
+! d for digit. ~ d = digit।
+? Which flag finds all matches? ~ सबै भेट्ने flag?
++ g
+- i
+- a
+! g means global. ~ g = global।
+@qa
+? What do ^ and $ do? ~ ^ र $ ले के गर्छन्?
+! Anchor the pattern to the start and end. ~ सुरु र अन्त्यमा बाँध्छन्।
+@task
+? Check that a code is exactly 4 digits. ~ code ठीक 4 अंकको छ कि जाँच्नुहोस्।
+console.log(/^\d{4}$/.test('2026'));
+@summary
+Regular expressions describe text patterns.
+Regular expression ले text को ढाँचा बताउँछ।

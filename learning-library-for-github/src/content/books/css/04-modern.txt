@@ -1,0 +1,494 @@
+%part Responsive, motion and modern CSS ~ Responsive, motion र आधुनिक CSS
+
+=== responsive
+# Responsive Design and Media Queries ~ Responsive design र media query
+@intro
+Responsive design makes one page fit every screen. A media query applies rules only when a condition is true.
+Responsive design ले एउटै page हरेक screen मा मिलाउँछ। Media query ले शर्त पूरा हुँदा मात्र rule लगाउँछ।
+@why
+Many visitors use phones. A page that needs zooming is quickly closed.
+धेरै आगन्तुक phone चलाउँछन्। Zoom गर्नुपर्ने page छिट्टै बन्द गरिन्छ।
+@life
+Water takes the shape of its glass; a good page takes the shape of the screen.
+पानीले गिलासको आकार लिन्छ; राम्रो page ले screen को।
+@pics
+📱 :: phone
+💻 :: laptop
+🖥️ :: large screen ~ ठूलो screen
+@visual flow
+Write phone styles first ~ पहिले phone को style
+Add tablet rules ~ tablet थप्ने :: @media (min-width: 600px)
+Add desktop rules ~ desktop थप्ने :: @media (min-width: 1000px)
+@points
+viewport meta :: <meta name="viewport" content="width=device-width, initial-scale=1"> is required on phones. ~ Phone मा अनिवार्य।
+mobile first :: Start small, then add with min-width. ~ सानोबाट सुरु गरी min-width ले थप्ने।
+breakpoint :: The width where the layout changes. ~ Layout बदलिने चौडाइ।
+fluid :: Use %, fr and max-width so most things adapt by themselves. ~ %, fr, max-width ले धेरै कुरा आफैँ मिल्छ।
+@code html
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  .cards { display: grid; gap: 8px; }
+  .cards div { background: #fbcfe8; padding: 16px; }
+  @media (min-width: 480px) {
+    .cards { grid-template-columns: 1fr 1fr 1fr; }
+    .cards div { background: #bfdbfe; }
+  }
+</style>
+<div class="cards"><div>A</div><div>B</div><div>C</div></div>
+@lines
+1 :: Tells the phone to use its real width. ~ Phone लाई आफ्नै चौडाइ प्रयोग गर्न भन्छ।
+3 :: One column by default. ~ सुरुमा एउटा column।
+5-8 :: From 480px up there are three blue columns. ~ 480px देखि तीन निला column।
+@run
+On a wide view the cards sit side by side in blue; below 480px they stack in pink.
+चौडा view मा card छेउछेउ निला हुन्छन्; 480px भन्दा कम भए गुलाबी भई तलमाथि बस्छन्।
+@use
+Shops show one product per row on phones and four on desktops.
+पसलले phone मा प्रति row एउटा र desktop मा चार product देखाउँछन्।
+@mcq
+? What does @media (min-width: 600px) mean? ~ अर्थ के?
++ Apply when the width is 600px or more
+- Apply below 600px
+- Set width to 600px
+! min-width means at least. ~ min-width भनेको कम्तीमा।
+? What is mobile-first? ~ Mobile-first के हो?
++ Write small-screen styles first, then add larger ones
+- Build only a phone app
+- Use only px
+! The base CSS is for phones. ~ आधार CSS phone का लागि हो।
+@qa
+? Why choose breakpoints by content? ~ Content हेरेर breakpoint किन?
+! The layout should change when it starts to look wrong, whatever the device. ~ Device जे भए पनि नराम्रो देखिन थालेपछि बदल्नुपर्छ।
+@task
+? Hide a sidebar below 600px. ~ 600px भन्दा तल sidebar लुकाउनुहोस्।
+<style>
+  @media (max-width: 599px) {
+    .side { display: none; }
+  }
+</style>
+<aside class="side">Menu</aside>
+@summary
+Use the viewport tag, flexible units and media queries, starting from the phone.
+viewport tag, लचिलो unit र media query, phone बाट सुरु गर्नुहोस्।
+
+=== container-queries
+# Fluid Design and Container Queries ~ Fluid design र container query
+@intro
+A container query styles an element by the size of its container, not of the whole window.
+Container query ले पूरा window होइन, container को आकार हेरेर element सजाउँछ।
+@why
+The same card may sit in a wide area or a narrow sidebar and should fit both.
+उही card चौडा ठाउँ वा साँघुरो sidebar मा बस्न सक्छ र दुवैमा मिल्नुपर्छ।
+@life
+Furniture that folds depending on the room it is in, not the size of the house.
+घरको होइन, कोठाको आकार अनुसार मिल्ने furniture।
+@pics
+🧩 :: reusable component ~ दोहोर्‍याएर प्रयोग हुने भाग
+📦 :: container
+📏 :: its own width ~ आफ्नै चौडाइ
+@visual chain
+Mark container ~ container तोक्ने :: container-type
+Ask its width ~ चौडाइ सोध्ने :: @container
+Change layout ~ layout बदल्ने
+@points
+container-type :: inline-size lets children query the width. ~ child लाई चौडाइ सोध्न दिन्छ।
+cqi :: 1% of the container width. ~ container चौडाइको १%।
+min() and max() :: width: min(100%, 600px) is a fluid limit. ~ लचिलो सीमा।
+auto margins :: Centre a fluid column. ~ लचिलो column बीचमा राख्छ।
+@code html
+<style>
+  .wrap { container-type: inline-size; border: 1px dashed #64748b; padding: 6px; margin-bottom: 8px; }
+  .card { display: flex; flex-direction: column; gap: 8px; }
+  .card b { background: #fdba74; padding: 18px; }
+  @container (min-width: 320px) {
+    .card { flex-direction: row; align-items: center; }
+  }
+</style>
+<div class="wrap"><div class="card"><b>IMG</b><span>Wide container: picture beside text.</span></div></div>
+<div class="wrap" style="width: 180px"><div class="card"><b>IMG</b><span>Narrow container: stacked.</span></div></div>
+@lines
+2 :: The wrapper becomes a query container. ~ Wrapper query container बन्छ।
+5-7 :: When the container is 320px or wider, the card becomes a row. ~ Container 320px वा बढी भए card row हुन्छ।
+10 :: This one is only 180px, so it stays stacked. ~ यो 180px मात्र भएकाले तलमाथि रहन्छ।
+@run
+The same card shows side by side in the wide box and stacked in the narrow box.
+उही card चौडो box मा छेउछेउ, साँघुरोमा तलमाथि देखिन्छ।
+@use
+Component libraries use container queries so widgets fit any page.
+Component library ले widget जुनसुकै page मा मिलोस् भनेर प्रयोग गर्छ।
+@mcq
+? A container query looks at what? ~ Container query ले के हेर्छ?
++ The size of a parent container
+- The size of the browser only
+- The user's age
+! That is its difference from media queries. ~ Media query भन्दा यही फरक हो।
+? Which must be set on the parent? ~ Parent मा के राख्नुपर्छ?
++ container-type
+- position: fixed
+- float
+! Without it @container finds nothing. ~ नभए @container ले केही भेट्दैन।
+@qa
+? What is fluid design? ~ Fluid design के हो?
+! Sizes that scale smoothly with space instead of jumping. ~ ठाउँ अनुसार बिस्तारै बदलिने आकार।
+@task
+? Make a column that is full width on phones and at most 700px. ~ Phone मा पूरा, बढीमा 700px को column बनाउनुहोस्।
+<div style="width: min(100%, 700px); margin: 0 auto; background: #e2e8f0;">Article</div>
+@summary
+Container queries adapt components; min(), clamp() and fr make fluid layouts.
+Container query ले component मिलाउँछ; min(), clamp(), fr ले fluid layout।
+
+=== transforms
+# Transforms ~ आकार र दिशा बदल्ने (transform)
+@intro
+transform moves, rotates, scales or skews an element without disturbing its neighbours.
+transform ले छिमेकी नहल्लाई element सार्छ, घुमाउँछ, सानो-ठूलो वा तिर्छो बनाउँछ।
+@why
+It is smooth and fast, ideal for hover effects and animation.
+यो छिटो र चिल्लो हुन्छ, hover र animation का लागि उत्तम।
+@life
+Turning or zooming a photo on your phone without changing the album around it.
+Album नबदली phone मा photo घुमाउनु वा ठूलो पार्नु।
+@pics
+🔄 :: rotate
+🔍 :: scale
+➡️ :: translate
+@visual table
+Function | Example | Effect
+translate | translate(20px, 0) | move
+rotate | rotate(15deg) | turn
+scale | scale(1.2) | resize
+skew | skewX(10deg) | slant
+@points
+order :: Functions apply from right to left. ~ दायाँबाट बायाँ क्रममा लाग्छन्।
+transform-origin :: The point it turns around. ~ घुम्ने केन्द्र।
+layout :: Other elements keep their places. ~ अरू element आफ्नै ठाउँमा।
+perspective :: Adds depth for 3D turns. ~ 3D मा गहिराइ दिन्छ।
+@code html
+<style>
+  div { display: inline-block; width: 60px; height: 60px; margin: 20px; background: #34d399; }
+  .a { transform: translateY(15px); }
+  .b { transform: rotate(45deg); }
+  .c { transform: scale(1.4); }
+  .d { transform: skewX(-20deg); }
+</style>
+<div></div><div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div>
+@lines
+2 :: Five equal green squares. ~ पाँच बराबर हरिया वर्ग।
+3-6 :: One moved down, turned, enlarged and slanted. ~ तल सारिएको, घुमाइएको, ठूलो र तिर्छो।
+@run
+The first square is normal; the others are lower, diamond shaped, bigger and slanted.
+पहिलो सामान्य; अरू तल, हीरा आकार, ठूलो र तिर्छो।
+@use
+Cards lift slightly with translateY on hover.
+Card लाई hover मा translateY ले अलि माथि उचालिन्छ।
+@mcq
+? Which turns an element? ~ घुमाउने?
++ rotate()
+- translate()
+- scale()
+! translate moves, scale resizes. ~ translate सार्छ, scale आकार बदल्छ।
+? Do other elements move when you scale one? ~ Scale गर्दा अरू सर्छन्?
++ No
+- Yes, always
+- Only on phones
+! Transforms do not change layout. ~ Transform ले layout बदल्दैन।
+@qa
+? How is translate different from changing margin? ~ translate र margin को फरक?
+! translate does not push other elements and is smoother to animate. ~ translate ले अरूलाई धकेल्दैन र animation चिल्लो हुन्छ।
+@task
+? Enlarge an image to 1.1 times on hover. ~ Hover मा 1.1 गुणा ठूलो बनाउनुहोस्।
+<style>
+  .photo:hover { transform: scale(1.1); }
+</style>
+<div class="photo" style="width: 80px; height: 80px; background: orange;"></div>
+@summary
+translate, rotate, scale and skew change how an element looks, not the layout.
+translate, rotate, scale, skew ले रूप बदल्छ, layout होइन।
+
+=== transitions
+# Transitions ~ बिस्तारै परिवर्तन (transition)
+@intro
+A transition makes a change in a property happen smoothly over time.
+Transition ले property को परिवर्तन समय लगाएर चिल्लो रूपमा गराउँछ।
+@why
+Smooth changes help the eye understand what happened.
+चिल्लो परिवर्तनले के भयो भन्ने आँखाले बुझ्छ।
+@life
+A dimmer switch brightens the lamp slowly instead of snapping on.
+Dimmer switch ले बत्ती एकैचोटि होइन, बिस्तारै बाल्छ।
+@pics
+🎚️ :: duration ~ अवधि
+🐢 :: ease: slow start ~ ease: बिस्तारै सुरु
+🖱️ :: triggered by hover ~ hover ले सुरु
+@visual chain
+Start state ~ सुरुको अवस्था
+Trigger ~ कारण :: :hover
+Smooth change ~ चिल्लो परिवर्तन :: 0.3s ease
+End state ~ अन्तिम अवस्था
+@points
+property :: Which property to animate. ~ कुन property।
+duration :: How long, such as 0.3s. ~ कति समय।
+timing :: ease, linear, ease-in-out or cubic-bezier(). ~ गति कसरी बदलिने।
+delay :: Waits before starting. ~ सुरु हुनुअघि पर्खन्छ।
+@code html
+<style>
+  button {
+    padding: 14px 24px; border: 0; border-radius: 10px;
+    background: #6366f1; color: white;
+    transition: background 0.4s ease, transform 0.2s ease;
+  }
+  button:hover { background: #db2777; transform: translateY(-4px); }
+</style>
+<button>Hover me</button>
+@lines
+5 :: Two properties are animated with their own times. ~ दुई property आ-आफ्नो समयमा बदलिन्छन्।
+7 :: The new values on hover. ~ Hover मा नयाँ value।
+@run
+The button changes colour and rises smoothly, and returns smoothly when you leave.
+Button रङ बदल्दै चिल्लोसँग माथि उठ्छ र छोड्दा त्यसरी नै फर्कन्छ।
+@use
+Menus and buttons use short transitions of 150 to 300 milliseconds.
+Menu र button मा 150 देखि 300 millisecond को छोटो transition हुन्छ।
+@mcq
+? Which sets how long the change takes? ~ अवधि तोक्ने?
++ transition-duration
+- transition-property
+- animation-name
+! Duration is the time. ~ Duration समय हो।
+? Where should transition be written? ~ transition कहाँ लेख्ने?
++ On the normal state
+- Only on :hover
+- On the body only
+! Then it works both going in and out. ~ त्यसो गरे जाँदा र फर्कँदा दुवै चल्छ।
+@qa
+? Which properties animate most smoothly? ~ कुन property चिल्लो हुन्छ?
+! transform and opacity, because they need no new layout. ~ transform र opacity, किनकि नयाँ layout चाहिँदैन।
+@task
+? Fade a box to half on hover over 1 second. ~ Hover मा १ सेकेन्डमा आधा फिक्का बनाउनुहोस्।
+<style>
+  .fade { transition: opacity 1s; }
+  .fade:hover { opacity: 0.5; }
+</style>
+<div class="fade" style="width: 80px; height: 80px; background: teal;"></div>
+@summary
+transition: property duration timing delay.
+transition: property, duration, timing, delay।
+
+=== animations
+# Keyframe Animations ~ चल्ने चित्र (animation)
+@intro
+@keyframes describes the steps of a movement, and animation plays it, once or forever.
+@keyframes ले गतिका चरण बताउँछ र animation ले एकपटक वा सधैँ चलाउँछ।
+@why
+Unlike transitions, animations can start by themselves and have many steps.
+Transition भन्दा फरक, animation आफैँ सुरु हुन्छ र धेरै चरण हुन सक्छ।
+@life
+A flip book: each page is a keyframe, and flipping makes it move.
+पाना पल्टाउँदा चल्ने चित्र किताब: हरेक पाना एउटा keyframe।
+@pics
+🎬 :: keyframes
+🔁 :: infinite
+⏳ :: loading spinner
+@visual loop
+0% ~ सुरु
+50% ~ बीच
+100% ~ अन्त्य
+@points
+from / to :: The same as 0% and 100%. ~ 0% र 100% जस्तै।
+iteration-count :: infinite repeats forever. ~ सधैँ दोहोर्‍याउँछ।
+direction :: alternate goes forward then back. ~ अगाडि अनि पछाडि।
+fill-mode :: forwards keeps the last step. ~ अन्तिम अवस्था राख्छ।
+@code html
+<style>
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(60px); }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .ball { width: 40px; height: 40px; border-radius: 50%; background: #ef4444;
+    animation: bounce 0.8s ease-in infinite alternate; }
+  .loader { width: 36px; height: 36px; margin-top: 80px; border-radius: 50%;
+    border: 5px solid #cbd5e1; border-top-color: #4f46e5;
+    animation: spin 1s linear infinite; }
+</style>
+<div class="ball"></div>
+<div class="loader"></div>
+@lines
+2-5 :: The path of the ball. ~ ball को बाटो।
+6 :: One full turn. ~ एक पूरा फेरो।
+8 :: Name, duration, speed curve, repeat and direction. ~ नाम, अवधि, गति, दोहोरिने र दिशा।
+9-11 :: A loading spinner made from a border. ~ Border बाट बनेको loading spinner।
+@run
+A red ball bounces and a ring spins.
+रातो ball उफ्रन्छ र घेरा घुम्छ।
+@use
+Loading spinners and gentle attention effects use keyframes.
+Loading spinner र ध्यान खिच्ने हल्का effect मा keyframe प्रयोग हुन्छ।
+@mcq
+? Which defines the steps? ~ चरण परिभाषित गर्ने?
++ @keyframes
+- @media
+- transition
+! animation then uses it by name. ~ animation ले नामबाट प्रयोग गर्छ।
+? Which repeats forever? ~ सधैँ दोहोर्‍याउने?
++ infinite
+- always
+- loop: yes
+! It is the iteration count. ~ यो iteration count हो।
+@qa
+? When should animation be reduced? ~ Animation कहिले घटाउने?
+! When the user asks for less motion, using prefers-reduced-motion. ~ User ले कम गति चाहेमा prefers-reduced-motion ले।
+@task
+? Make a box fade in once. ~ Box एकपटक बिस्तारै देखिने बनाउनुहोस्।
+<style>
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  .box { animation: appear 2s forwards; }
+</style>
+<div class="box">Hello</div>
+@summary
+@keyframes defines steps; animation sets name, time and repeat.
+@keyframes ले चरण; animation ले नाम, समय र दोहोरिने तय गर्छ।
+
+=== variables
+# Custom Properties (CSS Variables) ~ CSS भेरिएबल
+@intro
+A custom property stores a value once, such as --brand, and var() reuses it.
+Custom property ले --brand जस्तो नाममा value एकपटक राख्छ र var() ले फेरि प्रयोग गर्छ।
+@why
+Change one line and the whole site changes colour, and dark mode becomes easy.
+एउटा line बदल्दा पूरा site को रङ बदलिन्छ, dark mode पनि सजिलो हुन्छ।
+@life
+A contact saved in your phone: change the number once, and every call uses it.
+Phone मा save गरेको contact: नम्बर एकपटक बदल्दा सबै call मा नयाँ लाग्छ।
+@pics
+🏷️ :: a name for a value ~ value को नाम
+🌗 :: dark mode
+♻️ :: reuse ~ फेरि प्रयोग
+@visual chain
+Define ~ राख्ने :: --brand: teal
+Use ~ प्रयोग :: var(--brand)
+Override ~ बदल्ने :: .dark
+@points
+:root :: The usual place for global variables. ~ सामान्य (global) variable राख्ने ठाउँ।
+fallback :: var(--gap, 8px) uses 8px if not set. ~ नभए 8px।
+inheritance :: Children get the value from their parents. ~ Child ले parent बाट पाउँछ।
+JavaScript :: element.style.setProperty can change them. ~ JavaScript ले पनि बदल्न सक्छ।
+@code html
+<style>
+  :root { --brand: #0d9488; --bg: #ffffff; --text: #0f172a; --space: 12px; }
+  .dark { --bg: #0f172a; --text: #f8fafc; }
+  .card { background: var(--bg); color: var(--text); padding: var(--space);
+    border: 3px solid var(--brand); margin: 8px 0; border-radius: var(--radius, 10px); }
+</style>
+<div class="card">Light card</div>
+<div class="card dark">Dark card, same rules</div>
+@lines
+2 :: Global values. ~ सबैतिर चल्ने value।
+3 :: The dark class changes only the variables. ~ dark class ले variable मात्र बदल्छ।
+4-5 :: One rule uses them; --radius falls back to 10px. ~ एउटै rule ले प्रयोग गर्छ; --radius नभए 10px।
+@run
+Two cards with the same teal border appear, one light and one dark.
+उही हरियो-निलो border भएका हल्का र गाढा दुई card देखिन्छन्।
+@use
+Design systems store colours and spacing as variables.
+Design system ले रङ र ठाउँ variable मा राख्छन्।
+@mcq
+? How do you use a variable --main? ~ --main कसरी प्रयोग गर्ने?
++ var(--main)
+- $main
+- get(--main)
+! var() reads the value. ~ var() ले value पढ्छ।
+? What is var(--x, red)? ~ अर्थ के?
++ Use red if --x is not set
+- Always red
+- Multiply --x by red
+! The second part is a fallback. ~ दोस्रो भाग विकल्प हो।
+@qa
+? Why are they good for themes? ~ Theme मा किन राम्रो?
+! You override a few variables instead of rewriting every rule. ~ हरेक rule होइन, केही variable मात्र बदले पुग्छ।
+@task
+? Define --accent and use it for a heading. ~ --accent बनाई heading मा प्रयोग गर्नुहोस्।
+<style>
+  :root { --accent: crimson; }
+  h2 { color: var(--accent); }
+</style>
+<h2>Title</h2>
+@summary
+Define with --name, read with var(), override for themes.
+--name ले राख्ने, var() ले पढ्ने, theme का लागि बदल्ने।
+
+=== modern-css
+# Modern CSS: nesting, :has, :is and layers ~ आधुनिक CSS: nesting, :has, :is, layer
+@intro
+Newer CSS can nest rules, select a parent by its children and organise styles into layers.
+नयाँ CSS ले rule भित्र rule, child हेरेर parent रोज्ने र style लाई layer मा मिलाउन सक्छ।
+@why
+Less repetition, less JavaScript and fewer specificity fights.
+कम दोहोर्‍याइ, कम JavaScript र कम specificity झगडा।
+@life
+Folders inside folders keep papers tidy; a labelled tray decides which pile comes first.
+Folder भित्र folder ले कागज मिलाउँछ; label भएको tray ले कुन थुप्रो पहिले भन्ने तय गर्छ।
+@pics
+🪆 :: nesting
+👨‍👦 :: :has(): parent by child ~ child हेरेर parent
+🗂️ :: layers
+@visual table
+Feature | Meaning
+.card { h3 { } } | h3 inside .card
+.card:has(img) | a card that contains an image
+:is(h1, h2) a | links inside h1 or h2
+:where(...) | like :is but adds no specificity
+@layer | later layers beat earlier ones
+@points
+& :: In nesting, & means the parent selector. ~ Nesting मा & भनेको parent selector।
+:has() :: Styles an element based on what it contains. ~ भित्र के छ हेरेर सजाउँछ।
+@layer :: Order of layers comes before specificity. ~ Layer को क्रम specificity भन्दा पहिले हेरिन्छ।
+@supports :: Applies rules only if the browser knows a feature. ~ Browser ले चिनेमा मात्र rule लाग्छ।
+@code html
+<style>
+  @layer base, theme;
+  @layer base { .card { border: 2px solid #94a3b8; padding: 8px; margin: 6px 0; } }
+  @layer theme { .card { border-color: #7c3aed; } }
+  .card {
+    & h4 { margin: 0; color: #7c3aed; }
+    &:hover { background: #f5f3ff; }
+  }
+  .card:has(input:checked) { background: #dcfce7; }
+  :is(h4, p) em { color: #db2777; }
+</style>
+<div class="card"><h4>Task <em>one</em></h4><label><input type="checkbox"> Done</label></div>
+<div class="card"><h4>Task two</h4><p>Hover <em>me</em></p></div>
+@lines
+2-4 :: Two layers; the theme layer wins. ~ दुई layer; theme जित्छ।
+5-8 :: Nested rules for the title and hover. ~ शीर्षक र hover का nested rule।
+9 :: The card turns green when its box is ticked. ~ Box मा tick गर्दा card हरियो हुन्छ।
+10 :: One selector for two parents. ~ दुई parent का लागि एउटै selector।
+@run
+Tick the box and the whole first card turns green without any JavaScript.
+Box मा tick गर्दा JavaScript बिनै पहिलो card पूरै हरियो हुन्छ।
+@use
+Forms highlight a whole row when its field is invalid using :has().
+Form ले :has() बाट गलत field भएको पूरै row देखाउँछन्।
+@mcq
+? Which can select a parent by its child? ~ Child हेरेर parent रोज्ने?
++ :has()
+- :hover
+- ::before
+! .card:has(img) selects the card. ~ .card:has(img) ले card रोज्छ।
+? In nesting, what is &? ~ Nesting मा & के हो?
++ The outer selector
+- The word and
+- A comment
+! It stands for the parent rule's selector. ~ यो बाहिरी rule को selector हो।
+@qa
+? Why use cascade layers? ~ Cascade layer किन?
+! To decide which group of styles wins without raising specificity. ~ Specificity नबढाई कुन समूह जित्ने तय गर्न।
+@task
+? Give a border to every figure that has a caption. ~ Caption भएको figure लाई border दिनुहोस्।
+<style>
+  figure:has(figcaption) { border: 2px solid gray; }
+</style>
+<figure><figcaption>Photo</figcaption></figure>
+@summary
+Nesting, :has(), :is() and @layer make modern CSS shorter and safer.
+Nesting, :has(), :is(), @layer ले आधुनिक CSS छोटो र सुरक्षित बनाउँछ।

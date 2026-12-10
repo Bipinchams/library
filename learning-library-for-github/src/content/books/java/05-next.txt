@@ -1,0 +1,197 @@
+%part Projects and next steps ~ Project र अगाडिको बाटो
+
+=== projects
+# Java Projects ~ Java Project हरू
+@intro
+A project joins many ideas into something useful. Start small, make it work, then improve it.
+Project ले धेरै कुरा जोडेर काम लाग्ने चीज बनाउँछ। सानोबाट सुरु गरी चलाउनुहोस्, अनि सुधार्नुहोस्।
+@why
+Reading teaches words; building teaches you to speak the language.
+पढेर शब्द सिकिन्छ; बनाएर भाषा बोल्न सिकिन्छ।
+@life
+You learn to cook by cooking whole meals, not only by chopping onions.
+प्याज काटेर मात्र होइन, पूरा खाना पकाएर पकाउन सिकिन्छ।
+@pics
+💡 :: Pick an idea ~ विचार रोज्ने
+🧱 :: Build in small parts ~ साना भागमा बनाउने
+🚀 :: Share it ~ देखाउने
+@visual table
+> Project ladder ~ Project को क्रम
+Level | Project | Practises
+1 | Calculator | methods, switch
+2 | Student mark sheet | arrays, loops
+3 | Library manager | classes, collections
+4 | Expense tracker | files, exceptions
+5 | Contact app with database | JDBC, layers
+@points
+Requirements :: Write what the program must do first. ~ पहिले program ले के गर्ने लेख्नुहोस्।
+Design :: List the classes and what each one does. ~ Class र तिनको काम सूची बनाउनुहोस्।
+Build in steps :: Run the program after every small change. ~ हरेक सानो परिवर्तनपछि चलाउनुहोस्।
+Test :: Try empty, wrong and very large input. ~ खाली, गलत र धेरै ठूलो input जाँच्नुहोस्।
+Version control :: Use Git to save your progress. ~ प्रगति Git मा save गर्नुहोस्।
+@code java
+import java.util.*;
+
+public class Main {
+    record Expense(String item, int cost) {}
+
+    static class Tracker {
+        private final List<Expense> list = new ArrayList<>();
+        void add(String item, int cost) {
+            if (cost <= 0) throw new IllegalArgumentException("Cost must be positive");
+            list.add(new Expense(item, cost));
+        }
+        int total() {
+            return list.stream().mapToInt(Expense::cost).sum();
+        }
+        Expense biggest() {
+            return Collections.max(list, Comparator.comparingInt(Expense::cost));
+        }
+    }
+
+    public static void main(String[] args) {
+        Tracker t = new Tracker();
+        t.add("Rice", 900);
+        t.add("Bus", 150);
+        t.add("Books", 1200);
+        System.out.println("Total: Rs " + t.total());
+        System.out.println("Biggest: " + t.biggest().item());
+    }
+}
+@lines
+4 :: A record is a short way to make a data class. ~ record data class लेख्ने छोटो तरिका हो।
+8-11 :: Reject bad data, then store it. ~ गलत data रोकेर मात्र राख्ने।
+12-14 :: A stream adds all costs. ~ Stream ले सबै खर्च जोड्छ।
+15-17 :: Finds the most expensive item. ~ सबैभन्दा महँगो खोज्छ।
+@output
+Total: Rs 2250
+Biggest: Books
+@run
+The tracker stores three expenses and answers two questions about them.
+Tracker ले तीन खर्च राखेर दुई प्रश्नको उत्तर दिन्छ।
+@use
+The same design grows into a budgeting app with files or a database.
+यही design मा file वा database थपे budget app बन्छ।
+@mcq
+? What should you do first in a project? ~ Project मा पहिले के गर्ने?
++ Decide what it must do ~ के गर्नुपर्छ तय गर्ने
+- Choose colours ~ रङ रोज्ने
+- Optimise speed ~ गति बढाउने
+! Clear requirements guide the code. ~ स्पष्ट आवश्यकताले code को बाटो देखाउँछ।
+? Why test wrong input? ~ गलत input किन जाँच्ने?
++ Users make mistakes ~ User ले गल्ती गर्छन्
+- It speeds up Java ~ Java छिटो हुन्छ
+- It is not needed ~ आवश्यक छैन
+! Good programs handle bad input calmly. ~ राम्रो program ले गलत input सम्हाल्छ।
+@qa
+? Name a project that practises collections. ~ Collection अभ्यास हुने project?
+! A library manager. ~ पुस्तकालय व्यवस्थापन।
+@task
+? Add a remove(item) method to the tracker idea. ~ Tracker मा remove(item) method थप्नुहोस्।
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        List<String> items = new ArrayList<>(List.of("Rice", "Bus"));
+        items.removeIf(i -> i.equals("Bus"));
+        System.out.println(items);
+    }
+}
+@summary
+Plan, build in small steps, test and share.
+योजना बनाउने, साना step मा बनाउने, जाँच्ने र देखाउने।
+
+=== advanced
+# Advanced Java Concepts ~ Java का उन्नत कुरा
+@intro
+Modern Java adds shorter and safer ways to write code: lambdas, streams, records, enums and more.
+आधुनिक Java मा code छोटो र सुरक्षित लेख्ने तरिका छन्: lambda, stream, record, enum आदि।
+@why
+Professional code and job interviews use these every day.
+व्यावसायिक code र job interview मा यी रोज प्रयोग हुन्छन्।
+@life
+A factory conveyor belt: items are filtered, changed and collected. A stream works like that.
+कारखानाको belt मा सामान छानिन्छ, बदलिन्छ र जम्मा गरिन्छ। Stream यस्तै हो।
+@pics
+🏭 :: A belt of items ~ सामानको belt
+🧹 :: filter ~ छान्ने
+🎨 :: map ~ बदल्ने
+🧺 :: collect ~ जम्मा गर्ने
+@visual chain
+numbers :: 1 2 3 4 5
+filter even :: 2 4
+map × 10 :: 20 40
+toList :: [20, 40]
+@points
+Lambda :: A short unnamed function: x -> x * 2. ~ नाम नभएको छोटो function।
+Stream API :: Processes collections with filter, map and reduce. ~ Collection लाई filter, map, reduce गर्ने।
+enum :: A fixed set of named values. ~ निश्चित नामका value को समूह।
+record :: A compact class for plain data. ~ सादा data को छोटो class।
+Optional :: A box that may or may not hold a value. ~ Value हुन पनि नहुन पनि सक्ने बाकस।
+Annotations :: Labels such as @Override read by tools. ~ Tool ले पढ्ने label।
+Inner classes and modules :: Classes inside classes; modules group packages. ~ Class भित्र class; module ले package समूह बनाउँछ।
+Virtual threads :: Very light threads since Java 21. ~ Java 21 देखि धेरै हलुका thread।
+Memory and GC :: Objects live on the heap; the collector frees unused ones. ~ Object heap मा बस्छन्; GC ले खाली गर्छ।
+@code java
+import java.util.*;
+
+public class Main {
+    enum Level { LOW, HIGH }
+    record Student(String name, int marks) {
+        Level level() { return marks >= 80 ? Level.HIGH : Level.LOW; }
+    }
+
+    public static void main(String[] args) {
+        List<Integer> out = List.of(1, 2, 3, 4, 5).stream()
+            .filter(n -> n % 2 == 0)
+            .map(n -> n * 10)
+            .toList();
+        System.out.println(out);
+
+        var students = List.of(new Student("Sita", 88), new Student("Ram", 72));
+        Optional<Student> top = students.stream()
+            .filter(s -> s.level() == Level.HIGH)
+            .findFirst();
+        System.out.println(top.map(Student::name).orElse("none"));
+        System.out.println(students.get(1));
+    }
+}
+@lines
+4 :: Only two levels are possible. ~ दुई level मात्र सम्भव।
+10-13 :: Keep even numbers, then multiply by 10. ~ जोर संख्या राखेर 10 ले गुणा।
+17-19 :: The result may be empty, so it is Optional. ~ नतिजा खाली हुन सक्ने भएकाले Optional।
+21 :: Records print their fields automatically. ~ record ले field आफैँ देखाउँछ।
+@output
+[20, 40]
+Sita
+Student[name=Ram, marks=72]
+@run
+Data flows through each stream step and a new result comes out; the original list is unchanged.
+Data हरेक step हुँदै गएर नयाँ नतिजा बन्छ; पहिलेको list बदलिँदैन।
+@use
+Reports such as "top ten products" are written with streams.
+"सबैभन्दा बिक्ने दस सामान" जस्ता report stream बाट बनाइन्छ।
+@mcq
+? What does filter do? ~ filter ले के गर्छ?
++ Keeps items that pass a test ~ जाँच पास भएका राख्छ
+- Changes every item ~ सबै item बदल्छ
+- Sorts the list ~ List मिलाउँछ
+! map changes; filter chooses. ~ map ले बदल्छ; filter ले छान्छ।
+? Which is a fixed list of choices? ~ निश्चित विकल्पको समूह कुन?
++ enum
+- record
+- lambda
+! enum names each allowed value. ~ enum ले हरेक मान्य value को नाम राख्छ।
+@qa
+? Why is Optional useful? ~ Optional किन उपयोगी?
+! It makes "no value" visible and avoids null errors. ~ "value छैन" स्पष्ट पार्छ र null error घटाउँछ।
+@task
+? Use a stream to add 1 to 10. ~ Stream ले 1 देखि 10 जोड्नुहोस्।
+import java.util.stream.IntStream;
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(IntStream.rangeClosed(1, 10).sum());
+    }
+}
+@summary
+Learn lambdas and streams first, then records, enums and concurrency tools.
+पहिले lambda र stream, अनि record, enum र concurrency सिक्नुहोस्।

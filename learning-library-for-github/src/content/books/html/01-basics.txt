@@ -1,0 +1,340 @@
+%part HTML basics ~ HTML को आधार
+
+=== what-is-html
+# What is HTML? ~ HTML के हो?
+@intro
+HTML is the language that gives a web page its structure: headings, text, pictures, links and forms.
+HTML भनेको web page को ढाँचा बनाउने भाषा हो: शीर्षक, अनुच्छेद, तस्बिर, link र form।
+@why
+Every website is built on HTML. The browser reads it to know what to show.
+हरेक website HTML मा बनेको हुन्छ। Browser ले यही पढेर के देखाउने थाहा पाउँछ।
+@life
+HTML is like the frame of a house: rooms, doors and windows. CSS paints it and JavaScript adds electricity.
+HTML घरको ढाँचा जस्तै हो: कोठा, ढोका, झ्याल। CSS ले रङ लगाउँछ, JavaScript ले बिजुली जोड्छ।
+@pics
+🏗️ :: HTML: structure ~ HTML: ढाँचा
+🎨 :: CSS: style ~ CSS: सजावट
+⚡ :: JavaScript: action ~ JavaScript: काम
+@visual chain
+You type an address ~ ठेगाना लेख्नुहुन्छ :: example.com
+Server sends HTML ~ Server ले HTML पठाउँछ
+Browser draws the page ~ Browser ले page देखाउँछ
+@points
+HTML :: HyperText Markup Language. It marks up content; it is not a programming language. ~ यसले content लाई चिनाउँछ; programming language होइन।
+Browser :: Chrome, Firefox or Safari, which reads HTML and draws it. ~ HTML पढेर देखाउने program।
+Server :: A computer that sends the files. ~ File पठाउने computer।
+Tools :: A text editor and a browser are enough to start. ~ Text editor र browser भए सुरु गर्न पुग्छ।
+@code html
+<h1>Namaste!</h1>
+<p>This is my first web page.</p>
+@lines
+1 :: A main heading. ~ मुख्य शीर्षक।
+2 :: A paragraph of text. ~ एउटा अनुच्छेद।
+@run
+Save this as index.html and double-click it. The browser shows a big heading and a sentence below it.
+index.html नाममा save गरी double-click गर्नुहोस्। ठूलो शीर्षक र त्यसमुनि वाक्य देखिन्छ।
+@use
+News sites, online shops and school portals all send HTML to your browser.
+समाचार site, online पसल, विद्यालय portal सबैले browser मा HTML पठाउँछन्।
+@mcq
+? What does HTML describe? ~ HTML ले के वर्णन गर्छ?
++ The structure of a page ~ Page को ढाँचा
+- The colour only ~ रङ मात्र
+- The database ~ Database
+! CSS handles colour. ~ रङ CSS को काम हो।
+? Which program shows HTML as a page? ~ HTML लाई page का रूपमा कसले देखाउँछ?
++ A web browser ~ Web browser
+- A calculator ~ Calculator
+- A compiler ~ Compiler
+! Browsers read and render HTML. ~ Browser ले HTML पढेर देखाउँछ।
+@qa
+? What does HTML stand for? ~ HTML को पूरा रूप?
+! HyperText Markup Language.
+@task
+? Make a page with your name as the heading. ~ आफ्नो नाम शीर्षक भएको page बनाउनुहोस्।
+<h1>Sita</h1>
+<p>Hello, this is my page.</p>
+@summary
+HTML gives a page its structure and the browser draws it.
+HTML ले page को ढाँचा दिन्छ र browser ले देखाउँछ।
+
+=== document-structure
+# HTML Document Structure ~ HTML Document को ढाँचा
+@intro
+A full HTML page starts with a doctype, then html, which holds head (information) and body (what you see).
+पूरा HTML page doctype बाट सुरु हुन्छ, अनि html भित्र head (जानकारी) र body (देखिने भाग) हुन्छ।
+@why
+A correct skeleton makes browsers show the page properly on every device.
+सही ढाँचाले हरेक device मा page ठीकसँग देखिन्छ।
+@life
+A book has a cover page with details and then the pages you read.
+किताबमा विवरण भएको आवरण र पढिने पाना हुन्छन्।
+@pics
+🏷️ :: head: information ~ head: जानकारी
+📖 :: body: what you read ~ body: पढिने भाग
+🌐 :: html wraps both ~ html भित्र दुवै
+@visual tree
+<!DOCTYPE html>
+html :: lang="en"
+  head
+    meta, title
+  body
+    h1, p, img ...
+@points
+<!DOCTYPE html> :: Tells the browser to use modern HTML. ~ आधुनिक HTML प्रयोग गर्न भन्छ।
+<html lang> :: The root element; lang names the page language. ~ मूल element; lang ले भाषा बताउँछ।
+<head> :: Title, character set and links to style files. ~ title, charset र style file।
+<body> :: Everything visible on the page. ~ Page मा देखिने सबै।
+Comments :: <!-- notes --> are not shown. ~ <!-- --> भित्रको कुरा देखिँदैन।
+Nesting :: Close tags in the reverse order you opened them. ~ पछि खोलेको पहिले बन्द गर्नुहोस्।
+@code html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Page</title>
+</head>
+<body>
+  <!-- visible content goes here -->
+  <h1>Welcome</h1>
+  <p>नमस्ते! UTF-8 shows Nepali letters.</p>
+</body>
+</html>
+@lines
+1 :: Declares an HTML5 document. ~ यो HTML5 document हो भन्छ।
+4 :: UTF-8 can write Nepali and every other script. ~ UTF-8 ले नेपाली लगायत सबै अक्षर देखाउँछ।
+5 :: The title appears on the browser tab. ~ title browser को tab मा देखिन्छ।
+7-11 :: The visible part of the page. ~ Page को देखिने भाग।
+@run
+The tab says "My Page" and the window shows the heading and paragraph. The comment is hidden.
+Tab मा "My Page" र page मा शीर्षक तथा अनुच्छेद देखिन्छ। Comment लुक्छ।
+@use
+Every page you visit uses this skeleton.
+तपाईंले हेर्ने हरेक page मा यही ढाँचा हुन्छ।
+@mcq
+? Where does the title element go? ~ title कहाँ राखिन्छ?
++ Inside head ~ head भित्र
+- Inside body ~ body भित्र
+- Before the doctype ~ doctype अघि
+! Head holds page information. ~ head मा page को जानकारी हुन्छ।
+? What does UTF-8 help with? ~ UTF-8 ले के गर्छ?
++ Shows letters of many languages ~ धेरै भाषाका अक्षर देखाउँछ
+- Adds colour ~ रङ थप्छ
+- Makes links ~ Link बनाउँछ
+! It is a character encoding. ~ यो character encoding हो।
+@qa
+? Which part is visible to the visitor? ~ Visitor ले कुन भाग देख्छ?
+! The body.
+@task
+? Write the skeleton of a page titled "School". ~ "School" title भएको page को ढाँचा लेख्नुहोस्।
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>School</title></head>
+<body><h1>Our School</h1></body>
+</html>
+@summary
+doctype, html, head and body make the skeleton of a page.
+doctype, html, head र body ले page को ढाँचा बनाउँछन्।
+
+=== elements-attributes
+# Elements and Attributes ~ Element र Attribute
+@intro
+An element is usually an opening tag, content and a closing tag. Attributes in the opening tag add extra information.
+Element मा प्रायः सुरुको tag, content र अन्त्यको tag हुन्छ। सुरुको tag का attribute ले थप जानकारी दिन्छन्।
+@why
+Elements say what something is. Attributes say how it behaves or where it points.
+Element ले के हो भन्छ। Attribute ले कसरी चल्ने वा कहाँ जाने भन्छ।
+@life
+A parcel has a box (element) and a label with the address and weight (attributes).
+पार्सलमा बाकस (element) र ठेगाना तथा तौल लेखिएको label (attribute) हुन्छ।
+@pics
+📦 :: Element: the parcel ~ Element: पार्सल
+🏷️ :: Attribute: the label ~ Attribute: label
+🔖 :: name="value"
+@visual chain
+<p class="note"> :: opening tag + attribute
+Hello :: content
+</p> :: closing tag
+@points
+Void elements :: br, img, input, meta and hr have no closing tag. ~ यिनमा अन्त्यको tag हुँदैन।
+id :: A unique name for one element. ~ एउटा element को अनौठो नाम।
+class :: A group name shared by many elements. ~ धेरै element को साझा समूह नाम।
+Global attributes :: id, class, title, lang, hidden and style work on any element. ~ यी जुनसुकै element मा चल्छन्।
+Block and inline :: Blocks start a new line (div, p); inline stays in the line (span, a). ~ Block नयाँ line बाट; inline उही line मा।
+Entities :: &lt; &gt; &amp; &copy; show special characters. ~ विशेष चिन्ह देखाउन।
+@code html
+<p id="intro" class="note" title="Hover tip">
+  Prices <span style="color: green">dropped</span> today.
+</p>
+<p class="note">5 &lt; 10 &amp; 10 &gt; 5</p>
+<div style="border: 1px solid">A block box</div>
+<hr>
+@lines
+1 :: Three attributes on one paragraph. ~ एउटा अनुच्छेदमा तीन attribute।
+2 :: span is inline, so only one word turns green. ~ span inline भएकाले एउटा शब्द मात्र हरियो हुन्छ।
+4 :: Entities print < & > as text. ~ Entity ले < & > देखाउँछ।
+5 :: div takes the full width. ~ div ले पूरै चौडाइ ओगट्छ।
+@run
+Hovering the first paragraph shows the tip. The second line reads 5 < 10 & 10 > 5.
+पहिलो अनुच्छेदमा mouse राख्दा tip देखिन्छ। दोस्रोमा 5 < 10 & 10 > 5 पढिन्छ।
+@use
+CSS and JavaScript find elements by their id and class.
+CSS र JavaScript ले id र class बाट element भेट्छन्।
+@mcq
+? Which element needs no closing tag? ~ कसलाई अन्त्यको tag चाहिँदैन?
++ img
+- p
+- div
+! img is a void element. ~ img void element हो।
+? How many elements may share one id? ~ एउटै id कति element मा हुन सक्छ?
++ Only one ~ एउटा मात्र
+- Two ~ दुई
+- Any number ~ जति पनि
+! Use class for groups. ~ समूहका लागि class प्रयोग गर्नुहोस्।
+@qa
+? Where are attributes written? ~ Attribute कहाँ लेखिन्छ?
+! In the opening tag. ~ सुरुको tag मा।
+@task
+? Make a paragraph with class "tip" and a title. ~ class "tip" र title भएको अनुच्छेद बनाउनुहोस्।
+<p class="tip" title="Study hint">Practise daily.</p>
+@summary
+Elements hold content; attributes describe elements.
+Element ले content राख्छ; attribute ले element को विवरण दिन्छ।
+
+=== text
+# Headings, Paragraphs and Text ~ शीर्षक, अनुच्छेद र Text
+@intro
+HTML has elements for headings, paragraphs, important words, quotes and code.
+HTML मा शीर्षक, अनुच्छेद, महत्त्वपूर्ण शब्द, उद्धरण र code का element हुन्छन्।
+@why
+Clear text structure helps readers, search engines and screen readers.
+स्पष्ट ढाँचाले पाठक, search engine र screen reader सबैलाई मद्दत गर्छ।
+@life
+A newspaper has a big headline, smaller titles and short paragraphs.
+पत्रिकामा ठूलो मुख्य शीर्षक, साना शीर्षक र छोटा अनुच्छेद हुन्छन्।
+@pics
+📰 :: h1: headline ~ h1: मुख्य शीर्षक
+📑 :: h2: section ~ h2: खण्ड
+📝 :: p: story ~ p: लेख
+@visual tree
+h1 :: Book title
+  h2 :: Chapter
+    h3 :: Topic
+  h2 :: Next chapter
+@points
+h1 to h6 :: Heading levels; use one clear h1 and do not skip levels for size. ~ आकारका लागि होइन, तह अनुसार प्रयोग गर्नुहोस्।
+p, br, hr :: Paragraph, line break and topic divider. ~ अनुच्छेद, line तोड्ने र विषय छुट्याउने।
+strong and em :: Importance and stress, with meaning. ~ अर्थसहित महत्त्व र जोड।
+blockquote and q :: Long and short quotations. ~ लामो र छोटो उद्धरण।
+code and pre :: Computer code; pre keeps spaces. ~ Code; pre ले खाली ठाउँ जोगाउँछ।
+mark, sub, sup, small, del :: Highlight, H₂O, x², fine print and removed text. ~ विशेष प्रकारका text।
+@code html
+<h1>Travel Diary</h1>
+<h2>Pokhara</h2>
+<p>The lake was <strong>very</strong> calm. I <em>loved</em> it.</p>
+<blockquote>Take only photos.</blockquote>
+<p>Water is H<sub>2</sub>O and area is m<sup>2</sup>.</p>
+<p><mark>Ticket:</mark> <del>Rs 500</del> Rs 400</p>
+<pre>line 1
+   line 2 keeps spaces</pre>
+@lines
+1-2 :: A main title and a section title. ~ मुख्य र खण्ड शीर्षक।
+3 :: strong looks bold, em looks italic. ~ strong गाढा, em ढल्केको देखिन्छ।
+6 :: Old price crossed out. ~ पुरानो मूल्य काटिन्छ।
+7-8 :: pre shows the text exactly as typed. ~ pre ले जस्ताको तस्तै देखाउँछ।
+@run
+The browser gives each element its own default style based on its meaning.
+Browser ले अर्थअनुसार हरेक element लाई आफ्नै शैली दिन्छ।
+@use
+Blogs and documentation are mostly these elements.
+Blog र documentation मा धेरैजसो यिनै element हुन्छन्।
+@mcq
+? Which heading is the most important? ~ सबैभन्दा महत्त्वपूर्ण शीर्षक?
++ h1
+- h6
+- h3
+! h1 is the top level. ~ h1 सबैभन्दा माथिल्लो तह हो।
+? Which element keeps spaces and line breaks? ~ खाली ठाउँ र line कसले जोगाउँछ?
++ pre
+- p
+- span
+! pre means preformatted. ~ pre भनेको पहिल्यै मिलाइएको।
+@qa
+? Difference between b and strong? ~ b र strong को फरक?
+! Both look bold; strong also means the text is important. ~ दुवै गाढा; strong ले महत्त्व पनि जनाउँछ।
+@task
+? Write a heading and two paragraphs about your village. ~ आफ्नो गाउँबारे शीर्षक र दुई अनुच्छेद लेख्नुहोस्।
+<h1>My Village</h1>
+<p>It is green.</p>
+<p>People are <strong>kind</strong>.</p>
+@summary
+Pick text elements by meaning, not by how big they look.
+Text element आकार होइन, अर्थ हेरेर रोज्नुहोस्।
+
+=== links
+# Links and Navigation ~ Link र Navigation
+@intro
+The a element makes a link. Its href attribute says where to go.
+a element ले link बनाउँछ। href attribute ले कहाँ जाने भन्छ।
+@why
+Links connect pages; without them there is no web.
+Link ले page हरू जोड्छ; link बिना web नै हुँदैन।
+@life
+Signboards at a bus park point you to different places.
+बसपार्कका साइनबोर्डले फरक-फरक ठाउँतिर देखाउँछन्।
+@pics
+🪧 :: Link: a signboard ~ Link: साइनबोर्ड
+🔗 :: href: the direction ~ href: दिशा
+📍 :: Destination ~ गन्तव्य
+@visual tree
+website/
+  index.html :: href="about.html"
+  about.html
+  docs/
+    guide.html :: href="../index.html"
+@points
+Absolute URL :: A full address starting with https://. ~ https:// सहितको पूरा ठेगाना।
+Relative URL :: A path from the current file; ../ goes up one folder. ~ अहिलेको file बाट बाटो; ../ ले एक तह माथि।
+Anchor :: href="#price" jumps to the element with id="price". ~ त्यही page को id मा पुग्छ।
+target="_blank" :: Opens a new tab; add rel="noopener". ~ नयाँ tab मा खोल्छ।
+mailto and tel :: Open the mail or phone app. ~ Email वा phone app खोल्छ।
+Link text :: Say where it goes, not "click here". ~ "यहाँ थिच्नुहोस्" होइन, कहाँ जान्छ लेख्नुहोस्।
+@code html
+<nav>
+  <a href="#price">See prices</a> |
+  <a href="https://developer.mozilla.org" target="_blank" rel="noopener">MDN web docs</a> |
+  <a href="mailto:hello@example.com">Email us</a>
+</nav>
+<h2 style="margin-top: 260px" id="price">Prices</h2>
+<p>Tea: Rs 20</p>
+@lines
+1-5 :: nav groups the main links. ~ nav ले मुख्य link समूह बनाउँछ।
+2 :: Jumps down to the Prices heading. ~ तल Prices शीर्षकमा पुग्छ।
+3 :: An external link in a new tab. ~ बाहिरी link नयाँ tab मा।
+6 :: The id is the target of the anchor. ~ id नै anchor को लक्ष्य हो।
+@run
+Clicking "See prices" scrolls to the heading with that id.
+"See prices" थिच्दा त्यो id भएको शीर्षकमा सर्छ।
+@use
+Menus, tables of contents and "back to top" buttons use links.
+Menu, विषयसूची र "माथि जाने" button मा link प्रयोग हुन्छ।
+@mcq
+? Which attribute holds the link address? ~ Link को ठेगाना कुन attribute मा?
++ href
+- src
+- link
+! src is for images and scripts. ~ src तस्बिर र script का लागि हो।
+? What does href="../a.html" mean? ~ href="../a.html" को अर्थ?
++ a.html one folder up ~ एक folder माथिको a.html
+- a.html on another website ~ अर्को website को a.html
+- A new tab ~ नयाँ tab
+! ../ moves to the parent folder. ~ ../ ले माथिल्लो folder मा लैजान्छ।
+@qa
+? How do you link to a section of the same page? ~ उही page को खण्डमा कसरी link गर्ने?
+! Give it an id and use href="#id".
+@task
+? Link to your own about.html page. ~ आफ्नो about.html मा link बनाउनुहोस्।
+<a href="about.html">About me</a>
+@summary
+a with href links pages, sections, email and phone numbers.
+href भएको a ले page, खण्ड, email र phone जोड्छ।

@@ -1,0 +1,343 @@
+%part Changing and organising data ~ Data बदल्ने र मिलाउने
+
+=== update-delete
+# UPDATE and DELETE ~ Data बदल्ने र हटाउने
+@intro
+UPDATE changes existing rows. DELETE removes rows.
+UPDATE ले भएका row बदल्छ। DELETE ले row हटाउँछ।
+@why
+Data changes: people move, prices rise, records close.
+Data बदलिन्छ: मानिस सर्छन्, मूल्य बढ्छ, record बन्द हुन्छ।
+@life
+You correct a wrong phone number or cross a name off a list.
+गलत phone नम्बर सच्याउने वा सूचीबाट नाम काट्ने।
+@pics
+✏️ :: Update: correct it ~ Update: सच्याउने
+🗑️ :: Delete: remove it ~ Delete: हटाउने
+⚠️ :: Always use WHERE ~ WHERE नबिर्सनुहोस्
+@visual flow
+SELECT first ~ पहिले SELECT :: check which rows match
+UPDATE or DELETE :: with the same WHERE
+SELECT again ~ फेरि SELECT :: confirm the result
+@points
+WHERE :: Without it, every row changes or disappears. ~ नभए सबै row बदलिन्छ वा हट्छ।
+Several columns :: SET city = 'X', marks = 50. ~ Comma ले धेरै column।
+TRUNCATE :: Empties a table quickly; no WHERE. ~ Table छिटो खाली गर्छ।
+DELETE vs DROP :: DELETE removes rows; DROP removes the table. ~ DELETE: row, DROP: table।
+Soft delete :: Marking a row inactive keeps history. ~ हटाउनुको सट्टा निष्क्रिय चिनो।
+@code sql
+UPDATE students SET marks = marks + 5, city = 'Lalitpur' WHERE name = 'Ram';
+DELETE FROM students WHERE marks < 50;
+SELECT name, city, marks FROM students;
+@lines
+1 :: Changes only Ram's row. ~ Ram को row मात्र बदलिन्छ।
+2 :: Removes students below 50. ~ 50 भन्दा कमका हट्छन्।
+@output
+name | city | marks
+Sita | Pokhara | 88
+Ram | Lalitpur | 77
+Gita | Pokhara | 95
+Mina | Kathmandu | 67
+@run
+Ram is updated and Hari, with 45 marks, is deleted.
+Ram को data बदलिन्छ र 45 अंकका Hari हट्छन्।
+@use
+Changing your profile address runs an UPDATE.
+Profile को ठेगाना बदल्दा UPDATE चल्छ।
+@mcq
+? What does DELETE FROM students; do? ~ यसले के गर्छ?
++ Removes all rows ~ सबै row हटाउँछ
+- Removes the database ~ Database हटाउँछ
+- Does nothing ~ केही गर्दैन
+! No WHERE means every row. ~ WHERE नभए सबै।
+? Which changes data? ~ Data बदल्ने?
++ UPDATE
+- SELECT
+- GRANT
+! UPDATE modifies rows. ~ UPDATE ले row बदल्छ।
+@qa
+? How can you protect yourself before deleting? ~ हटाउनुअघि कसरी सुरक्षित हुने?
+! Run a SELECT with the same WHERE, or use a transaction. ~ उही WHERE ले SELECT गर्ने वा transaction प्रयोग गर्ने।
+@task
+? Set Hari's course to 3. ~ Hari को course 3 बनाउनुहोस्।
+UPDATE students SET course_id = 3 WHERE name = 'Hari';
+@summary
+UPDATE edits, DELETE removes; never forget WHERE.
+UPDATE ले बदल्छ, DELETE ले हटाउँछ; WHERE नबिर्सनुहोस्।
+
+=== views
+# Views ~ View: राखिएको query
+@intro
+A view is a saved query that you can use like a table.
+View भनेको save गरिएको query हो, जसलाई table जस्तै प्रयोग गर्न सकिन्छ।
+@why
+It hides long joins and can hide private columns.
+यसले लामा join लुकाउँछ र निजी column पनि लुकाउन सक्छ।
+@life
+A window shows part of a room without letting you enter.
+झ्यालबाट कोठाको केही भाग मात्र देखिन्छ।
+@pics
+🪟 :: A window on data ~ Data हेर्ने झ्याल
+🙈 :: Hide private columns ~ निजी column लुकाउने
+🔁 :: Reuse the query ~ Query पुनः प्रयोग
+@visual chain
+students + courses :: tables
+CREATE VIEW :: saved query
+SELECT * FROM report :: simple use
+@points
+No copy :: A normal view stores the query, not the data. ~ Data होइन, query राखिन्छ।
+Always current :: It shows the latest table data. ~ सधैँ नयाँ data देखाउँछ।
+Updatable views :: Only simple views can be updated. ~ सरल view मात्र update हुन्छ।
+Materialized view :: Some databases store the result and refresh it. ~ नतिजा नै राख्ने view।
+DROP VIEW :: Removes the view, not the data. ~ View मात्र हट्छ।
+@code sql
+CREATE VIEW report AS
+SELECT s.name, c.title, s.marks
+FROM students s JOIN courses c ON c.id = s.course_id;
+
+SELECT name, title FROM report WHERE marks > 80;
+@lines
+1-3 :: Saves the join under the name report. ~ Join लाई report नाममा राख्छ।
+5 :: Query it like any table. ~ सामान्य table जस्तै query गर्ने।
+@output
+name | title
+Sita | Java
+Gita | Java
+@run
+The database runs the saved join, then applies your WHERE.
+Database ले राखिएको join चलाई तपाईंको WHERE लगाउँछ।
+@use
+Managers get a report view without seeing salaries or passwords.
+तलब वा password नदेखाई report view दिइन्छ।
+@mcq
+? What does a normal view store? ~ सामान्य view ले के राख्छ?
++ A query ~ Query
+- A copy of all rows ~ सबै row को copy
+- Pictures ~ तस्बिर
+! Data stays in the tables. ~ Data table मै रहन्छ।
+? How do you read a view? ~ View कसरी पढ्ने?
++ With SELECT ~ SELECT ले
+- With OPEN ~ OPEN ले
+- With RUN ~ RUN ले
+! It behaves like a table. ~ Table जस्तै हुन्छ।
+@qa
+? Give one security use of views. ~ View को एउटा सुरक्षा प्रयोग?
+! Showing only allowed columns. ~ अनुमति भएका column मात्र देखाउन।
+@task
+? Make a view of Pokhara students. ~ Pokhara का विद्यार्थीको view बनाउनुहोस्।
+CREATE VIEW pokhara_students AS SELECT * FROM students WHERE city = 'Pokhara';
+@summary
+A view is a named, reusable query.
+View नाम दिइएको, पुनः प्रयोग हुने query हो।
+
+=== indexes
+# Indexes ~ Index: छिटो खोज्ने उपाय
+@intro
+An index is an extra structure that helps the database find rows quickly.
+Index भनेको row छिटो खोज्न मद्दत गर्ने अतिरिक्त संरचना हो।
+@why
+Without it, the database may read every row to find one.
+यो नभए एउटा row खोज्न सबै row पढ्नुपर्न सक्छ।
+@life
+The index at the back of a book takes you straight to the page.
+किताबको पछाडिको अनुक्रमणिकाले सिधै पानामा पुर्‍याउँछ।
+@pics
+📚 :: A thick book ~ मोटो किताब
+🔖 :: Use the index ~ अनुक्रमणिका हेर्ने
+⚡ :: Find it fast ~ छिटो भेट्ने
+@visual table
+> Finding one row among a million ~ दश लाखमा एउटा खोज्दा
+Without index | With index
+reads up to 1,000,000 rows | follows a tree in a few steps
+no extra space | uses extra space
+writes are faster | writes also update the index
+@points
+B-tree :: The usual index structure, kept sorted. ~ क्रम मिलेको रूख संरचना।
+Where to add :: Columns used in WHERE, JOIN and ORDER BY. ~ धेरै खोजिने column मा।
+Primary and unique :: These are indexed automatically. ~ यिनमा आफैँ index बन्छ।
+Composite index :: Column order matters; the first column must be used. ~ Column को क्रम महत्त्वपूर्ण।
+Cost :: Too many indexes slow INSERT and UPDATE. ~ धेरै index ले लेख्न ढिलो।
+EXPLAIN :: Shows how the database plans to run a query. ~ Query कसरी चल्ने देखाउँछ।
+@code sql
+CREATE INDEX idx_students_city ON students(city);
+SELECT name FROM students WHERE city = 'Butwal';
+@lines
+1 :: Builds an index on the city column. ~ city column मा index बनाउँछ।
+2 :: This search can now use it. ~ अब यो खोजले index प्रयोग गर्न सक्छ।
+@output
+name
+Hari
+@run
+The answer is the same as before; on large tables it arrives much faster.
+उत्तर उही हो; ठूलो table मा धेरै छिटो आउँछ।
+@use
+Login looks up an email through a unique index.
+Login ले unique index बाट email खोज्छ।
+@mcq
+? What does an index mainly speed up? ~ Index ले मुख्य के छिटो बनाउँछ?
++ Searching ~ खोज्ने काम
+- Typing SQL ~ SQL लेख्ने
+- Backups ~ Backup
+! It avoids scanning everything. ~ सबै पढ्नुपर्दैन।
+? A cost of indexes is ~ Index को मूल्य?
++ Slower writes and extra space ~ लेख्न ढिलो र थप ठाउँ
+- Wrong results ~ गलत नतिजा
+- Lost data ~ Data हराउने
+! Each change must update the index too. ~ हरेक परिवर्तनमा index पनि बदलिन्छ।
+@qa
+? Should every column be indexed? ~ हरेक column मा index राख्ने?
+! No, only those searched often. ~ होइन, धेरै खोजिनेमा मात्र।
+@task
+? Create an index to speed up searches by name. ~ नामले खोज्न छिटो बनाउने index बनाउनुहोस्।
+CREATE INDEX idx_students_name ON students(name);
+@summary
+Indexes trade space and write speed for faster reads.
+Index ले ठाउँ र लेख्ने गति दिएर पढ्ने गति लिन्छ।
+
+=== normalization
+# Normalization ~ Normalization: दोहोरिएको हटाउने
+@intro
+Normalization arranges tables so each fact is stored once.
+Normalization ले हरेक तथ्य एक पटक मात्र राखिने गरी table मिलाउँछ।
+@why
+Repeated data wastes space and gets out of step when only one copy is updated.
+दोहोरिएको data ले ठाउँ खान्छ र एउटा मात्र बदल्दा बेमेल हुन्छ।
+@life
+You save a friend's number once in contacts, not in every message.
+साथीको नम्बर हरेक message मा होइन, contacts मा एक पटक राखिन्छ।
+@pics
+🔂 :: Repeated facts ~ दोहोरिएका कुरा
+🧹 :: Split tables ~ Table छुट्याउने
+1️⃣ :: Store once ~ एक पटक राख्ने
+@visual table
+> Before: repeated data ~ पहिले: दोहोरिएको
+student | course | teacher
+Sita | Java | Bikash
+Gita | Java | Bikash
+
+> After: two tables ~ पछि: दुई table
+course | teacher
+Java | Bikash
+@points
+1NF :: Each cell holds one value; no repeating groups. ~ हरेक cell मा एउटै मान।
+2NF :: 1NF, and every column depends on the whole key. ~ पूरा key मा निर्भर।
+3NF :: 2NF, and no column depends on another non-key column. ~ गैर-key column एकअर्कामा निर्भर नहुने।
+BCNF :: A stricter form of 3NF. ~ 3NF को कडा रूप।
+Anomalies :: Insert, update and delete problems that normal forms remove. ~ थप्दा, बदल्दा, हटाउँदा आउने समस्या।
+Denormalization :: Repeating on purpose to speed up reading. ~ छिटो पढ्न जानेर दोहोर्‍याउने।
+@code sql
+CREATE TABLE teachers (id INT PRIMARY KEY, name VARCHAR(40));
+CREATE TABLE subjects (id INT PRIMARY KEY, title VARCHAR(40), teacher_id INT,
+  FOREIGN KEY (teacher_id) REFERENCES teachers(id));
+INSERT INTO teachers VALUES (1, 'Bikash');
+INSERT INTO subjects VALUES (1, 'Java', 1), (2, 'SQL', 1);
+UPDATE teachers SET name = 'Bikash Thapa' WHERE id = 1;
+SELECT s.title, t.name FROM subjects s JOIN teachers t ON t.id = s.teacher_id;
+@lines
+1-3 :: The teacher's name lives in one table only. ~ शिक्षकको नाम एउटै table मा।
+6 :: One change fixes it everywhere. ~ एक पटक बदल्दा सबैतिर मिल्छ।
+@output
+title | name
+Java | Bikash Thapa
+SQL | Bikash Thapa
+@run
+Both subjects show the new name although only one row changed.
+एउटा row बदलिए पनि दुवै विषयमा नयाँ नाम देखिन्छ।
+@use
+Well-designed apps keep customers, orders and products in separate tables.
+राम्रो app ले ग्राहक, order र सामान अलग table मा राख्छ।
+@mcq
+? 1NF requires ~ 1NF मा के चाहिन्छ?
++ One value per cell ~ Cell मा एउटा मान
+- No primary key ~ Key नहुने
+- Only one table ~ एउटै table
+! Lists inside a cell are not allowed. ~ Cell भित्र सूची हुँदैन।
+? The main aim of normalization ~ Normalization को मुख्य लक्ष्य?
++ Reduce repeated data ~ दोहोरिएको data घटाउने
+- Add colour ~ रङ थप्ने
+- Remove SQL ~ SQL हटाउने
+! One fact, one place. ~ एक तथ्य, एक ठाउँ।
+@qa
+? What is an update anomaly? ~ Update anomaly के हो?
+! Copies of one fact disagree after a partial update. ~ आंशिक update पछि copy हरू बेमेल हुनु।
+@task
+? A cell holds "98x, 97x" as two phones. Fix the design. ~ एउटा cell मा दुई phone छन्। Design सुधार्नुहोस्।
+CREATE TABLE phones (student_id INT, phone VARCHAR(15), PRIMARY KEY (student_id, phone));
+@summary
+Normalize to remove repetition: 1NF, 2NF, 3NF.
+दोहोरिन हटाउन 1NF, 2NF, 3NF अपनाउनुहोस्।
+
+=== transactions
+# Transactions ~ Transaction: सबै वा केही पनि होइन
+@intro
+A transaction is a group of changes that succeed together or not at all.
+Transaction भनेको सबै सफल हुने वा केही पनि नहुने परिवर्तनको समूह हो।
+@why
+Half-finished work can lose money or data.
+आधा भएको कामले पैसा वा data हराउन सक्छ।
+@life
+When you send money, it must leave your account and reach your friend. Both, or neither.
+पैसा पठाउँदा तपाईंबाट घट्नु र साथीमा पुग्नु दुवै हुनुपर्छ, नत्र कुनै पनि होइन।
+@pics
+📤 :: Take from one ~ एकबाट घटाउने
+📥 :: Add to the other ~ अर्कोमा थप्ने
+🔐 :: Commit both ~ दुवै पक्का
+@visual flow
+BEGIN
+Subtract 500 from Sita ~ Sita बाट 500 घटाउने
+Add 500 to Ram ~ Ram मा 500 थप्ने
+COMMIT or ROLLBACK ~ पक्का वा रद्द
+@points
+COMMIT :: Makes the changes permanent. ~ परिवर्तन स्थायी बनाउँछ।
+ROLLBACK :: Undoes the transaction. ~ परिवर्तन रद्द गर्छ।
+SAVEPOINT :: A mark you can roll back to. ~ बीचको फर्किने चिनो।
+ACID :: Atomic, Consistent, Isolated, Durable. ~ Transaction का चार गुण।
+Isolation levels :: Read uncommitted, read committed, repeatable read, serializable. ~ अरूको काम कति देखिने।
+Deadlock :: Two transactions wait for each other; the database cancels one. ~ एकअर्कालाई कुर्दा एउटा रद्द।
+@code sql
+CREATE TABLE accounts (name VARCHAR(20), balance INT CHECK (balance >= 0));
+INSERT INTO accounts VALUES ('Sita', 1000), ('Ram', 200);
+BEGIN;
+UPDATE accounts SET balance = balance - 500 WHERE name = 'Sita';
+UPDATE accounts SET balance = balance + 500 WHERE name = 'Ram';
+COMMIT;
+BEGIN;
+UPDATE accounts SET balance = balance + 9999 WHERE name = 'Ram';
+ROLLBACK;
+SELECT * FROM accounts;
+@lines
+3-6 :: Both updates are saved together. ~ दुवै update सँगै save हुन्छन्।
+7-9 :: This change is undone. ~ यो परिवर्तन रद्द हुन्छ।
+@output
+name | balance
+Sita | 500
+Ram | 700
+@run
+The transfer stays; the mistaken 9999 disappears. MySQL also accepts START TRANSACTION.
+Transfer रहन्छ; गल्तीले थपेको 9999 हट्छ। MySQL मा START TRANSACTION पनि लेखिन्छ।
+@use
+Banks, ticket booking and shop checkouts rely on transactions.
+Bank, ticket booking र checkout transaction मा भर पर्छन्।
+@mcq
+? Which undoes changes? ~ परिवर्तन रद्द गर्ने?
++ ROLLBACK
+- COMMIT
+- SAVE
+! COMMIT keeps; ROLLBACK cancels. ~ COMMIT ले राख्छ, ROLLBACK ले रद्द गर्छ।
+? What does A in ACID mean? ~ ACID को A?
++ Atomicity
+- Automatic
+- Access
+! All or nothing. ~ सबै वा केही पनि होइन।
+@qa
+? Why is durability important? ~ Durability किन महत्त्वपूर्ण?
+! Committed data must survive a crash. ~ Commit भएको data crash पछि पनि रहनुपर्छ।
+@task
+? Move 100 from Ram to Sita safely. ~ Ram बाट Sita लाई 100 सुरक्षित रूपमा सार्नुहोस्।
+BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE name = 'Ram';
+UPDATE accounts SET balance = balance + 100 WHERE name = 'Sita';
+COMMIT;
+@summary
+BEGIN, change, then COMMIT or ROLLBACK.
+BEGIN, परिवर्तन, अनि COMMIT वा ROLLBACK।

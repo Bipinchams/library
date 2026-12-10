@@ -1,0 +1,562 @@
+%part Logic, functions and arrays ~ तर्क, function र array
+
+=== conditions
+# if, switch and match ~ शर्त: if, switch, match
+@intro
+Conditions run different code depending on whether something is true.
+Condition ले कुरा साँचो वा झूटो हेरेर फरक code चलाउँछ।
+@why
+Programs must decide: is the password right, is the item in stock?
+Program ले निर्णय गर्नुपर्छ: password ठीक छ? सामान stock मा छ?
+@life
+If it rains, take an umbrella; otherwise wear a cap.
+पानी परे छाता, नत्र टोपी।
+@pics
+🌧️ :: if it rains ~ पानी परे
+☂️ :: umbrella
+🧢 :: else: cap ~ नत्र टोपी
+@visual flow
+Read the score ~ अंक पढ्ने
+Is it 80 or more? ~ 80 वा बढी? :: $score >= 80
+Pick a grade ~ grade तोक्ने
+@points
+elseif :: Tests another condition. ~ अर्को शर्त जाँच्छ।
+switch :: Compares one value with many cases; needs break. ~ धेरै case; break चाहिन्छ।
+match :: Returns a value and compares strictly. ~ value फर्काउँछ र कडा तुलना गर्छ।
+ternary :: $a ? "yes" : "no" for short choices. ~ छोटो रोजाइ।
+@code php
+<?php
+$score = 72;
+
+if ($score >= 80) {
+    echo "Grade A\n";
+} elseif ($score >= 60) {
+    echo "Grade B\n";
+} else {
+    echo "Try again\n";
+}
+
+$day = "Sat";
+echo match ($day) {
+    "Sat", "Sun" => "Holiday\n",
+    default => "School day\n",
+};
+
+echo $score >= 40 ? "Pass" : "Fail", "\n";
+@lines
+4-10 :: Only the first true branch runs. ~ पहिलो साँचो भाग मात्र चल्छ।
+13-16 :: match picks the arm that equals $day. ~ $day सँग मिल्ने भाग रोज्छ।
+18 :: A one-line if. ~ एक line को if।
+@output
+Grade B
+Holiday
+Pass
+@run
+72 is not 80 but is at least 60, so Grade B is printed.
+72 80 पुगेन तर 60 भन्दा माथि भएकाले Grade B।
+@use
+Shops give discounts with if rules on the total amount.
+पसलले जम्मा रकममा if बाट छुट दिन्छन्।
+@mcq
+? Which returns a value directly? ~ सिधै value फर्काउने?
++ match
+- switch
+- break
+! switch runs statements; match is an expression. ~ switch statement; match expression।
+? What does break do in switch? ~ switch मा break?
++ Stops falling into the next case
+- Ends the program
+- Repeats the case
+! Without it the next case also runs. ~ नभए अर्को case पनि चल्छ।
+@qa
+? When is a ternary suitable? ~ Ternary कहिले?
+! For one short choice between two values. ~ दुई value बीच छोटो रोजाइमा।
+@task
+? Print "Adult" if age is 18 or more, else "Child". ~ 18 वा बढी भए "Adult", नत्र "Child"।
+<?php
+$age = 15;
+echo $age >= 18 ? "Adult\n" : "Child\n";
+@summary
+Use if for ranges, match or switch for fixed values, ternary for short choices.
+दायरामा if, निश्चित value मा match वा switch, छोटोमा ternary।
+
+=== loops
+# Loops ~ दोहोर्‍याउने (loop)
+@intro
+A loop repeats code: for counts, while repeats while true, and foreach walks through an array.
+Loop ले code दोहोर्‍याउँछ: for गन्छ, while साँचो हुँदासम्म, foreach ले array घुम्छ।
+@why
+Showing 100 products would otherwise need 100 copies of the code.
+100 सामान देखाउन नत्र code 100 पटक लेख्नुपर्थ्यो।
+@life
+Handing one exercise book to each student, one by one.
+हरेक विद्यार्थीलाई एक-एक गरी कापी बाँड्नु।
+@pics
+🔁 :: repeat ~ दोहोर्‍याउने
+🔢 :: count ~ गन्ने
+📋 :: each item ~ हरेक item
+@visual loop
+Check the condition ~ शर्त जाँच्ने
+Run the body ~ भित्रको code चलाउने
+Update ~ बदल्ने :: $i++
+@points
+for :: Start; condition; step. ~ सुरु; शर्त; पाइला।
+while :: Condition first. ~ पहिले शर्त।
+do while :: Runs at least once. ~ कम्तीमा एकपटक।
+break / continue :: Leave the loop, or skip to the next turn. ~ बाहिर निस्कने वा अर्को फेरो।
+@code php
+<?php
+for ($i = 1; $i <= 3; $i++) {
+    echo "Count $i\n";
+}
+
+$fruits = ["apple", "mango", "kiwi"];
+foreach ($fruits as $fruit) {
+    echo $fruit, "\n";
+}
+
+$n = 10;
+while ($n > 0) {
+    $n -= 3;
+    if ($n == 4) continue;
+    echo $n, " ";
+}
+echo "\n";
+@lines
+2-4 :: Counts from 1 to 3. ~ 1 देखि 3 सम्म।
+7-9 :: Takes each fruit in turn. ~ हरेक फल पालैसँग।
+12-16 :: Takes 3 away each time; the turn with 4 is skipped. ~ हरेक पटक 3 घटाउँछ; 4 आउँदा छोड्छ।
+@output
+Count 1
+Count 2
+Count 3
+apple
+mango
+kiwi
+7 1 -2 
+@run
+The while loop prints 7, skips 4, prints 1 and -2, then stops because $n is no longer above 0.
+while ले 7 छाप्छ, 4 छोड्छ, 1 र -2 छापी $n 0 भन्दा माथि नरहेपछि रोकिन्छ।
+@use
+Order pages loop over every row from the database.
+Order page ले database को हरेक row मा loop चलाउँछ।
+@mcq
+? Which is best for arrays? ~ Array का लागि उत्तम?
++ foreach
+- do while
+- if
+! foreach needs no index. ~ index चाहिँदैन।
+? What happens with a condition that never becomes false? ~ शर्त कहिल्यै झूटो नभए?
++ An endless loop
+- Nothing runs
+- The loop runs once
+! Always change something inside. ~ भित्र केही बदल्नैपर्छ।
+@qa
+? Difference between while and do while? ~ while र do while को फरक?
+! do while checks after running, so it runs at least once. ~ do while चलाएपछि जाँच्ने भएकाले कम्तीमा एकपटक चल्छ।
+@task
+? Print the table of 5 up to 5 × 3. ~ 5 को पहाडा 3 सम्म।
+<?php
+for ($i = 1; $i <= 3; $i++) {
+    echo "5 x $i = ", 5 * $i, "\n";
+}
+@summary
+for, while, do while and foreach repeat work.
+for, while, do while, foreach ले काम दोहोर्‍याउँछन्।
+
+=== functions
+# Functions ~ फङ्सन (function)
+@intro
+A function is a named block of code that takes inputs and can return a result.
+Function भनेको नाम भएको code को block हो जसले input लिन्छ र नतिजा फर्काउँछ।
+@why
+Write logic once and use it everywhere, so a fix happens in one place.
+एकपटक लेखी सबैतिर प्रयोग गर्न सकिन्छ; सुधार एकै ठाउँमा।
+@life
+A rice cooker: put in rice and water, get cooked rice.
+Rice cooker: चामल र पानी हाले भात निस्कन्छ।
+@pics
+📥 :: input
+⚙️ :: work ~ काम
+📤 :: return
+@visual chain
+Arguments ~ input :: 100, 13
+Function ~ function :: addTax()
+Return value ~ नतिजा :: 113
+@points
+type hints :: int $x and : float catch mistakes early. ~ गल्ती छिटो पक्रिन्छ।
+default :: A parameter can have a default value. ~ Parameter को default value हुन सक्छ।
+scope :: Variables inside are separate from outside. ~ भित्रका variable बाहिरसँग अलग।
+arrow function :: fn($x) => $x * 2 for short callbacks. ~ छोटो callback।
+@code php
+<?php
+function addTax(float $price, float $rate = 13): float
+{
+    return $price + $price * $rate / 100;
+}
+
+function greet(string $name): string
+{
+    return "Hello, $name!";
+}
+
+echo addTax(100), "\n";
+echo addTax(200, 5), "\n";
+echo greet("Mina"), "\n";
+
+$double = fn($x) => $x * 2;
+echo $double(21), "\n";
+@lines
+2-5 :: Takes a price and a rate; 13 is used if none is given. ~ मूल्य र दर लिन्छ; नदिए 13।
+12-13 :: With and without the second argument. ~ दोस्रो argument बिना र सहित।
+16-17 :: A small function stored in a variable. ~ Variable मा राखिएको सानो function।
+@output
+113
+210
+Hello, Mina!
+42
+@run
+Each call runs the function body and gives back the value after return.
+हरेक call ले function चलाई return पछिको value दिन्छ।
+@use
+Price formatting and email checks are written as functions.
+मूल्य ढाँचा र email जाँच function मा लेखिन्छ।
+@mcq
+? What does return do? ~ return ले के गर्छ?
++ Sends a value back and leaves the function
+- Prints text
+- Restarts the script
+! echo prints; return gives back. ~ echo छाप्छ; return फर्काउँछ।
+? Can a function read an outside variable by default? ~ बाहिरको variable सिधै पढ्छ?
++ No, pass it as an argument
+- Yes, always
+- Only numbers
+! PHP functions have their own scope. ~ Function को आफ्नै scope हुन्छ।
+@qa
+? Why use type hints? ~ Type hint किन?
+! They document inputs and stop wrong types early. ~ Input प्रस्ट पार्छ र गलत type रोक्छ।
+@task
+? Write a function that returns the square of a number. ~ वर्ग फर्काउने function।
+<?php
+function square(int $n): int
+{
+    return $n * $n;
+}
+echo square(6), "\n";
+@summary
+Functions take parameters, return values and have their own scope.
+Function ले parameter लिन्छ, value फर्काउँछ र आफ्नै scope हुन्छ।
+
+=== include
+# include and require ~ अर्को file जोड्ने
+@intro
+include and require bring the code of another PHP file into the current one.
+include र require ले अर्को PHP file को code यहाँ ल्याउँछन्।
+@why
+A header, menu or database connection is written once and reused.
+Header, menu वा database connection एकपटक लेखी फेरि प्रयोग हुन्छ।
+@life
+One printed letterhead is used on every letter.
+एउटै letterhead हरेक चिट्ठीमा प्रयोग हुन्छ।
+@pics
+🧩 :: pieces ~ टुक्रा
+📄 :: header.php
+🔗 :: join ~ जोड्ने
+@visual tree
+index.php
+  header.php
+  config.php
+  footer.php
+@points
+require :: Stops the script if the file is missing. ~ File नभेटे script रोक्छ।
+include :: Only warns and continues. ~ चेतावनी दिई अघि बढ्छ।
+_once :: require_once never loads the same file twice. ~ एउटै file दुईपटक load गर्दैन।
+__DIR__ :: The folder of the current file, for safe paths. ~ अहिलेको file को folder।
+@code php
+<?php
+// Make a small file for the demo
+file_put_contents(__DIR__ . "/config.php", '<?php return ["site" => "My Shop"];');
+
+$config = require __DIR__ . "/config.php";
+echo $config["site"], "\n";
+
+$found = @include __DIR__ . "/missing.php";
+echo $found ? "loaded" : "include failed, script continues", "\n";
+
+unlink(__DIR__ . "/config.php");
+@lines
+3 :: Creates config.php so the example can run alone. ~ Example चलोस् भनी config.php बनाउँछ।
+5 :: require gives back what the file returns. ~ file ले फर्काएको कुरा पाइन्छ।
+8-9 :: A missing include does not stop the script. The @ hides the warning in this demo. ~ include असफल भए पनि script चल्छ। @ ले demo मा चेतावनी लुकाउँछ।
+11 :: Deletes the demo file. ~ Demo file मेटाउँछ।
+@output
+My Shop
+include failed, script continues
+@run
+The settings are loaded from a second file, and the missing file is handled.
+Setting अर्को file बाट आउँछ, नभएको file सम्हालिन्छ।
+@use
+Every page of a site requires the same header.php and db.php.
+Site को हरेक page ले उही header.php र db.php require गर्छ।
+@mcq
+? Which stops the script when the file is missing? ~ File नभए script रोक्ने?
++ require
+- include
+- echo
+! require is for essential files. ~ require अनिवार्य file का लागि।
+? Why use require_once? ~ require_once किन?
++ To avoid defining the same functions twice
+- To load faster from the internet
+- To hide the file
+! Loading twice causes errors. ~ दुईपटक load हुँदा error।
+@qa
+? What is __DIR__ useful for? ~ __DIR__ केका लागि?
+! Building paths that work wherever the script is run from. ~ जहाँबाट चलाए पनि मिल्ने path बनाउन।
+@task
+? Show how to include footer.php from the same folder. ~ footer.php जोड्ने तरिका।
+<?php
+include __DIR__ . "/footer.php";
+@summary
+require for essential files, include for optional ones, _once to avoid repeats.
+अनिवार्यमा require, वैकल्पिकमा include, दोहोरिन नदिन _once।
+
+=== arrays
+# Arrays ~ एरे (array)
+@intro
+An array holds many values. It can be indexed by numbers, by names (associative) or hold other arrays.
+Array ले धेरै value राख्छ। अंक वा नाम (associative) बाट पुगिन्छ, भित्र अर्को array पनि।
+@why
+A list of students or a product with name and price needs one variable, not many.
+विद्यार्थी सूची वा सामानको नाम-मूल्यका लागि एउटै variable पुग्छ।
+@life
+A school bag with numbered pockets, or labelled pockets.
+नम्बर वा label भएका खल्ती भएको झोला।
+@pics
+🎒 :: array
+1️⃣ :: index
+🏷️ :: key
+@visual boxes
+$marks[0] :: 80
+$marks[1] :: 65
+$user["name"] :: "Asha"
+@points
+[] :: $a[] = "x" adds to the end. ~ अन्त्यमा थप्छ।
+count :: Number of items. ~ item को संख्या।
+=> :: Joins a key to its value. ~ key र value जोड्छ।
+index :: Numbering starts at 0. ~ गन्ती 0 बाट।
+@code php
+<?php
+$colors = ["red", "green"];
+$colors[] = "blue";
+echo $colors[0], " ", count($colors), "\n";
+
+$user = ["name" => "Asha", "age" => 21];
+$user["city"] = "Kathmandu";
+foreach ($user as $key => $value) {
+    echo "$key: $value\n";
+}
+
+$students = [
+    ["name" => "Ram", "marks" => 75],
+    ["name" => "Gita", "marks" => 88],
+];
+echo $students[1]["name"], " ", $students[1]["marks"], "\n";
+@lines
+2-4 :: A numbered list that grows. ~ बढ्ने अंक भएको सूची।
+6-7 :: Named keys; a new key is added. ~ नाम भएका key; नयाँ थपिन्छ।
+8-10 :: Loops over keys and values. ~ key र value मा loop।
+12-16 :: An array of arrays, like a table. ~ array भित्र array, table जस्तै।
+@output
+red 3
+name: Asha
+age: 21
+city: Kathmandu
+Gita 88
+@run
+Values are read by position or by key.
+Value स्थान वा key बाट पढिन्छ।
+@use
+Rows from a database arrive as associative arrays.
+Database का row associative array को रूपमा आउँछन्।
+@mcq
+? What is the first index of a list? ~ सूचीको पहिलो index?
++ 0
+- 1
+- -1
+! Counting starts at zero. ~ शून्यबाट गनिन्छ।
+? Which writes a key and value? ~ key-value लेख्ने?
++ "name" => "Asha"
+- "name" = "Asha"
+- "name" -> "Asha"
+! -> is for objects. ~ -> object का लागि।
+@qa
+? What is an associative array? ~ Associative array के हो?
+! An array that uses names as keys. ~ नामलाई key बनाउने array।
+@task
+? Store three subjects and print the second. ~ तीन विषय राखी दोस्रो देखाउनुहोस्।
+<?php
+$subjects = ["Math", "English", "Science"];
+echo $subjects[1], "\n";
+@summary
+Arrays store lists and key-value data; they can be nested.
+Array ले सूची र key-value data राख्छ; एकभित्र अर्को पनि।
+
+=== array-functions
+# Array Functions and Sorting ~ Array function र क्रम मिलाउने
+@intro
+PHP has ready functions to search, filter, change, sum and sort arrays.
+PHP मा array खोज्ने, छान्ने, बदल्ने, जोड्ने र क्रम मिलाउने function तयार छन्।
+@why
+They replace long loops with one clear line.
+लामो loop को सट्टा एउटा प्रस्ट line पुग्छ।
+@life
+Sorting exam papers by marks, or picking only the passed ones.
+अंक अनुसार copy मिलाउनु वा pass भएका मात्र छान्नु।
+@pics
+🔍 :: search ~ खोज्ने
+🧺 :: filter ~ छान्ने
+📶 :: sort ~ क्रम
+@visual chain
+All marks ~ सबै अंक
+array_filter ~ छान्ने :: >= 50
+array_map ~ बदल्ने :: + 5
+array_sum ~ जोड्ने
+@points
+in_array :: Is a value present? ~ value छ कि।
+array_map :: Changes every item. ~ हरेक item बदल्छ।
+array_filter :: Keeps items that pass a test; keys are kept. ~ शर्त पूरा गर्ने राख्छ; key उही रहन्छ।
+sort, rsort, usort :: Change the array itself. ~ array नै बदल्छन्।
+implode / explode :: Join to a string, or split a string. ~ string मा जोड्ने वा टुक्र्याउने।
+@code php
+<?php
+$marks = [72, 45, 90, 38];
+
+$passed = array_filter($marks, fn($m) => $m >= 50);
+$bonus = array_map(fn($m) => $m + 5, $marks);
+echo implode(",", $passed), "\n";
+echo implode(",", $bonus), "\n";
+echo array_sum($marks), " ", max($marks), "\n";
+
+sort($marks);
+echo implode(",", $marks), "\n";
+var_dump(in_array(90, $marks));
+
+$words = explode(" ", "I love PHP");
+echo count($words), "\n";
+@lines
+4 :: Keeps marks of 50 or more. ~ 50 वा बढी राख्छ।
+5 :: Adds 5 to each. ~ हरेकमा 5 थप्छ।
+6-8 :: Join to text, total and largest. ~ text मा जोड्ने, जम्मा र ठूलो।
+10-12 :: Sorts and searches. ~ क्रम मिलाउँछ र खोज्छ।
+14-15 :: Splits a sentence into words. ~ वाक्यलाई शब्दमा टुक्र्याउँछ।
+@output
+72,90
+77,50,95,43
+245 90
+38,45,72,90
+bool(true)
+3
+@run
+The original marks stay in order until sort changes them.
+sort ले नबदलुन्जेल मूल अंकको क्रम उही रहन्छ।
+@use
+Reports sum sales and sort best sellers.
+Report ले बिक्री जोड्छ र धेरै बिक्ने क्रममा राख्छ।
+@mcq
+? Which changes every element? ~ हरेक element बदल्ने?
++ array_map
+- array_filter
+- in_array
+! filter only removes. ~ filter ले हटाउँछ मात्र।
+? Which turns a string into an array? ~ String लाई array बनाउने?
++ explode
+- implode
+- sum
+! implode does the reverse. ~ implode उल्टो गर्छ।
+@qa
+? What does usort need? ~ usort लाई के चाहिन्छ?
+! A function that compares two items. ~ दुई item तुलना गर्ने function।
+@task
+? Print the numbers 3, 1, 2 from large to small. ~ ठूलोबाट सानो क्रममा।
+<?php
+$n = [3, 1, 2];
+rsort($n);
+echo implode(" ", $n), "\n";
+@summary
+array_map, array_filter, array_sum and sort cover most list work.
+array_map, array_filter, array_sum, sort ले धेरै काम गर्छन्।
+
+=== dates
+# Dates and Time ~ मिति र समय
+@intro
+PHP formats dates, adds days and counts the difference between two dates.
+PHP ले मिति ढाँचामा देखाउँछ, दिन थप्छ र दुई मितिको फरक निकाल्छ।
+@why
+Bookings, deadlines and "posted 3 days ago" need dates.
+Booking, म्याद र "3 दिन अघि" का लागि मिति चाहिन्छ।
+@life
+Counting the days left before your exam on a calendar.
+Calendar मा परीक्षासम्म बाँकी दिन गन्नु।
+@pics
+📅 :: date ~ मिति
+⏰ :: time ~ समय
+⏳ :: difference ~ फरक
+@visual table
+Format letter | Meaning
+Y | 4-digit year
+m / d | month / day with zero
+l / F | weekday / month name
+H:i | 24-hour time
+@points
+date() :: Formats the current time. ~ अहिलेको समय ढाँचामा।
+DateTime :: An object that can be changed and compared. ~ बदल्न र तुलना गर्न मिल्ने object।
+timezone :: Set it, for example Asia/Kathmandu or Asia/Tokyo. ~ आफ्नो timezone राख्नुहोस्।
+Y-m-d :: The format databases use. ~ Database ले प्रयोग गर्ने ढाँचा।
+@code php
+<?php
+date_default_timezone_set("Asia/Tokyo");
+
+$today = new DateTime("2026-12-10");
+echo $today->format("l, d F Y"), "\n";
+
+$next = (clone $today)->modify("+7 days");
+echo $next->format("Y-m-d"), "\n";
+
+$newYear = new DateTime("2027-01-01");
+echo $today->diff($newYear)->days, " days left\n";
+@lines
+2 :: Chooses the timezone. ~ Timezone रोज्छ।
+4-5 :: A fixed date so the output is always the same. ~ Output उस्तै होस् भनी निश्चित मिति।
+7-8 :: A copy moved one week ahead. ~ प्रतिलिपिलाई एक हप्ता अघि सार्छ।
+10-11 :: Days between two dates. ~ दुई मिति बीचका दिन।
+@output
+Thursday, 10 December 2026
+2026-12-17
+22 days left
+@run
+The date is formatted in three different ways.
+मिति तीन तरिकाले देखाइन्छ।
+@use
+Online forms set application deadlines with date comparisons.
+Online form ले मिति तुलना गरी म्याद तोक्छ।
+@mcq
+? Which gives the 4-digit year? ~ 4 अंकको वर्ष?
++ Y
+- y
+- m
+! y gives 2 digits. ~ y ले 2 अंक दिन्छ।
+? Why clone before modify? ~ modify अघि clone किन?
++ So the original date is not changed
+- To make it faster
+- To change the timezone
+! modify changes the object itself. ~ modify ले object नै बदल्छ।
+@qa
+? Which format do databases prefer? ~ Database को ढाँचा?
+! Y-m-d, such as 2026-12-10. ~ Y-m-d।
+@task
+? Print the year of 2026-03-05. ~ मितिको वर्ष देखाउनुहोस्।
+<?php
+echo (new DateTime("2026-03-05"))->format("Y"), "\n";
+@summary
+Use DateTime with format, modify and diff, and set the timezone.
+DateTime को format, modify, diff प्रयोग गरी timezone राख्नुहोस्।

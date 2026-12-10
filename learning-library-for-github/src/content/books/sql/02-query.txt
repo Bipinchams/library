@@ -1,0 +1,344 @@
+%part Asking questions ~ प्रश्न सोध्ने
+
+=== select
+# SELECT Queries ~ SELECT: data निकाल्ने
+@intro
+SELECT reads data. You choose the columns and the table.
+SELECT ले data पढ्छ। कुन column र कुन table भन्ने तपाईं रोज्नुहुन्छ।
+@why
+It is the most used SQL command.
+यो सबैभन्दा धेरै प्रयोग हुने SQL command हो।
+@life
+At a shop you say, "Show me only the names and prices."
+पसलमा "नाम र मूल्य मात्र देखाउनुहोस्" भन्नुहुन्छ।
+@pics
+🙋 :: Ask ~ सोध्ने
+🔎 :: The database looks ~ Database ले खोज्छ
+📄 :: Answer table ~ उत्तरको table
+@visual table
+> students (sample data) ~ नमुना data
+id | name | city | marks
+1 | Sita | Pokhara | 88
+2 | Ram | Kathmandu | 72
+3 | Gita | Pokhara | 95
+4 | Hari | Butwal | 45
+5 | Mina | Kathmandu | 67
+@points
+SELECT * :: All columns; fine for exploring, avoid in applications. ~ सबै column; app मा चाहिने मात्र लिनुहोस्।
+AS :: Gives a column or table another name. ~ अर्को नाम दिन्छ।
+Expressions :: Calculate new columns such as marks + 5. ~ नयाँ column हिसाब गर्न।
+FROM :: Names the table to read. ~ पढ्ने table।
+Order of writing :: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT. ~ लेख्ने क्रम।
+@code sql
+SELECT name, marks, marks + 5 AS with_bonus
+FROM students;
+@lines
+1 :: Two stored columns and one calculated column. ~ दुई राखिएका र एक हिसाब गरिएको column।
+2 :: The table being read. ~ पढिने table।
+@output
+name | marks | with_bonus
+Sita | 88 | 93
+Ram | 72 | 77
+Gita | 95 | 100
+Hari | 45 | 50
+Mina | 67 | 72
+@run
+Every row is returned. The stored marks do not change.
+सबै row आउँछन्। राखिएको अंक बदलिँदैन।
+@use
+A result portal selects only the columns a student should see.
+Result portal ले विद्यार्थीले हेर्न पाउने column मात्र देखाउँछ।
+@mcq
+? What does * mean? ~ * को अर्थ?
++ All columns ~ सबै column
+- All tables ~ सबै table
+- Multiply every row ~ गुणन
+! SELECT * returns every column. ~ सबै column दिन्छ।
+? Does SELECT change stored data? ~ SELECT ले data बदल्छ?
++ No ~ बदल्दैन
+- Yes ~ बदल्छ
+- Only numbers ~ संख्या मात्र
+! SELECT only reads. ~ यसले पढ्ने मात्र हो।
+@qa
+? How do you rename a column in the result? ~ नतिजामा column को नाम कसरी फेर्ने?
+! With AS.
+@task
+? Show names and cities only. ~ नाम र सहर मात्र देखाउनुहोस्।
+SELECT name, city FROM students;
+@summary
+SELECT columns FROM table.
+SELECT column FROM table।
+
+=== where
+# Filtering with WHERE ~ WHERE ले छान्ने
+@intro
+WHERE keeps only the rows that match a condition.
+WHERE ले सर्त मिल्ने row मात्र राख्छ।
+@why
+You rarely want every row of a large table.
+ठूलो table का सबै row विरलै चाहिन्छ।
+@life
+From a basket of fruit you pick only the ripe mangoes.
+टोकरीबाट पाकेका आँप मात्र छान्नुहुन्छ।
+@pics
+🧺 :: All rows ~ सबै row
+🕳️ :: The condition filters ~ सर्तले छान्छ
+🥭 :: Matching rows ~ मिल्ने row
+@visual chain
+5 students ~ 5 विद्यार्थी
+WHERE city = 'Pokhara'
+2 rows ~ 2 row :: Sita, Gita
+@points
+Comparisons :: = <> < > <= >= ~ तुलना गर्ने चिन्ह।
+AND, OR, NOT :: Combine conditions; use brackets with OR. ~ सर्त मिलाउने; OR सँग bracket राख्नुहोस्।
+IN :: Matches any value in a list. ~ सूचीको कुनै value।
+BETWEEN :: A range including both ends. ~ दुवै छेउ सहितको दायरा।
+LIKE :: Pattern search: % any text, _ one character. ~ ढाँचा खोज: % धेरै, _ एक अक्षर।
+IS NULL :: The only way to test for NULL; = NULL does not work. ~ NULL जाँच्न IS NULL मात्र।
+@code sql
+SELECT name FROM students WHERE city = 'Pokhara' AND marks > 90;
+SELECT name FROM students WHERE city IN ('Butwal', 'Pokhara') OR name LIKE 'M%';
+SELECT name FROM students WHERE marks BETWEEN 60 AND 80;
+SELECT name, city FROM students WHERE course_id IS NULL;
+@lines
+1 :: Both conditions must be true. ~ दुवै सर्त मिल्नुपर्छ।
+2 :: Either city, or a name starting with M. ~ ती सहर वा M बाट सुरु नाम।
+3 :: 60 to 80, including both. ~ 60 देखि 80, दुवै सहित।
+4 :: Students without a course. ~ Course नभएका विद्यार्थी।
+@output
+name | city
+Hari | Butwal
+@run
+Four queries run; the output shows the last one.
+चार query चल्छन्; यहाँ अन्तिमको नतिजा छ।
+@use
+Online shops filter by price, brand and rating with WHERE.
+Online पसलले मूल्य, brand र rating अनुसार WHERE ले छान्छ।
+@mcq
+? How do you find rows with no phone number? ~ Phone नम्बर नभएका row कसरी खोज्ने?
++ WHERE phone IS NULL
+- WHERE phone = NULL
+- WHERE phone = 0
+! NULL needs IS NULL. ~ NULL का लागि IS NULL चाहिन्छ।
+? LIKE 'S%' matches ~ LIKE 'S%' ले के भेट्छ?
++ Text starting with S ~ S बाट सुरु हुने
+- Text ending with S ~ S मा टुंगिने
+- Only the letter S ~ S अक्षर मात्र
+! % means any characters after S. ~ % = जतिसुकै अक्षर।
+@qa
+? What does BETWEEN include? ~ BETWEEN मा छेउ पर्छ?
+! Both ends of the range. ~ दुवै छेउ पर्छन्।
+@task
+? Find students from Kathmandu with marks over 70. ~ Kathmandu का 70 भन्दा बढी अंक ल्याउने खोज्नुहोस्।
+SELECT name FROM students WHERE city = 'Kathmandu' AND marks > 70;
+@summary
+WHERE filters rows with conditions.
+WHERE ले सर्त अनुसार row छान्छ।
+
+=== sorting
+# ORDER BY, LIMIT and DISTINCT ~ क्रम, सीमा र अनौठा मान
+@intro
+ORDER BY sorts results, LIMIT cuts them to a number, and DISTINCT removes repeats.
+ORDER BY ले क्रम मिलाउँछ, LIMIT ले संख्या सीमित गर्छ, DISTINCT ले दोहोरिएका हटाउँछ।
+@why
+Rankings, "latest posts" and drop-down lists need these.
+Ranking, "नयाँ post" र drop-down सूचीका लागि यी चाहिन्छन्।
+@life
+You line up by height and give prizes to the first three.
+उचाइ अनुसार लाइनमा उभिई पहिलो तीनलाई पुरस्कार दिइन्छ।
+@pics
+📊 :: Sort ~ क्रम मिलाउने
+🥉 :: Take the top ~ माथिका लिने
+✨ :: Remove repeats ~ दोहोरिएको हटाउने
+@visual chain
+All rows
+ORDER BY marks DESC
+LIMIT 3
+@points
+ASC and DESC :: Smallest first (default) or largest first. ~ सानोदेखि (default) वा ठूलोदेखि।
+Several columns :: Sort by city, then by marks inside each city. ~ पहिले city, अनि marks।
+LIMIT :: Used by MySQL, PostgreSQL and SQLite; SQL Server uses TOP. ~ SQL Server मा TOP।
+OFFSET :: Skips rows, for page 2, page 3. ~ Row छोड्न; pagination मा।
+DISTINCT :: Returns each value once. ~ हरेक value एक पटक।
+@code sql
+SELECT DISTINCT city FROM students ORDER BY city;
+SELECT name, marks FROM students ORDER BY marks DESC LIMIT 3;
+@lines
+1 :: Each city once, A to Z. ~ हरेक सहर एक पटक, A देखि Z।
+2 :: The three highest marks. ~ सबैभन्दा बढी अंकका तीन।
+@output
+name | marks
+Gita | 95
+Sita | 88
+Ram | 72
+@run
+The database sorts first and then keeps only three rows.
+Database ले पहिले क्रम मिलाउँछ, अनि तीन row मात्र राख्छ।
+@use
+"Top selling products" is ORDER BY with LIMIT.
+"धेरै बिक्ने सामान" ORDER BY र LIMIT बाट बन्छ।
+@mcq
+? Which gives highest first? ~ ठूलो पहिले दिने?
++ ORDER BY marks DESC
+- ORDER BY marks ASC
+- SORT marks
+! DESC is descending. ~ DESC = घट्दो क्रम।
+? What does DISTINCT do? ~ DISTINCT ले के गर्छ?
++ Removes duplicate results ~ दोहोरिएको हटाउँछ
+- Sorts ~ क्रम मिलाउँछ
+- Counts ~ गन्छ
+! Only unique rows remain. ~ अनौठा row मात्र रहन्छन्।
+@qa
+? How do you get rows 4 to 6? ~ 4 देखि 6 सम्मका row?
+! LIMIT 3 OFFSET 3.
+@task
+? Show the student with the lowest marks. ~ सबैभन्दा कम अंक ल्याउने देखाउनुहोस्।
+SELECT name FROM students ORDER BY marks LIMIT 1;
+@summary
+Sort with ORDER BY, cut with LIMIT, deduplicate with DISTINCT.
+ORDER BY ले क्रम, LIMIT ले सीमा, DISTINCT ले अनौठो।
+
+=== functions
+# Functions and CASE ~ Function र CASE
+@intro
+SQL has built-in functions for text, numbers and dates. CASE adds if-then logic.
+SQL मा text, संख्या र मितिका तयारी function छन्। CASE ले if-then जस्तो तर्क थप्छ।
+@why
+You can shape results inside the database without extra program code.
+थप program नलेखी database भित्रै नतिजा मिलाउन सकिन्छ।
+@life
+A mark sheet turns numbers into words such as "Pass" and "Fail".
+Mark sheet ले अंकलाई "Pass" र "Fail" मा बदल्छ।
+@pics
+🔤 :: Text functions ~ Text function
+🔢 :: Number functions ~ संख्याका function
+🚦 :: CASE decides ~ CASE ले निर्णय
+@visual table
+> Handy functions ~ काम लाग्ने function
+Function | Result
+UPPER('ram') | RAM
+LENGTH('Nepal') | 5
+ROUND(3.567, 1) | 3.6
+ABS(-4) | 4
+COALESCE(NULL, 'none') | none
+@points
+Text :: UPPER, LOWER, LENGTH, SUBSTR, TRIM, CONCAT (|| in some databases). ~ Text का function।
+Numbers :: ROUND, ABS, CEIL, FLOOR, MOD. ~ संख्याका function।
+Dates :: CURRENT_DATE works widely; other date functions differ by database. ~ मितिका अरू function database अनुसार फरक।
+COALESCE :: First value that is not NULL. ~ पहिलो NULL नभएको value।
+CASE :: WHEN condition THEN result ... ELSE ... END. ~ सर्त अनुसार नतिजा।
+@code sql
+SELECT UPPER(name) AS name,
+  CASE
+    WHEN marks >= 80 THEN 'Distinction'
+    WHEN marks >= 50 THEN 'Pass'
+    ELSE 'Fail'
+  END AS result,
+  COALESCE(course_id, 0) AS course
+FROM students;
+@lines
+1 :: Names in capitals. ~ नाम ठूलो अक्षरमा।
+2-6 :: The first matching WHEN decides. ~ पहिलो मिल्ने WHEN ले तय गर्छ।
+7 :: Replaces a missing course with 0. ~ खाली course को सट्टा 0।
+@output
+name | result | course
+SITA | Distinction | 1
+RAM | Pass | 2
+GITA | Distinction | 1
+HARI | Fail | 0
+MINA | Pass | 2
+@run
+Each row goes through the functions on its way to the result.
+हरेक row function हुँदै नतिजामा पुग्छ।
+@use
+Reports label orders as "Pending" or "Delivered" with CASE.
+Report ले CASE बाट order लाई "Pending" वा "Delivered" लेख्छ।
+@mcq
+? What does COALESCE(NULL, 5) return? ~ COALESCE(NULL, 5) ले के दिन्छ?
++ 5
+- NULL
+- 0
+! It returns the first non-NULL value. ~ पहिलो NULL नभएको।
+? CASE ends with ~ CASE केले टुंगिन्छ?
++ END
+- STOP
+- DONE
+! Every CASE needs END. ~ हरेक CASE मा END चाहिन्छ।
+@qa
+? Which function counts the letters of a name? ~ नामका अक्षर गन्ने function?
+! LENGTH (LEN in SQL Server).
+@task
+? Show each name with its length. ~ हरेक नाम र त्यसको लम्बाइ देखाउनुहोस्।
+SELECT name, LENGTH(name) AS letters FROM students;
+@summary
+Functions transform values; CASE chooses between them.
+Function ले value बदल्छ; CASE ले रोज्छ।
+
+=== group-by
+# Aggregates, GROUP BY and HAVING ~ जम्मा हिसाब र समूह
+@intro
+Aggregate functions turn many rows into one value. GROUP BY does it once for each group.
+Aggregate function ले धेरै row बाट एउटा मान निकाल्छ। GROUP BY ले हरेक समूहका लागि गर्छ।
+@why
+Totals, averages and counts are the heart of reports.
+जम्मा, औसत र गन्ती report का मुटु हुन्।
+@life
+A teacher groups answer sheets by class and finds each class average.
+शिक्षकले कक्षा अनुसार उत्तरपुस्तिका छुट्याई औसत निकाल्छन्।
+@pics
+🗂️ :: Group by city ~ सहर अनुसार समूह
+🧮 :: Count and average ~ गन्ने र औसत
+🧾 :: One line per group ~ हरेक समूहको एक line
+@visual flow
+Rows ~ Row हरू
+WHERE :: filters rows before grouping
+GROUP BY :: makes groups
+HAVING :: filters the groups
+@points
+COUNT, SUM, AVG, MIN, MAX :: The common aggregates. ~ धेरै प्रयोग हुने aggregate।
+COUNT(*) vs COUNT(col) :: COUNT(col) skips NULLs. ~ COUNT(col) ले NULL गन्दैन।
+GROUP BY rule :: Selected columns must be grouped or aggregated. ~ SELECT का column group वा aggregate हुनुपर्छ।
+HAVING :: A condition on groups; WHERE cannot use aggregates. ~ समूहमा सर्त; WHERE मा aggregate मिल्दैन।
+@code sql
+SELECT city,
+  COUNT(*) AS total,
+  AVG(marks) AS average,
+  MAX(marks) AS best
+FROM students
+GROUP BY city
+HAVING COUNT(*) > 1
+ORDER BY city;
+@lines
+2-4 :: Three summaries for each group. ~ हरेक समूहका तीन सार।
+6 :: One group per city. ~ हरेक सहरको एउटा समूह।
+7 :: Keeps cities with more than one student. ~ एकभन्दा बढी विद्यार्थी भएका सहर मात्र।
+@output
+city | total | average | best
+Kathmandu | 2 | 69.5 | 72
+Pokhara | 2 | 91.5 | 95
+@run
+Butwal has only one student, so HAVING removes it.
+Butwal मा एक जना मात्र भएकाले HAVING ले हटाउँछ।
+@use
+Monthly sales reports group by month or branch.
+महिनाको बिक्री report महिना वा शाखा अनुसार group हुन्छ।
+@mcq
+? Which filters groups? ~ समूह छान्ने?
++ HAVING
+- WHERE
+- ORDER BY
+! WHERE works before grouping. ~ WHERE group अघि चल्छ।
+? Which finds the average? ~ औसत निकाल्ने?
++ AVG
+- SUM
+- COUNT
+! AVG is the mean. ~ AVG = औसत।
+@qa
+? Does COUNT(course_id) count NULL? ~ COUNT(course_id) ले NULL गन्छ?
+! No. ~ गन्दैन।
+@task
+? Count the students in each course_id. ~ हरेक course_id का विद्यार्थी गन्नुहोस्।
+SELECT course_id, COUNT(*) AS total FROM students GROUP BY course_id;
+@summary
+Aggregate, group, then filter groups with HAVING.
+हिसाब गर्ने, समूह बनाउने, HAVING ले समूह छान्ने।

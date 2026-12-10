@@ -1,0 +1,393 @@
+%part Async and the browser ~ Async र Browser
+
+=== event-loop
+# Timers, Callbacks and the Event Loop ~ Timer, Callback र Event Loop
+@intro
+JavaScript runs one thing at a time. Slow work is scheduled, and its callback runs later through the event loop.
+JavaScript ले एक पटकमा एउटै काम गर्छ। ढिलो काम पछिका लागि राखिन्छ र event loop मार्फत callback चल्छ।
+@why
+The page stays responsive while waiting for time or data.
+समय वा data कुर्दा पनि page अड्किँदैन।
+@life
+A restaurant takes your order, serves others, and brings your food when it is ready.
+Restaurant ले order लिन्छ, अरूलाई सेवा दिन्छ, तयार भएपछि खाना ल्याउँछ।
+@pics
+⏱️ :: Timer ~ Timer
+📋 :: Waiting queue ~ पालो कुर्ने सूची
+🔄 :: Event loop ~ Event loop
+@visual loop
+Call stack ~ चलिरहेको काम :: runs now
+Microtasks ~ साना काम :: promises, first
+Task queue ~ ठूला काम :: timers, events
+Render ~ देखाउने :: update screen
+@points
+Synchronous :: Each line finishes before the next. ~ एक line सकिएपछि अर्को।
+setTimeout :: Runs once after at least the given milliseconds. ~ कम्तीमा त्यति समयपछि एक पटक।
+setInterval and clearInterval :: Repeats until cleared. ~ नरोकेसम्म दोहोरिन्छ।
+Microtasks first :: Promise callbacks run before timers. ~ promise पहिले।
+Callback hell :: Deeply nested callbacks are hard to read; promises fix this. ~ धेरै तह भित्रका callback पढ्न गाह्रो।
+Blocking :: A very long loop freezes the page. ~ लामो loop ले page अड्काउँछ।
+@code javascript
+console.log('1: start');
+
+setTimeout(() => console.log('4: timer'), 0);
+
+Promise.resolve().then(() => console.log('3: microtask'));
+
+console.log('2: end');
+@lines
+1 :: Runs immediately. ~ तुरुन्त चल्छ।
+3 :: Queued as a task, even with 0 ms. ~ 0 ms भए पनि task queue मा जान्छ।
+5 :: Queued as a microtask. ~ microtask queue मा जान्छ।
+7 :: Still part of the current run. ~ अहिलेकै क्रमको भाग।
+@output
+1: start
+2: end
+3: microtask
+4: timer
+@run
+All normal code first, then microtasks, then timers.
+पहिले सामान्य code, अनि microtask, अनि timer।
+@use
+Countdowns, autosave and loading spinners use timers.
+Countdown, autosave र loading मा timer लाग्छ।
+@mcq
+? Which prints first? ~ पहिले के छापिन्छ?
++ Normal synchronous code ~ सामान्य code
+- A 0 ms timer ~ 0 ms timer
+- A promise callback ~ Promise callback
+! The current stack must empty first. ~ चलिरहेको काम पहिले सकिन्छ।
+? What stops setInterval? ~ setInterval रोक्ने?
++ clearInterval(id)
+- stopInterval()
+- break
+! Pass the id that setInterval returned. ~ फिर्ता आएको id दिनुपर्छ।
+@qa
+? Is setTimeout(fn, 0) immediate? ~ यो तुरुन्त चल्छ?
+! No, it waits for the current code and microtasks. ~ होइन, अहिलेको code र microtask पछि।
+@task
+? Print "Hello" after one second. ~ एक सेकेन्डपछि "Hello" देखाउनुहोस्।
+setTimeout(() => console.log('Hello'), 1000);
+@summary
+The event loop runs queued callbacks when the stack is free.
+Stack खाली भएपछि event loop ले callback चलाउँछ।
+
+=== promises
+# Promises ~ Promise: पछि आउने नतिजा
+@intro
+A promise is an object for a result that is not ready yet. It later fulfils or rejects.
+Promise भनेको अझै नआएको नतिजाको object हो। पछि सफल वा असफल हुन्छ।
+@why
+Async steps become a flat, readable chain with one place for errors.
+Async काम सीधा, पढ्न सजिलो शृंखला बन्छ र error एकै ठाउँ समातिन्छ।
+@life
+A food token: you do not have the meal yet, but you are promised it or told it is sold out.
+खानाको token: खाना हातमा छैन, तर पाउने वा सकियो भन्ने खबर आउँछ।
+@pics
+⏳ :: Pending ~ कुर्दै
+✅ :: Fulfilled ~ सफल
+❌ :: Rejected ~ असफल
+@visual flow
+pending :: waiting
+fulfilled :: then() runs
+rejected :: catch() runs
+finally() :: always
+@points
+new Promise :: Receives resolve and reject functions. ~ resolve र reject पाउँछ।
+then :: Handles the value and may return another promise. ~ value लिएर अर्को promise दिन सक्छ।
+catch :: Handles any error earlier in the chain. ~ अघिका error समात्छ।
+Promise.all :: Waits for all; fails if one fails. ~ सबै कुर्छ; एक फेल भए सबै फेल।
+allSettled :: Reports every result. ~ सबैको नतिजा दिन्छ।
+race and any :: The first to settle, or the first to succeed. ~ पहिले टुंगिने वा पहिले सफल।
+@code javascript
+const wait = (ms, value) =>
+  new Promise((resolve) => setTimeout(() => resolve(value), ms));
+
+wait(10, 'tea')
+  .then((item) => {
+    console.log('Got', item);
+    return wait(10, 'biscuit');
+  })
+  .then((item) => console.log('Got', item))
+  .finally(() => console.log('Done'));
+
+Promise.all([wait(5, 1), wait(5, 2)]).then((all) => console.log(all.join('+')));
+@lines
+1-2 :: A promise that resolves after a delay. ~ केही समयपछि पूरा हुने promise।
+5-8 :: Returning a promise makes the chain wait. ~ promise फिर्ता गर्दा chain कुर्छ।
+10 :: Runs at the end either way. ~ अन्त्यमा जसरी पनि चल्छ।
+12 :: Waits for both together. ~ दुवै सँगै कुर्छ।
+@output
+1+2
+Got tea
+Got biscuit
+Done
+@run
+Promise.all finishes first (about 5 ms), then the chain's two steps.
+Promise.all पहिले (करिब 5 ms) सकिन्छ, अनि chain का दुई चरण।
+@use
+Loading user, orders and settings together uses Promise.all.
+User, order र setting सँगै ल्याउन Promise.all लाग्छ।
+@mcq
+? Which handles a rejected promise? ~ असफल promise सम्हाल्ने?
++ catch
+- then only ~ then मात्र
+- done
+! catch receives the reason. ~ catch ले कारण पाउँछ।
+? Promise.all fails when ~ Promise.all कहिले फेल हुन्छ?
++ Any one promise rejects ~ कुनै एक असफल हुँदा
+- All reject only ~ सबै असफल हुँदा मात्र
+- Never ~ कहिल्यै हुँदैन
+! It is all or nothing. ~ सबै सफल हुनुपर्छ।
+@qa
+? What are the three states? ~ तीन अवस्था?
+! Pending, fulfilled and rejected.
+@task
+? Make a rejected promise and handle it. ~ असफल promise बनाई सम्हाल्नुहोस्।
+Promise.reject(new Error('Sold out')).catch((e) => console.log(e.message));
+@summary
+Promises represent future results: then, catch, finally.
+Promise भविष्यको नतिजा हो: then, catch, finally।
+
+=== async-await
+# Async and Await ~ Async / Await: कुरेर अघि बढ्ने
+@intro
+async and await let you write promise code that reads like normal steps.
+async र await ले promise को code लाई सामान्य चरण जस्तै लेख्न दिन्छ।
+@why
+Long chains become short and clear, and errors use try/catch.
+लामो chain छोटो र स्पष्ट हुन्छ; error मा try/catch चल्छ।
+@life
+Put rice in the cooker, wait for the whistle, then serve. Meanwhile others keep working.
+भात बसालेर सिटी कुरिन्छ, अनि पस्किइन्छ। त्यसबीच अरू काम चल्छ।
+@pics
+⏸️ :: await pauses this function ~ await ले यो function रोक्छ
+🏃 :: Other code continues ~ अरू code चल्छ
+▶️ :: Resumes with the value ~ value सहित फेरि सुरु
+@visual chain
+async function
+await result :: pause here
+other code runs
+continue with value
+@points
+async :: Makes a function return a promise. ~ function ले promise दिन्छ।
+await :: Waits for a promise inside async functions and modules. ~ promise कुर्छ।
+try/catch :: Handles rejected awaits. ~ असफल await समात्छ।
+In parallel :: Start both, then await Promise.all. ~ सँगै सुरु गरी कुर्नुहोस्।
+Common mistake :: Forgetting await gives a promise instead of the value. ~ await बिर्से promise आउँछ।
+Loops :: Use for...of when steps must be one after another. ~ क्रमशः चाहिए for...of।
+@code javascript
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function getMarks(name) {
+  await wait(10);
+  if (name !== 'Sita') throw new Error('Not found');
+  return 88;
+}
+
+async function main() {
+  try {
+    console.log('Loading...');
+    const marks = await getMarks('Sita');
+    console.log('Marks:', marks);
+    await getMarks('Bob');
+  } catch (error) {
+    console.log('Problem:', error.message);
+  }
+}
+
+main();
+console.log('main() was called');
+@lines
+3-7 :: An async function that waits, then returns or throws. ~ कुरेर value वा error दिने function।
+12 :: await unwraps the value 88. ~ await ले 88 निकाल्छ।
+15-16 :: The rejected await lands here. ~ असफल भए यहाँ आउँछ।
+20-21 :: The caller does not wait, so line 21 runs early. ~ बोलाउने कुर्दैन, त्यसैले line 21 पहिले चल्छ।
+@output
+Loading...
+main() was called
+Marks: 88
+Problem: Not found
+@run
+Notice "main() was called" appears before the marks arrive.
+अंक आउनुअघि नै "main() was called" देखिन्छ।
+@use
+Almost every request to a server is written with await.
+Server मा जाने प्रायः हरेक request await बाट लेखिन्छ।
+@mcq
+? An async function always returns ~ async function ले सधैँ के दिन्छ?
++ A promise
+- A string
+- Nothing ~ केही पनि होइन
+! Even a plain return value is wrapped. ~ साधारण value पनि promise बन्छ।
+? Where can await be used? ~ await कहाँ लेख्न मिल्छ?
++ In async functions and modules ~ async function र module मा
+- Only in loops ~ loop मा मात्र
+- In CSS
+! Elsewhere it is a syntax error. ~ अन्त syntax error।
+@qa
+? How do you run two requests together? ~ दुई request सँगै कसरी?
+! await Promise.all([a(), b()]).
+@task
+? Write an async function that returns your name and print it. ~ नाम फिर्ता दिने async function लेखी देखाउनुहोस्।
+const me = async () => 'Bipin';
+me().then((n) => console.log(n));
+@summary
+await waits for a promise without freezing the program.
+await ले program नअड्काई promise कुर्छ।
+
+=== fetch-api
+# fetch and APIs ~ fetch र API
+@intro
+An API is a way for programs to ask each other for data. fetch sends the request from JavaScript.
+API भनेको program हरूले एकअर्कासँग data माग्ने तरिका हो। fetch ले JavaScript बाट request पठाउँछ।
+@why
+Weather, maps, payments and your own server are all reached through APIs.
+मौसम, नक्सा, भुक्तानी र आफ्नै server API बाट पुगिन्छ।
+@life
+A waiter takes your request to the kitchen and brings back the dish.
+Waiter ले तपाईंको माग भान्सामा पुर्‍याई खाना ल्याउँछ।
+@pics
+📤 :: Request ~ माग
+🖥️ :: Server ~ Server
+📥 :: Response as JSON ~ JSON मा जवाफ
+@visual chain
+Your page
+Request :: GET /books
+Server
+Response :: 200 + JSON
+@points
+Methods :: GET reads, POST creates, PUT and PATCH update, DELETE removes. ~ काम अनुसार method।
+Status codes :: 200 OK, 201 created, 404 not found, 500 server error. ~ नतिजाको कोड।
+response.ok :: fetch does not reject on 404, so check it yourself. ~ 404 मा पनि reject हुँदैन; आफैँ जाँच्नुहोस्।
+response.json() :: Reads the body as data; it is also a promise. ~ यो पनि promise हो।
+POST options :: method, headers and body: JSON.stringify(data). ~ पठाउँदाका विकल्प।
+CORS :: The browser blocks other sites unless the server allows it. ~ server ले अनुमति नदिए browser ले रोक्छ।
+Keys :: Never put secret API keys in front-end code. ~ गोप्य key front-end मा नराख्नुहोस्।
+@code javascript
+async function load() {
+  const url = 'data:application/json,[{"id":1,"title":"Java"},{"id":2,"title":"SQL"}]';
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const books = await response.json();
+  for (const book of books) console.log(book.id, book.title);
+}
+load().catch((error) => console.log(error.message));
+@lines
+2 :: A data URL stands in for a server, so it runs offline. ~ server को सट्टा data URL; offline चल्छ।
+3 :: Sends the request and waits for the reply. ~ request पठाई जवाफ कुर्छ।
+4 :: Turns bad statuses into errors. ~ खराब status लाई error बनाउँछ।
+5 :: Parses the JSON body. ~ JSON खोल्छ।
+@output
+1 Java
+2 SQL
+@run
+With a real API, only the URL changes: https://your-server/books.
+वास्तविक API मा URL मात्र फेरिन्छ।
+@use
+A news site fetches the latest headlines when you open it.
+News site खोल्दा नयाँ शीर्षक fetch हुन्छ।
+@mcq
+? Which method usually creates data? ~ Data बनाउने method?
++ POST
+- GET
+- DELETE
+! GET only reads. ~ GET ले पढ्छ मात्र।
+? Does fetch reject on a 404? ~ 404 मा fetch reject हुन्छ?
++ No ~ हुँदैन
+- Yes ~ हुन्छ
+- Only on phones ~ Phone मा मात्र
+! Check response.ok. ~ response.ok जाँच्नुहोस्।
+@qa
+? What format do most APIs use? ~ धेरै API को ढाँचा?
+! JSON.
+@task
+? Write the options for sending a new book by POST. ~ POST बाट नयाँ किताब पठाउने विकल्प लेख्नुहोस्।
+const options = {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ title: 'React' }),
+};
+console.log(options.body);
+@summary
+fetch requests data; check response.ok, then read JSON.
+fetch ले data माग्छ; response.ok जाँचेर JSON पढ्नुहोस्।
+
+=== browser-apis
+# Browser APIs ~ Browser का API
+@intro
+The browser gives JavaScript many ready tools: location, clipboard, history, URL, observers and more.
+Browser ले JavaScript लाई धेरै तयारी औजार दिन्छ: location, clipboard, history, URL, observer आदि।
+@why
+You get powerful features without installing anything.
+केही install नगरी बलिया सुविधा पाइन्छ।
+@life
+A rented room comes with water and electricity already connected.
+भाडाको कोठामा पानी र बिजुली पहिल्यै जोडिएको हुन्छ।
+@pics
+📍 :: Geolocation ~ स्थान
+📋 :: Clipboard ~ Clipboard
+🔗 :: URL tools ~ URL औजार
+@visual table
+> Useful browser APIs ~ काम लाग्ने API
+API | What it does
+Geolocation | asks for the user's position
+Clipboard | copies text
+History | changes the address without reload
+IntersectionObserver | tells when an element is visible
+Notifications | shows system messages
+Web Workers | runs code off the main thread
+@points
+Permission :: Sensitive APIs ask the user first. ~ संवेदनशील API ले अनुमति माग्छ।
+HTTPS :: Many work only on secure pages. ~ धेरैलाई HTTPS चाहिन्छ।
+Feature check :: if ('geolocation' in navigator) before using. ~ पहिले छ कि जाँच्नुहोस्।
+URL and URLSearchParams :: Read and change query strings safely. ~ query सुरक्षित पढ्ने-बदल्ने।
+Intl :: Formats numbers and dates for a language. ~ भाषा अनुसार संख्या र मिति।
+structuredClone :: Makes a deep copy. ~ पूरै copy बनाउँछ।
+@code javascript
+const url = new URL('https://example.com/search?q=momo&page=2');
+console.log(url.hostname, url.pathname);
+console.log(url.searchParams.get('q'), url.searchParams.get('page'));
+
+url.searchParams.set('page', '3');
+console.log(url.search);
+
+console.log(new Intl.NumberFormat('en-IN').format(1234567));
+console.log(structuredClone({ a: [1, 2] }).a.length);
+@lines
+1 :: Parses an address into parts. ~ ठेगानालाई भागमा छुट्याउँछ।
+3 :: Reads query values. ~ query का value पढ्छ।
+5 :: Moves to the next page number. ~ अर्को page नम्बर राख्छ।
+8 :: South Asian digit grouping. ~ लाख-करोड शैलीको comma।
+@output
+example.com /search
+momo 2
+?q=momo&page=3
+12,34,567
+2
+@run
+These APIs also exist in Node.js, so you can try them there too.
+यी API Node.js मा पनि छन्।
+@use
+A "Copy code" button uses the Clipboard API.
+"Copy code" button ले Clipboard API प्रयोग गर्छ।
+@mcq
+? What happens before a site reads your location? ~ Location पढ्नुअघि के हुन्छ?
++ The browser asks permission ~ अनुमति माग्छ
+- Nothing ~ केही पनि होइन
+- The page reloads ~ Page reload हुन्छ
+! The user stays in control. ~ नियन्त्रण प्रयोगकर्तामा।
+? Which reads ?page=2? ~ ?page=2 पढ्ने?
++ URLSearchParams
+- Math
+- JSON.parse
+! It parses query strings. ~ query string खोल्छ।
+@qa
+? Why check that an API exists? ~ API छ कि किन जाँच्ने?
+! Not every browser supports every feature. ~ सबै browser मा सबै हुँदैन।
+@task
+? Read the name from "?name=Ram". ~ "?name=Ram" बाट नाम पढ्नुहोस्।
+console.log(new URLSearchParams('?name=Ram').get('name'));
+@summary
+Browsers ship with APIs; check support and respect permissions.
+Browser मा API तयारी हुन्छ; support जाँच्ने र अनुमतिको सम्मान गर्ने।

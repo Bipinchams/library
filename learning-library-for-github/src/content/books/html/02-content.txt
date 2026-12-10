@@ -1,0 +1,286 @@
+%part Pictures, media, lists and tables ~ तस्बिर, media, सूची र तालिका
+
+=== images
+# Images ~ तस्बिर
+@intro
+The img element shows a picture. src is the file and alt is the text that describes it.
+img element ले तस्बिर देखाउँछ। src मा file र alt मा त्यसको वर्णन हुन्छ।
+@why
+Pictures explain things quickly, and alt text helps people who cannot see them.
+तस्बिरले छिटो बुझाउँछ, र alt text ले देख्न नसक्नेलाई मद्दत गर्छ।
+@life
+A photo album has pictures with a short note under each.
+Photo album मा तस्बिरमुनि छोटो टिप्पणी लेखिएको हुन्छ।
+@pics
+🖼️ :: src: the picture ~ src: तस्बिर
+🗣️ :: alt: its description ~ alt: वर्णन
+📐 :: width and height ~ चौडाइ र उचाइ
+@visual table
+> Image formats ~ तस्बिरका format
+Format | Good for
+JPEG | photographs
+PNG | screenshots, transparency
+SVG | logos and icons that must stay sharp
+WebP / AVIF | smaller files for the web
+GIF | very simple animation
+@points
+alt :: Describe the picture; use alt="" for pure decoration. ~ तस्बिर वर्णन गर्नुहोस्; सजावट भए alt="" राख्नुहोस्।
+width and height :: Reserve space so the page does not jump. ~ ठाउँ पहिल्यै राख्दा page हल्लिँदैन।
+figure and figcaption :: A picture with a caption. ~ तस्बिर र caption।
+loading="lazy" :: Loads the image only when it is near the screen. ~ नजिक आएपछि मात्र load हुन्छ।
+picture and srcset :: Offer different files for different screens. ~ फरक screen का लागि फरक file।
+@code html
+<figure>
+  <img
+    src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120'><rect width='220' height='120' fill='%23bfe3f7'/><path d='M0 120L80 35l45 45 35-30 60 70z' fill='%23547a4b'/><circle cx='180' cy='28' r='16' fill='%23f5b82e'/></svg>"
+    alt="Green mountains under a yellow sun"
+    width="220" height="120">
+  <figcaption>Hills near my home</figcaption>
+</figure>
+<img src="missing.jpg" alt="A cup of tea (picture not found)">
+@lines
+2-5 :: One img element: source, description and size. Here the picture is drawn with SVG text so it needs no file. ~ यहाँ file नचाहियोस् भनेर तस्बिर SVG बाट कोरिएको छ। साधारणतया src="hill.jpg" लेखिन्छ।
+6 :: The caption belongs to the figure. ~ Caption figure कै हो।
+8 :: When a file is missing, the alt text appears. ~ File नभेटिए alt text देखिन्छ।
+@run
+The first picture is drawn with its caption; the second shows only its description.
+पहिलो तस्बिर caption सहित देखिन्छ; दोस्रोमा वर्णन मात्र।
+@use
+Online shops describe each product photo in alt.
+Online पसलले हरेक सामानको तस्बिरमा alt लेख्छ।
+@mcq
+? Which attribute describes an image? ~ तस्बिर वर्णन गर्ने attribute?
++ alt
+- href
+- name
+! alt is read aloud and shown if loading fails. ~ alt पढेर सुनाइन्छ र load नहुँदा देखिन्छ।
+? Best format for a sharp logo? ~ धारिलो logo का लागि?
++ SVG
+- JPEG
+- GIF
+! SVG scales without blur. ~ SVG ठूलो गर्दा धमिलो हुँदैन।
+@qa
+? Why set width and height? ~ width, height किन?
+! To reserve space and stop the layout from jumping. ~ ठाउँ राखी layout हल्लिन नदिन।
+@task
+? Add a figure with a caption for your pet. ~ आफ्नो घरपालुवा जनावरको figure बनाउनुहोस्।
+<figure>
+  <img src="dog.jpg" alt="My brown dog sitting" width="200" height="150">
+  <figcaption>Kali, my dog</figcaption>
+</figure>
+@summary
+img needs src and a meaningful alt.
+img मा src र अर्थपूर्ण alt चाहिन्छ।
+
+=== media
+# Audio, Video and Embeds ~ Audio, Video र Embed
+@intro
+HTML can play sound and video without plugins, and can show another page inside yours with iframe.
+HTML ले थप plugin बिना audio र video चलाउँछ, र iframe बाट अर्को page पनि देखाउँछ।
+@why
+Lessons, music and maps are part of modern pages.
+पाठ, संगीत र नक्सा आधुनिक page का भाग हुन्।
+@life
+A TV has play, pause and volume buttons. controls adds the same buttons.
+TV मा play, pause र volume button हुन्छन्। controls ले त्यस्तै button थप्छ।
+@pics
+🎵 :: audio
+🎬 :: video
+🗺️ :: iframe: a window to another page ~ iframe: अर्को page को झ्याल
+@visual tree
+video :: controls, poster
+  source :: lesson.webm
+  source :: lesson.mp4
+  track :: Nepali captions
+@points
+controls :: Shows the player buttons. ~ Player का button देखाउँछ।
+source :: Offers several formats; the browser picks one it can play. ~ धेरै format दिँदा browser ले चल्ने रोज्छ।
+autoplay, muted, loop :: Browsers usually autoplay only muted video. ~ प्रायः muted video मात्र आफैँ चल्छ।
+track :: Adds captions or subtitles. ~ Caption वा subtitle थप्छ।
+iframe :: Embeds another page; always give it a title. ~ अर्को page राख्छ; title दिनुहोस्।
+@code html
+<video controls width="260" poster="">
+  <source src="lesson.mp4" type="video/mp4">
+  <track src="ne.vtt" kind="captions" srclang="ne" label="नेपाली">
+  Your browser cannot play this video.
+</video>
+<br>
+<audio controls src="song.mp3"></audio>
+<br>
+<iframe title="Small page inside" srcdoc="<h3>I am inside an iframe</h3>" width="260" height="90"></iframe>
+@lines
+1-5 :: A video player with one source and Nepali captions. ~ एउटा source र नेपाली caption भएको player।
+7 :: A simple audio player. ~ साधारण audio player।
+9 :: srcdoc puts HTML directly in the frame. ~ srcdoc ले frame भित्र सिधै HTML राख्छ।
+@run
+You see both players and the inner page. The players stay empty until you add real files with those names.
+दुई player र भित्रको page देखिन्छ। त्यही नामका file नराखेसम्म player खाली रहन्छन्।
+@use
+Online classes embed lesson videos and maps.
+Online कक्षाले video र नक्सा embed गर्छन्।
+@mcq
+? Which attribute shows play and pause buttons? ~ Play/pause button देखाउने attribute?
++ controls
+- buttons
+- play
+! Without controls there is no player bar. ~ controls नभए player bar हुँदैन।
+? Which element shows another web page inside? ~ अर्को page भित्र देखाउने element?
++ iframe
+- video
+- source
+! iframe creates an inline frame. ~ iframe ले भित्री frame बनाउँछ।
+@qa
+? Why provide captions? ~ Caption किन?
+! For deaf viewers and for watching without sound. ~ सुन्न नसक्ने र आवाज बिना हेर्नेका लागि।
+@task
+? Add an audio player for a file named bell.mp3. ~ bell.mp3 को audio player थप्नुहोस्।
+<audio controls src="bell.mp3">Audio is not supported.</audio>
+@summary
+Use video, audio and iframe, with controls and captions.
+controls र caption सहित video, audio, iframe प्रयोग गर्नुहोस्।
+
+=== lists
+# Lists ~ सूची
+@intro
+HTML has three lists: unordered (bullets), ordered (numbers) and description lists (term and meaning).
+HTML मा तीन सूची छन्: ul (थोप्ला), ol (नम्बर) र dl (शब्द र अर्थ)।
+@why
+Steps, menus and glossaries are easier to read as lists.
+चरण, menu र शब्दार्थ सूचीमा पढ्न सजिलो हुन्छ।
+@life
+A shopping list has no order; a recipe's steps do.
+किनमेलको सूचीमा क्रम चाहिँदैन; पकाउने तरिकामा चाहिन्छ।
+@pics
+🛒 :: ul: any order ~ ul: क्रम नचाहिने
+👣 :: ol: steps ~ ol: क्रम
+📖 :: dl: words and meanings ~ dl: शब्दार्थ
+@visual table
+> Which list? ~ कुन सूची?
+Element | Item tag | Use
+ul | li | features, menu
+ol | li | instructions, ranking
+dl | dt + dd | glossary, details
+@points
+li :: Each list item; only li goes directly inside ul or ol. ~ ul/ol भित्र सिधै li मात्र।
+Nested lists :: Put a new list inside an li. ~ li भित्र अर्को सूची।
+start, reversed, type :: Change how ol numbers. ~ ol को नम्बर बदल्छ।
+Menus :: Navigation is often a ul inside nav. ~ Menu प्रायः nav भित्र ul हुन्छ।
+@code html
+<ol>
+  <li>Boil water</li>
+  <li>Add tea
+    <ul>
+      <li>sugar</li>
+      <li>milk</li>
+    </ul>
+  </li>
+  <li>Serve</li>
+</ol>
+<dl>
+  <dt>HTML</dt>
+  <dd>Structure of a page</dd>
+</dl>
+@lines
+1 :: A numbered list. ~ नम्बर भएको सूची।
+3-8 :: A bulleted list nested inside step two. ~ दोस्रो चरणभित्र थोप्ले सूची।
+11-14 :: A term and its meaning. ~ शब्द र अर्थ।
+@run
+The steps are numbered 1 to 3, with two bullets indented under step 2.
+चरण 1 देखि 3 सम्म, र दोस्रोमुनि दुई थोप्ला देखिन्छन्।
+@use
+Recipe sites and manuals rely on ordered lists.
+Recipe site र manual मा क्रमबद्ध सूची हुन्छ।
+@mcq
+? Which list is numbered? ~ नम्बर भएको सूची?
++ ol
+- ul
+- dl
+! ol means ordered list. ~ ol = ordered list।
+? What is dt? ~ dt के हो?
++ The term in a description list ~ dl को शब्द
+- A table cell ~ Table को cell
+- A date ~ मिति
+! dd holds the description. ~ dd मा अर्थ हुन्छ।
+@qa
+? Where does a nested list go? ~ भित्री सूची कहाँ राख्ने?
+! Inside the parent li. ~ Parent li भित्र।
+@task
+? List your three favourite foods in order. ~ मन पर्ने तीन खाना क्रममा लेख्नुहोस्।
+<ol><li>Momo</li><li>Dal bhat</li><li>Sel roti</li></ol>
+@summary
+ul for sets, ol for steps, dl for meanings.
+समूहलाई ul, चरणलाई ol, अर्थलाई dl।
+
+=== tables
+# Tables ~ तालिका
+@intro
+A table shows data in rows and columns.
+Table ले data लाई row र column मा देखाउँछ।
+@why
+Marks, prices and timetables are easiest to compare in a table.
+अंक, मूल्य र समय तालिका table मा तुलना गर्न सजिलो हुन्छ।
+@life
+A class routine has days across and periods down.
+कक्षा routine मा बार र घण्टी तालिकामा हुन्छन्।
+@pics
+🗓️ :: Timetable ~ समय तालिका
+↔️ :: tr: a row ~ tr: row
+↕️ :: Column headings: th ~ Column शीर्षक: th
+@visual tree
+table
+  caption
+  thead :: tr > th
+  tbody :: tr > td
+  tfoot :: totals
+@points
+tr, th, td :: Row, heading cell and data cell. ~ Row, शीर्षक cell र data cell।
+caption :: A title for the table. ~ Table को शीर्षक।
+thead, tbody, tfoot :: Group the rows by role. ~ Row लाई भूमिका अनुसार समूह।
+colspan and rowspan :: Make a cell cover several columns or rows. ~ Cell लाई धेरै column/row मा फैलाउने।
+scope :: Tells screen readers what a heading labels. ~ शीर्षक कसको हो भन्छ।
+Not for layout :: Use CSS to arrange a page. ~ Page को ढाँचाका लागि table होइन, CSS।
+@code html
+<table border="1" cellpadding="6">
+  <caption>Marks</caption>
+  <thead>
+    <tr><th scope="col">Name</th><th scope="col">Math</th><th scope="col">Science</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Sita</th><td>90</td><td>85</td></tr>
+    <tr><th scope="row">Ram</th><td colspan="2">Absent</td></tr>
+  </tbody>
+</table>
+@lines
+2 :: The table's title. ~ Table को शीर्षक।
+4 :: Column headings. ~ Column का शीर्षक।
+7 :: The name is the heading of its row. ~ नाम त्यो row को शीर्षक हो।
+8 :: One cell stretched over two columns. ~ एउटा cell दुई column मा फैलिएको।
+@run
+A small bordered table appears with "Absent" spanning both subjects.
+Border भएको सानो table देखिन्छ, "Absent" दुवै विषयमा फैलिन्छ।
+@use
+Bank statements and result sheets are tables.
+Bank statement र result sheet table नै हुन्।
+@mcq
+? Which tag makes a row? ~ Row बनाउने tag?
++ tr
+- td
+- th
+! tr is a table row. ~ tr = table row।
+? What does colspan="3" do? ~ colspan="3" ले के गर्छ?
++ The cell covers 3 columns ~ Cell ले 3 column ओगट्छ
+- Makes 3 rows ~ 3 row बनाउँछ
+- Adds 3 borders ~ 3 border थप्छ
+! It spans columns. ~ Column मा फैलाउँछ।
+@qa
+? What is the difference between th and td? ~ th र td को फरक?
+! th is a heading cell; td holds data. ~ th शीर्षक, td data।
+@task
+? Make a two-column price list. ~ दुई column को मूल्य सूची बनाउनुहोस्।
+<table border="1">
+  <tr><th>Item</th><th>Price</th></tr>
+  <tr><td>Tea</td><td>20</td></tr>
+</table>
+@summary
+Tables are for data: rows, headings and cells.
+Table data का लागि हो: row, शीर्षक र cell।

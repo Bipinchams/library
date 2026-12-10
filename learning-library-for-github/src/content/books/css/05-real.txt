@@ -1,0 +1,228 @@
+%part Good practice and project ~ राम्रो अभ्यास र project
+
+=== accessibility
+# Accessible CSS ~ पहुँचयोग्य CSS
+@intro
+Accessible styles let everyone use a page: good contrast, visible focus, readable sizes and calm motion.
+पहुँचयोग्य style ले सबैलाई page चलाउन दिन्छ: राम्रो contrast, देखिने focus, पढिने आकार र शान्त गति।
+@why
+Some people use a keyboard, enlarge text, see colours differently or feel sick from motion.
+केही मानिस keyboard चलाउँछन्, अक्षर ठूलो बनाउँछन्, रङ फरक देख्छन् वा गतिले रिँगटा लाग्छ।
+@life
+A building with a ramp and clear signs helps everybody, not only a few.
+Ramp र प्रस्ट संकेत भएको भवनले केही होइन, सबैलाई सजिलो हुन्छ।
+@pics
+♿ :: for everyone ~ सबैका लागि
+👀 :: contrast
+⌨️ :: keyboard focus
+@visual table
+Preference | Query
+dark theme | (prefers-color-scheme: dark)
+less motion | (prefers-reduced-motion: reduce)
+more contrast | (prefers-contrast: more)
+printing | print
+@points
+contrast :: Aim for at least 4.5 to 1 for normal text. ~ सामान्य अक्षरमा कम्तीमा 4.5:1।
+colour alone :: Add an icon or word, not only red or green. ~ रङ मात्र होइन, icon वा शब्द पनि।
+skip content :: Do not hide text that screen readers need with display: none. ~ Screen reader लाई चाहिने text display: none नगर्नुहोस्।
+rem :: Lets text grow with user settings. ~ User setting अनुसार अक्षर बढ्छ।
+@code html
+<style>
+  body { color: #1e293b; background: white; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+  .error { color: #b91c1c; }
+  .error::before { content: "⚠ Error: "; }
+  .move { animation: slide 2s infinite alternate; }
+  @keyframes slide { to { transform: translateX(80px); } }
+  @media (prefers-reduced-motion: reduce) { .move { animation: none; } }
+  @media (prefers-color-scheme: dark) { body { color: #f1f5f9; background: #0f172a; } }
+</style>
+<button>Press Tab to focus me</button>
+<p class="error">Password is too short.</p>
+<p class="move">moving text</p>
+@lines
+3 :: A strong focus ring for keyboard users. ~ Keyboard user का लागि बलियो घेरा।
+4-5 :: The error is shown by colour, symbol and word. ~ Error रङ, चिन्ह र शब्दले देखाइन्छ।
+8 :: Motion stops for people who ask for less. ~ कम गति चाहनेलाई गति रोकिन्छ।
+9 :: Dark colours when the device prefers them. ~ Device ले चाहेमा गाढा रङ।
+@run
+Pressing Tab shows an orange ring; the error reads clearly; the text moves unless reduced motion is on.
+Tab थिच्दा सुन्तला घेरा; error प्रस्ट; reduced motion नभए text चल्छ।
+@use
+Government and bank sites must meet accessibility rules.
+सरकारी र bank का site ले accessibility नियम पूरा गर्नुपर्छ।
+@mcq
+? Why not show errors with red colour only? ~ रातो रङ मात्र किन होइन?
++ Some people cannot tell colours apart
+- Red is slow to load
+- CSS has no red
+! Add words or symbols. ~ शब्द वा चिन्ह थप्नुहोस्।
+? Which query respects people who dislike motion? ~ गति नचाहनेका लागि?
++ prefers-reduced-motion
+- prefers-color-scheme
+- hover
+! It reads the system setting. ~ यसले system setting पढ्छ।
+@qa
+? Why never remove outline without a replacement? ~ outline विकल्प बिना किन नहटाउने?
+! Keyboard users lose track of where they are. ~ Keyboard user ले आफू कहाँ छ गुमाउँछ।
+@task
+? Add a visible focus style for inputs. ~ Input मा देखिने focus थप्नुहोस्।
+<style>
+  input:focus-visible { outline: 3px solid blue; }
+</style>
+<input>
+@summary
+Contrast, focus, scalable text and user preferences make pages usable for all.
+Contrast, focus, बढ्ने अक्षर र user को रोजाइले page सबैका लागि बन्छ।
+
+=== organise
+# Organising and Debugging CSS ~ CSS मिलाउने र debug
+@intro
+Good CSS has a clear order and naming, and DevTools shows why a rule did or did not apply.
+राम्रो CSS मा क्रम र नाम प्रस्ट हुन्छ, र DevTools ले rule किन लाग्यो वा लागेन देखाउँछ।
+@why
+Projects grow. Without a system, changing one thing breaks another.
+Project बढ्छ। व्यवस्था नभए एउटा बदल्दा अर्को बिग्रन्छ।
+@life
+A tidy kitchen with labelled jars: you find and change things quickly.
+Label भएका भाँडाले मिलेको भान्सा: छिट्टै भेटिन्छ र बदलिन्छ।
+@pics
+🧹 :: tidy ~ सफा
+🏷️ :: naming ~ नाम
+🔍 :: DevTools
+@visual flow
+Reset and variables ~ reset र variable
+Base elements ~ आधार element
+Layout ~ layout
+Components ~ component
+Utilities ~ सहायक class
+@points
+BEM :: Block__element--modifier, such as card__title--big. ~ नाम राख्ने एक तरिका।
+DevTools :: Press F12, inspect the element and see crossed-out rules. ~ F12 थिची काटिएका rule हेर्नुहोस्।
+validator :: One missing ; or } can break the rules after it. ~ एउटा ; वा } छुट्दा पछिका rule बिग्रन्छन्।
+frameworks :: Bootstrap and Tailwind give ready classes; learn CSS first. ~ तयार class दिन्छन्; पहिले CSS सिक्नुहोस्।
+@code html
+<style>
+  /* 1. variables */
+  :root { --brand: #4f46e5; }
+  /* 2. base */
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; }
+  /* 3. component */
+  .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; }
+  .card__title { margin: 0; color: var(--brand); }
+  .card--warning { border-color: #f59e0b; }
+</style>
+<div class="card"><h3 class="card__title">Notice</h3></div>
+<div class="card card--warning"><h3 class="card__title">Careful</h3></div>
+@lines
+2-6 :: Comments mark the sections, general rules first. ~ Comment ले भाग छुट्याउँछ, सामान्य rule पहिले।
+8-9 :: The block and its element. ~ Block र त्यसको element।
+10 :: A modifier changes one variation. ~ Modifier ले एउटा भिन्न रूप बनाउँछ।
+@run
+Two cards share one style; the second has an orange border.
+दुई card को style उस्तै; दोस्रोको border सुन्तला।
+@use
+Teams agree on a naming style so everyone can read the code.
+Team ले सबैले code बुझोस् भनेर नाम राख्ने शैली तय गर्छ।
+@mcq
+? What shows which rules are overridden? ~ Override भएका rule देखाउने?
++ Browser DevTools
+- The file name
+- The HTML validator only
+! Overridden declarations are crossed out. ~ Override भएका काटिएर देखिन्छन्।
+? In .menu__item--active, what is --active? ~ --active के हो?
++ A modifier
+- A variable value
+- A media query
+! BEM uses -- for variations. ~ BEM मा -- भिन्न रूपका लागि।
+@qa
+? Why keep specificity low? ~ Specificity कम किन?
+! New rules can change styles without fighting old ones. ~ पुरानासँग नलडी नयाँ rule ले बदल्न सक्छ।
+@task
+? Write a button block with a primary modifier. ~ primary modifier भएको button बनाउनुहोस्।
+<style>
+  .button { padding: 8px 14px; }
+  .button--primary { background: #4f46e5; color: white; }
+</style>
+<button class="button button--primary">Save</button>
+@summary
+Order your rules, name classes consistently and inspect with DevTools.
+Rule क्रममा राख्नुहोस्, नाम एकनास राख्नुहोस्, DevTools ले जाँच्नुहोस्।
+
+=== project
+# Project: A Responsive Course Page ~ परियोजना: responsive course page
+@intro
+This project joins variables, Flexbox, Grid, hover effects and a media query into one small page.
+यो project मा variable, Flexbox, Grid, hover र media query मिलाएर सानो page बनाइन्छ।
+@why
+Building something whole shows how the lessons work together.
+पूरा कुरा बनाउँदा पाठहरू कसरी सँगै चल्छन् थाहा हुन्छ।
+@life
+After learning to cut and cook, you make a full meal.
+काट्न र पकाउन सिकेपछि पूरा खाना बनाए जस्तै।
+@pics
+🧭 :: navigation
+🃏 :: cards
+📱 :: responsive
+@visual layers
+page ~ पूरा page
+header (flex) ~ माथिको पट्टी
+card grid (grid) ~ card को grid
+card (hover) ~ एउटा card
+@points
+plan :: Sketch the layout before coding. ~ Code अघि नक्सा कोर्नुहोस्।
+mobile first :: One column, then more. ~ पहिले एक column, अनि बढी।
+reuse :: Colours live in variables. ~ रङ variable मा।
+next step :: Add a footer and a dark mode. ~ Footer र dark mode थप्नुहोस्।
+@code html
+<style>
+  :root { --brand: #4f46e5; --soft: #eef2ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: sans-serif; }
+  header { display: flex; justify-content: space-between; align-items: center; background: var(--brand); color: white; padding: 10px 14px; }
+  .grid { display: grid; gap: 10px; padding: 12px; }
+  .card { background: var(--soft); border-radius: 12px; padding: 14px; transition: transform 0.2s; }
+  .card:hover { transform: translateY(-4px); }
+  .card h3 { margin: 0 0 4px; color: var(--brand); }
+  @media (min-width: 460px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+</style>
+<header><strong>My Library</strong><span>Home</span></header>
+<main class="grid">
+  <section class="card"><h3>HTML</h3>Structure</section>
+  <section class="card"><h3>CSS</h3>Style</section>
+  <section class="card"><h3>PHP</h3>Server</section>
+</main>
+@lines
+5 :: The header places title and link at both ends. ~ Header ले दुई छेउमा राख्छ।
+6-8 :: A grid of cards that lift on hover. ~ Hover मा उठ्ने card को grid।
+10 :: Three columns on wider screens. ~ चौडा screen मा तीन column।
+@run
+You see a purple header and three cards, side by side or stacked depending on the width.
+बैजनी header र चौडाइ अनुसार छेउछेउ वा तलमाथि तीन card देखिन्छन्।
+@use
+Course sites and company home pages follow this same pattern.
+Course र company का home page यही ढाँचामा हुन्छन्।
+@mcq
+? Which part makes the layout change on wide screens? ~ चौडा screen मा layout बदल्ने भाग?
++ The media query
+- The :hover rule
+- box-sizing
+! It adds three columns from 460px. ~ 460px देखि तीन column थप्छ।
+? Which places the header items at both ends? ~ दुई छेउमा राख्ने?
++ justify-content: space-between
+- text-align: justify only
+- float: center
+! It spreads flex items. ~ Flex item लाई फैलाउँछ।
+@qa
+? How would you add a fourth column? ~ चौथो column कसरी?
+! Change repeat(3, 1fr) to repeat(4, 1fr) and add a card. ~ repeat(3, 1fr) लाई repeat(4, 1fr) गरी card थप्ने।
+@task
+? Add a centred footer under the cards. ~ Card मुनि बीचमा footer थप्नुहोस्।
+<style>
+  footer { text-align: center; padding: 10px; color: gray; }
+</style>
+<footer>Made with CSS</footer>
+@summary
+Combine variables, Flexbox, Grid and media queries to build real pages.
+Variable, Flexbox, Grid र media query मिलाएर वास्तविक page बनाउनुहोस्।

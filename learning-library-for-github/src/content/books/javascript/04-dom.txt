@@ -1,0 +1,491 @@
+%part The DOM and events ~ DOM र Event
+
+=== dom-select
+# DOM: Selecting and Changing ~ Element छान्ने र बदल्ने
+@intro
+The DOM is the browser's tree of objects for your page. JavaScript can find any element and change it.
+DOM भनेको browser ले page को बनाएको object को रूख हो। JavaScript ले कुनै पनि element खोजी बदल्न सक्छ।
+@why
+This is how a page updates without reloading.
+Page reload नगरी बदलिने तरिका यही हो।
+@life
+A teacher calls a student by roll number, then asks them to change seats.
+शिक्षकले roll नम्बरले विद्यार्थी बोलाएर सिट फेर्न भन्छन्।
+@pics
+🌳 :: A tree of elements ~ Element को रूख
+🔍 :: Find one ~ खोज्ने
+✏️ :: Change it ~ बदल्ने
+@visual tree
+document
+  html
+    head
+      title
+    body
+      h1 ~ शीर्षक
+      p ~ अनुच्छेद
+      button ~ बटन
+@points
+getElementById :: Finds one element by its id. ~ id बाट एउटा।
+querySelector :: The first match of a CSS selector. ~ पहिलो मिल्ने।
+querySelectorAll :: All matches, as a list you can loop. ~ सबै मिल्ने।
+textContent :: Reads or sets plain text. ~ सादा text।
+innerHTML :: Parses HTML; never put user input there. ~ user को input कहिल्यै नराख्नुहोस्।
+classList and style :: add, remove, toggle classes, or set one style. ~ class र style बदल्ने।
+Attributes :: getAttribute, setAttribute, dataset. ~ attribute पढ्ने-लेख्ने।
+@code html
+<h1 id="title">Hello</h1>
+<p class="note">First note</p>
+<p class="note">Second note</p>
+<style>.done { color: green; font-weight: bold; }</style>
+<script>
+  const title = document.getElementById('title');
+  title.textContent = 'Namaste, DOM!';
+  title.style.color = 'teal';
+
+  const notes = document.querySelectorAll('.note');
+  notes.forEach((note, i) => {
+    note.textContent = `Note ${i + 1} changed by JavaScript`;
+  });
+  document.querySelector('.note').classList.add('done');
+</script>
+@lines
+6-8 :: Finds the heading, changes its text and colour. ~ शीर्षक खोजी text र रङ बदल्छ।
+10-13 :: Loops over every note. ~ हरेक note मा घुम्छ।
+14 :: Adds a class to the first match only. ~ पहिलोमा मात्र class थप्छ।
+@run
+The preview shows the changed heading and two rewritten notes; the first is green.
+Preview मा बदलिएको शीर्षक र दुई note देखिन्छन्; पहिलो हरियो।
+@use
+Showing a username after login is a DOM change.
+Login पछि नाम देखाउनु DOM परिवर्तन हो।
+@mcq
+? Which selects by CSS selector? ~ CSS selector ले छान्ने?
++ querySelector
+- getByName
+- findCss
+! It accepts any CSS selector. ~ जुनसुकै CSS selector।
+? Safest way to show user text? ~ User को text देखाउने सुरक्षित तरिका?
++ textContent
+- innerHTML
+- document.write
+! textContent never runs HTML. ~ HTML चल्दैन।
+@qa
+? What does DOM stand for? ~ DOM को पूरा रूप?
+! Document Object Model.
+@task
+? Change a paragraph's text with its id. ~ id बाट paragraph को text बदल्नुहोस्।
+<p id="msg">Old</p>
+<script>
+  document.getElementById('msg').textContent = 'New';
+</script>
+@summary
+Select elements, then change their text, classes or attributes.
+Element छानेर text, class वा attribute बदल्नुहोस्।
+
+=== dom-create
+# DOM: Creating, Removing and Moving ~ Element बनाउने र हटाउने
+@intro
+JavaScript can build new elements, put them on the page, move them and remove them.
+JavaScript ले नयाँ element बनाउन, page मा राख्न, सार्न र हटाउन सक्छ।
+@why
+Lists, cards and messages appear from data.
+सूची, card र सन्देश data बाट बन्छन्।
+@life
+Making a name card, pinning it on the board, taking it down later.
+नामको card बनाई board मा टाँस्ने, पछि झिक्ने।
+@pics
+🧩 :: Create ~ बनाउने
+📌 :: Attach ~ टाँस्ने
+🗑️ :: Remove ~ हटाउने
+@visual flow
+createElement('li') :: makes it in memory
+textContent = 'Mango' :: fill it
+list.append(li) :: now it is visible
+@points
+append and prepend :: Add inside, at the end or start. ~ भित्र अन्त्य वा सुरुमा।
+before and after :: Add beside an element. ~ छेउमा थप्ने।
+remove :: Takes an element off the page. ~ page बाट हटाउँछ।
+Moving :: Appending an existing element moves it. ~ भएको element append गरे सर्छ।
+Traversing :: parentElement, children, nextElementSibling, closest. ~ नातेदार element सम्म पुग्ने।
+replaceChildren :: Empties a list or fills it afresh. ~ सूची खाली गर्ने वा नयाँ भर्ने।
+@code html
+<ul id="fruits"><li>Apple</li></ul>
+<p id="info"></p>
+<script>
+  const list = document.getElementById('fruits');
+
+  for (const name of ['Mango', 'Banana']) {
+    const li = document.createElement('li');
+    li.textContent = name;
+    list.append(li);
+  }
+
+  list.firstElementChild.remove();
+  list.prepend(list.lastElementChild);
+
+  document.getElementById('info').textContent =
+    `${list.children.length} items inside a ${list.tagName}`;
+</script>
+@lines
+6-10 :: Creates and appends one item per name. ~ हरेक नामको item बनाई थप्छ।
+12 :: Removes Apple. ~ Apple हटाउँछ।
+13 :: Moves the last item to the top. ~ अन्तिम item माथि सार्छ।
+15-16 :: Reads from the DOM and reports. ~ DOM पढेर बताउँछ।
+@run
+The list shows Banana, then Mango, with "2 items inside a UL".
+सूचीमा Banana अनि Mango, र "2 items inside a UL" देखिन्छ।
+@use
+A new comment appears under a post without refreshing.
+Page refresh नगरी नयाँ comment देखिन्छ।
+@mcq
+? Which creates an element? ~ Element बनाउने?
++ document.createElement
+- document.newElement
+- document.add
+! Then append it to show it. ~ देखाउन append गर्नुपर्छ।
+? Which removes an element? ~ Element हटाउने?
++ el.remove()
+- el.delete()
+- el.drop()
+! remove() detaches it. ~ remove() ले झिक्छ।
+@qa
+? What does closest('li') find? ~ closest('li') ले के खोज्छ?
+! The nearest ancestor, or itself, that matches. ~ आफैँ वा नजिकको मिल्ने parent।
+@task
+? Add a new paragraph to the body. ~ body मा नयाँ paragraph थप्नुहोस्।
+<script>
+  const p = document.createElement('p');
+  p.textContent = 'I was created by JavaScript';
+  document.body.append(p);
+</script>
+@summary
+createElement, append and remove build the page from data.
+createElement, append र remove ले data बाट page बनाउँछन्।
+
+=== events
+# Events ~ Event: page मा हुने घटना
+@intro
+An event is something that happens: a click, a key press, typing or loading. You attach a listener to react.
+Event भनेको भएको घटना हो: click, key थिच्नु, लेख्नु वा load हुनु। प्रतिक्रिया दिन listener जोडिन्छ।
+@why
+Events make a page interactive.
+Event ले page लाई अन्तरक्रियात्मक बनाउँछ।
+@life
+A doorbell: when someone presses it, you open the door.
+घण्टी: कसैले थिच्यो भने ढोका खोल्नुहुन्छ।
+@pics
+🔔 :: Event happens ~ घटना हुन्छ
+👂 :: Listener hears it ~ Listener ले सुन्छ
+🏃 :: Your function runs ~ Function चल्छ
+@visual chain
+User clicks ~ click
+Browser creates event object ~ event बन्छ
+Your listener runs ~ listener चल्छ
+@points
+addEventListener :: element.addEventListener('click', fn). ~ listener जोड्ने मुख्य तरिका।
+Event object :: Tells the type, target, key and position. ~ घटनाको विवरण।
+Common events :: click, input, change, submit, keydown, mouseover, load. ~ धेरै प्रयोग हुने।
+preventDefault :: Stops the browser's usual action. ~ सामान्य व्यवहार रोक्छ।
+removeEventListener :: Needs the same function that was added. ~ उही function चाहिन्छ।
+DOMContentLoaded :: Fires when the HTML has been read. ~ HTML पढिसकेपछि।
+@code html
+<button id="btn">Clicked 0 times</button>
+<input id="name" placeholder="Type your name">
+<p id="out">Waiting…</p>
+<script>
+  const btn = document.getElementById('btn');
+  const out = document.getElementById('out');
+  let count = 0;
+
+  btn.addEventListener('click', () => {
+    count++;
+    btn.textContent = `Clicked ${count} times`;
+  });
+
+  document.getElementById('name').addEventListener('input', (event) => {
+    out.textContent = `Hello, ${event.target.value}`;
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') out.textContent = 'You pressed Escape';
+  });
+</script>
+@lines
+9-12 :: Counts clicks. ~ click गन्छ।
+14-16 :: Runs on every typed character. ~ हरेक अक्षरमा चल्छ।
+18-20 :: Listens for a particular key. ~ खास key सुन्छ।
+@run
+Click the button and type in the box: the page answers at once.
+Button थिच्नुहोस् र box मा लेख्नुहोस्: page तुरुन्तै जवाफ दिन्छ।
+@use
+Menus, sliders, games and keyboard shortcuts are all events.
+Menu, slider, game र shortcut सबै event हुन्।
+@mcq
+? Which event fires while typing? ~ लेख्दै गर्दा चल्ने event?
++ input
+- submit
+- load
+! change fires later, when you leave the field. ~ change पछि मात्र।
+? event.target is ~ event.target के हो?
++ The element where it happened ~ घटना भएको element
+- The listener ~ Listener
+- The file ~ File
+! It is the origin of the event. ~ event को सुरु ठाउँ।
+@qa
+? Why pass the function, not call it? ~ function बोलाउने होइन, दिने किन?
+! The browser must call it later, when the event happens. ~ घटना हुँदा browser ले बोलाउनुपर्छ।
+@task
+? Make a button that changes the page background. ~ Page को background बदल्ने button बनाउनुहोस्।
+<button id="b">Change colour</button>
+<script>
+  document.getElementById('b').addEventListener('click', () => {
+    document.body.style.background = 'lightyellow';
+  });
+</script>
+@summary
+Listen for events and run a function in response.
+Event सुनेर प्रतिक्रियामा function चलाउनुहोस्।
+
+=== event-delegation
+# Bubbling and Delegation ~ Bubbling र Delegation
+@intro
+Most events travel up from the target through its parents. Delegation uses this: one listener on the parent serves all children.
+धेरै event लक्ष्यबाट माथि parent सम्म पुग्छन्। Delegation ले यसै कारण parent को एउटै listener बाट सबै child सम्हाल्छ।
+@why
+It works even for items added later, with less code and memory.
+पछि थपिएका item मा पनि काम गर्छ, code र memory कम लाग्छ।
+@life
+One receptionist handles visitors for every office on the floor.
+एक जना receptionist ले तल्लाका सबै कार्यालयका पाहुना हेर्छन्।
+@pics
+🫧 :: Events bubble up ~ Event माथि जान्छ
+👨‍👩‍👧 :: Parent listens ~ Parent ले सुन्छ
+🆕 :: New children work too ~ नयाँ child पनि चल्छ
+@visual layers
+button ~ target :: click starts here
+li :: then here
+ul :: delegated listener
+body and document :: finally here
+@points
+Bubbling :: Child first, then each parent. ~ पहिले child, अनि parent हरू।
+Capturing :: The earlier downward phase; use { capture: true }. ~ माथिबाट तल आउने चरण।
+stopPropagation :: Stops the event travelling further. ~ अगाडि जान रोक्छ।
+target vs currentTarget :: Where it happened, and where the listener sits. ~ घटना भएको र listener भएको ठाउँ।
+closest :: Finds which item was meant, even if an inner icon was clicked. ~ कुन item हो पत्ता लगाउँछ।
+@code html
+<ul id="todo">
+  <li>Study DOM <button>✕</button></li>
+  <li>Cook rice <button>✕</button></li>
+</ul>
+<button id="add">Add task</button>
+<script>
+  const todo = document.getElementById('todo');
+  todo.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    button.closest('li').remove();
+  });
+  document.getElementById('add').addEventListener('click', () => {
+    todo.insertAdjacentHTML('beforeend', '<li>New task <button>✕</button></li>');
+  });
+</script>
+@lines
+8 :: One listener for the whole list. ~ पूरा सूचीको एउटै listener।
+9-10 :: Ignores clicks that are not on a button. ~ button बाहेकका click बेवास्ता।
+11 :: Removes the item that owns the button. ~ button भएको item हटाउँछ।
+14 :: Newly added items work without new listeners. ~ नयाँ item मा नयाँ listener चाहिँदैन।
+@run
+Add tasks and delete any of them, old or new.
+Task थप्नुहोस् र पुराना वा नयाँ जुनसुकै हटाउनुहोस्।
+@use
+Long tables and chat lists use one delegated listener.
+लामा table र chat सूचीमा एउटै listener हुन्छ।
+@mcq
+? In which order does bubbling go? ~ Bubbling कुन क्रममा?
++ From target up to ancestors ~ लक्ष्यबाट माथि
+- From top down only ~ माथिबाट तल मात्र
+- Random ~ अनियमित
+! It rises like a bubble. ~ फोका जस्तै माथि जान्छ।
+? Main benefit of delegation? ~ Delegation को मुख्य फाइदा?
++ One listener covers current and future children ~ एउटै listener ले सबै child
+- Makes events slower ~ Event ढिलो बनाउँछ
+- Removes the DOM ~ DOM हटाउँछ
+! Less code, and new items work. ~ code कम, नयाँ item पनि चल्छ।
+@qa
+? What stops bubbling? ~ Bubbling के ले रोक्छ?
+! event.stopPropagation().
+@task
+? Show which colour button was clicked, with one listener. ~ एउटै listener ले कुन रङ थिचियो देखाउनुहोस्।
+<div id="colors"><button>Red</button><button>Blue</button></div>
+<p id="pick"></p>
+<script>
+  document.getElementById('colors').addEventListener('click', (e) => {
+    if (e.target.tagName === 'BUTTON') document.getElementById('pick').textContent = e.target.textContent;
+  });
+</script>
+@summary
+Events bubble, so a parent can handle its children.
+Event माथि जान्छ, त्यसैले parent ले child सम्हाल्न सक्छ।
+
+=== forms-validation
+# Forms and Validation ~ Form र Validation
+@intro
+JavaScript can read form values, check them and show helpful messages before sending.
+JavaScript ले form का value पढी जाँचेर पठाउनुअघि सहयोगी सन्देश देखाउन सक्छ।
+@why
+People get quick feedback and bad requests are reduced.
+प्रयोगकर्ताले छिटो थाहा पाउँछन् र गलत request घट्छन्।
+@life
+The clerk checks your form for blanks before accepting it.
+कर्मचारीले form लिनुअघि खाली ठाउँ जाँच्छन्।
+@pics
+📝 :: Fill ~ भर्ने
+🔎 :: Check ~ जाँच्ने
+💬 :: Explain the problem ~ समस्या बताउने
+@visual flow
+submit event :: preventDefault
+Read values :: FormData
+Valid? ~ ठीक छ? :: show error or send
+@points
+submit event :: Listen on the form, not the button. ~ button होइन, form मा सुन्नुहोस्।
+FormData :: Reads all named fields at once. ~ सबै field एकै पटक।
+Built-in rules :: required, type="email", minlength, pattern. ~ HTML कै नियम।
+Constraint API :: checkValidity, validity, setCustomValidity. ~ browser को जाँच प्रयोग।
+Server check :: Browser checks help users only; the server must check again. ~ server मा पनि जाँच्नैपर्छ।
+@code html
+<form id="signup" novalidate>
+  <input name="username" placeholder="Username">
+  <input name="password" type="password" placeholder="Password">
+  <button>Sign up</button>
+</form>
+<p id="msg" role="alert"></p>
+<script>
+  const form = document.getElementById('signup');
+  const msg = document.getElementById('msg');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { username, password } = Object.fromEntries(new FormData(form));
+    if (username.trim().length < 3) msg.textContent = 'Username needs 3 or more letters.';
+    else if (password.length < 8) msg.textContent = 'Password needs 8 or more characters.';
+    else msg.textContent = `Welcome, ${username.trim()}!`;
+  });
+</script>
+@lines
+11 :: Stops the page from reloading. ~ page reload हुन रोक्छ।
+12 :: Turns the fields into an object. ~ field लाई object बनाउँछ।
+13-15 :: Checks one rule at a time and explains. ~ एक-एक नियम जाँची बताउँछ।
+@run
+Submit short values to see the messages, then valid ones.
+छोटा value पठाई सन्देश हेर्नुहोस्, अनि सही value।
+@use
+Every sign-up and checkout form validates like this.
+हरेक sign-up र checkout form यसरी जाँचिन्छ।
+@mcq
+? What stops a form from reloading the page? ~ Page reload रोक्ने?
++ event.preventDefault()
+- event.stop()
+- return page
+! It cancels the default submit. ~ सामान्य submit रद्द गर्छ।
+? Is browser validation enough for security? ~ Browser को जाँच सुरक्षाका लागि पुग्छ?
++ No, check on the server too ~ पुग्दैन, server मा पनि
+- Yes ~ पुग्छ
+- Only on phones ~ Phone मा मात्र
+! Anyone can bypass browser code. ~ browser को code छल्न सकिन्छ।
+@qa
+? What does FormData need on each input? ~ FormData का लागि input मा के चाहिन्छ?
+! A name attribute. ~ name attribute।
+@task
+? Block empty searches. ~ खाली search रोक्नुहोस्।
+<form id="s"><input id="q"><button>Search</button></form>
+<script>
+  document.getElementById('s').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!document.getElementById('q').value.trim()) document.getElementById('q').placeholder = 'Type something first';
+  });
+</script>
+@summary
+Prevent default, read values, check them and explain errors.
+Default रोक्ने, value पढ्ने, जाँच्ने र error बुझाउने।
+
+=== json-storage
+# JSON, localStorage and Cookies ~ Data राख्ने
+@intro
+JSON is a text format for data. localStorage keeps such text in the browser even after it closes.
+JSON data को text ढाँचा हो। localStorage ले browser बन्द भए पनि त्यस्तो text राखिरहन्छ।
+@why
+Settings, carts and drafts survive a page reload.
+Setting, cart र draft reload पछि पनि रहन्छन्।
+@life
+A note on the fridge is still there tomorrow.
+Fridge मा टाँसेको note भोलि पनि हुन्छ।
+@pics
+📦 :: stringify: pack ~ stringify: पोको पार्ने
+💾 :: Store ~ राख्ने
+📤 :: parse: unpack ~ parse: खोल्ने
+@visual chain
+Object
+JSON.stringify :: text
+localStorage.setItem
+JSON.parse :: object again
+@points
+JSON rules :: Double quotes for keys and strings; no functions or comments. ~ double quote अनिवार्य।
+localStorage :: setItem, getItem, removeItem; stays until cleared. ~ नहटाएसम्म रहन्छ।
+sessionStorage :: Same methods, but ends with the tab. ~ tab बन्द भएपछि हट्छ।
+Cookies :: Small text sent to the server with requests. ~ server मा पनि जान्छ।
+Never store secrets :: Scripts on the page can read localStorage. ~ password जस्ता कुरा नराख्नुहोस्।
+try/catch :: Storage can be blocked or full. ~ बन्द वा भरिएको हुन सक्छ।
+@code html
+<button id="visit">Add a visit</button>
+<p id="out"></p>
+<script>
+  let memory = null; // used if storage is blocked
+  function load() {
+    try { return JSON.parse(localStorage.getItem('visits')) ?? { count: 0 }; }
+    catch { return memory ?? { count: 0 }; }
+  }
+  function save(data) {
+    try { localStorage.setItem('visits', JSON.stringify(data)); }
+    catch { memory = data; }
+  }
+  const out = document.getElementById('out');
+  const show = () => (out.textContent = `Visits: ${load().count}`);
+  document.getElementById('visit').addEventListener('click', () => {
+    save({ count: load().count + 1 });
+    show();
+  });
+  show();
+</script>
+@lines
+5-8 :: Reads text and turns it back into an object. ~ text पढी object बनाउँछ।
+9-12 :: Turns the object into text and saves it. ~ object लाई text बनाई राख्छ।
+15-18 :: Adds one and updates the screen. ~ एक थपी screen बदल्छ।
+@run
+The count rises with each click. This preview is sandboxed, so save the file and open it to see the count survive a reload.
+हरेक click मा गन्ती बढ्छ। यो preview सीमित भएकाले reload पछि पनि रहेको हेर्न file आफैँ खोल्नुहोस्।
+@use
+This library itself saves your progress this way.
+यो पुस्तकालयले तपाईंको प्रगति यसरी नै राख्छ।
+@mcq
+? What does JSON.parse do? ~ JSON.parse ले के गर्छ?
++ Turns text into a value ~ text लाई value बनाउँछ
+- Turns a value into text ~ value लाई text बनाउँछ
+- Deletes data ~ Data हटाउँछ
+! stringify does the reverse. ~ stringify ले उल्टो गर्छ।
+? localStorage stores ~ localStorage ले के राख्छ?
++ Strings ~ String
+- Functions ~ Function
+- Live objects ~ चल्ने object
+! Convert objects with JSON. ~ object लाई JSON बनाउनुपर्छ।
+@qa
+? Difference between a cookie and localStorage? ~ Cookie र localStorage को फरक?
+! Cookies travel to the server; localStorage stays in the browser. ~ Cookie server जान्छ; localStorage browser मै रहन्छ।
+@task
+? Turn an object into JSON and back. ~ Object लाई JSON बनाई फेरि object बनाउनुहोस्।
+<p id="r"></p>
+<script>
+  const text = JSON.stringify({ lang: 'ne' });
+  document.getElementById('r').textContent = text + ' → ' + JSON.parse(text).lang;
+</script>
+@summary
+stringify to save, parse to load.
+राख्न stringify, पढ्न parse।

@@ -1,0 +1,366 @@
+%part Database basics ~ Database को आधार
+
+=== db-intro
+# Database Fundamentals ~ Database को आधारभूत कुरा
+@intro
+A database is an organised collection of data. A DBMS is the software that manages it, and SQL is the language we use to talk to it.
+Database भनेको मिलाएर राखिएको data को संग्रह हो। DBMS ले त्यसको व्यवस्थापन गर्छ, र SQL त्यससँग कुरा गर्ने भाषा हो।
+@why
+Banks, schools and shops must store a lot of data and find it fast without mistakes.
+Bank, विद्यालय र पसलले धेरै data सुरक्षित राखी छिटो र सही खोज्नुपर्छ।
+@life
+A library keeps cards in drawers, in order. A librarian (the DBMS) finds the card you ask for.
+पुस्तकालयमा कार्ड क्रमले राखिन्छन्। कर्मचारी (DBMS) ले मागेको कार्ड खोजिदिन्छन्।
+@pics
+🗄️ :: Database: the cabinet ~ Database: दराज
+🧑‍💼 :: DBMS: the keeper ~ DBMS: व्यवस्थापक
+💬 :: SQL: your question ~ SQL: तपाईंको प्रश्न
+@visual chain
+You or an app ~ तपाईं वा app
+SQL :: SELECT ...
+DBMS :: MySQL, PostgreSQL, SQLite
+Database :: stored tables
+@points
+RDBMS :: A relational DBMS stores data in linked tables. ~ जोडिएका table मा data राख्छ।
+Examples :: MySQL, PostgreSQL, SQL Server, Oracle and SQLite. ~ प्रचलित RDBMS हरू।
+DDL :: CREATE, ALTER, DROP define structure. ~ ढाँचा बनाउने command।
+DML and DQL :: INSERT, UPDATE, DELETE change data; SELECT reads it. ~ Data बदल्ने र पढ्ने।
+DCL and TCL :: GRANT, REVOKE control access; COMMIT, ROLLBACK control transactions. ~ पहुँच र transaction नियन्त्रण।
+NoSQL :: Other databases such as MongoDB store documents instead of tables. ~ Table बाहेकका database।
+@code sql
+-- A first question for a database
+SELECT 'Hello, database' AS message;
+SELECT 2 + 3 AS total;
+@lines
+1 :: A line starting with -- is a comment. ~ -- बाट सुरु हुने line comment हो।
+2 :: Returns a text; AS names the column. ~ Text देखाउँछ; AS ले column को नाम दिन्छ।
+3 :: A database can also calculate. ~ Database ले हिसाब पनि गर्छ।
+@output
+total
+5
+@run
+Each SELECT returns a small result table. The output shows the second one.
+हरेक SELECT ले सानो नतिजा table दिन्छ। यहाँ दोस्रोको नतिजा देखाइएको छ।
+@use
+To practise, use SQLite Online, DB Browser for SQLite, or install MySQL.
+अभ्यासका लागि SQLite Online, DB Browser for SQLite वा MySQL प्रयोग गर्नुहोस्।
+@mcq
+? What does DBMS manage? ~ DBMS ले के व्यवस्थापन गर्छ?
++ Databases ~ Database
+- Keyboards ~ Keyboard
+- Web design ~ Web design
+! DBMS = Database Management System. ~ Database व्यवस्थापन system।
+? Which command reads data? ~ Data पढ्ने command?
++ SELECT
+- CREATE
+- DROP
+! SELECT queries data. ~ SELECT ले data खोज्छ।
+@qa
+? Give two examples of an RDBMS. ~ RDBMS का दुई उदाहरण?
+! MySQL and PostgreSQL.
+@task
+? Ask the database to multiply 12 by 5. ~ Database लाई 12 गुणा 5 गर्न लगाउनुहोस्।
+SELECT 12 * 5 AS answer;
+@summary
+Databases store data; a DBMS manages them; SQL talks to them.
+Database ले data राख्छ; DBMS ले सम्हाल्छ; SQL ले कुरा गर्छ।
+
+=== tables-keys
+# Tables, Rows and Keys ~ Table, Row र Key
+@intro
+A table has columns (what is stored) and rows (one record each). A key identifies rows and links tables.
+Table मा column (के राखिन्छ) र row (एउटा record) हुन्छन्। Key ले row चिनाउँछ र table जोड्छ।
+@why
+Without a unique key two students with the same name would be mixed up.
+अनौठो key नभए एउटै नामका दुई विद्यार्थी झुक्किन्छन्।
+@life
+Every student has a roll number. Two Rams can be told apart by it.
+हरेक विद्यार्थीको roll नम्बर हुन्छ। दुई जना Ram लाई त्यसैले छुट्याउँछ।
+@pics
+📋 :: Table: a register ~ Table: रजिस्टर
+🆔 :: Primary key: roll number ~ Primary key: roll नम्बर
+🔗 :: Foreign key: a link ~ Foreign key: सम्बन्ध
+@visual table
+> students
+id (PK) | name | course_id (FK)
+1 | Sita | 1
+2 | Ram | 2
+3 | Gita | 1
+
+> courses
+id (PK) | title
+1 | Java
+2 | Web Design
+@points
+Primary key :: Unique and never empty; one per table. ~ अनौठो र खाली नहुने; table मा एउटा।
+Foreign key :: A column that refers to a key in another table. ~ अर्को table को key देखाउने column।
+Candidate and composite key :: Possible keys; a composite key uses several columns. ~ सम्भावित key; धेरै column मिलेको key।
+One-to-many :: One course has many students. ~ एउटा course मा धेरै विद्यार्थी।
+Many-to-many :: Needs a middle table such as enrolments. ~ बीचको table चाहिन्छ।
+ER diagram :: A drawing of tables and their relationships. ~ Table र सम्बन्धको चित्र।
+@code sql
+CREATE TABLE courses (id INT PRIMARY KEY, title VARCHAR(50));
+CREATE TABLE students (
+  id INT PRIMARY KEY,
+  name VARCHAR(50),
+  course_id INT,
+  FOREIGN KEY (course_id) REFERENCES courses(id)
+);
+INSERT INTO courses VALUES (1, 'Java');
+INSERT INTO students VALUES (1, 'Sita', 1);
+SELECT s.name, c.title FROM students s JOIN courses c ON c.id = s.course_id;
+@lines
+1 :: courses has its own primary key. ~ courses को आफ्नै primary key।
+5-6 :: course_id points to courses.id. ~ course_id ले courses.id देखाउँछ।
+10 :: The link lets us read both tables together. ~ सम्बन्धले दुवै table सँगै पढ्न दिन्छ।
+@output
+name | title
+Sita | Java
+@run
+The key 1 stored with Sita finds the Java row.
+Sita सँगको key 1 ले Java को row भेट्छ।
+@use
+Orders point to customers in every online shop.
+Online पसलमा हरेक order ले ग्राहक देखाउँछ।
+@mcq
+? A primary key must be ~ Primary key कस्तो हुनुपर्छ?
++ Unique and not null ~ अनौठो र खाली नहुने
+- Always text ~ सधैँ text
+- Repeated ~ दोहोरिने
+! It identifies exactly one row. ~ यसले ठीक एउटा row चिनाउँछ।
+? A foreign key ~ Foreign key ले के गर्छ?
++ Refers to a key in another table ~ अर्को table को key देखाउँछ
+- Encrypts data ~ Data लुकाउँछ
+- Deletes rows ~ Row हटाउँछ
+! It builds relationships. ~ यसले सम्बन्ध बनाउँछ।
+@qa
+? What links students and subjects when each has many? ~ दुवैतिर धेरै हुँदा के चाहिन्छ?
+! A junction table. ~ बीचको (junction) table।
+@task
+? Choose a primary key for a table of mobile phones. ~ Mobile phone को table का लागि primary key रोज्नुहोस्।
+-- IMEI number: it is unique for every phone
+CREATE TABLE phones (imei CHAR(15) PRIMARY KEY, model VARCHAR(40));
+@summary
+Primary keys identify rows; foreign keys connect tables.
+Primary key ले row चिनाउँछ; foreign key ले table जोड्छ।
+
+=== create-table
+# Creating Tables and Data Types ~ Table बनाउने र Data Type
+@intro
+CREATE TABLE defines a new table: the name of each column and the type of data it holds.
+CREATE TABLE ले नयाँ table बनाउँछ: हरेक column को नाम र data type तोक्छ।
+@why
+The right types keep data correct and save space.
+सही type ले data सही राख्छ र ठाउँ बचाउँछ।
+@life
+Before writing in a register, you rule the columns and write their headings.
+रजिस्टरमा लेख्नुअघि column कोरेर शीर्षक लेखिन्छ।
+@pics
+📐 :: Plan the columns ~ Column को योजना
+🔢 :: Choose types ~ Type रोज्ने
+📋 :: The empty table is ready ~ खाली table तयार
+@visual table
+> Common data types ~ धेरै प्रयोग हुने type
+Type | Holds
+INT / BIGINT | whole numbers
+DECIMAL(10,2) | exact money values
+VARCHAR(n) | text up to n characters
+CHAR(n) | fixed-length codes
+DATE / DATETIME | dates and times
+BOOLEAN | true or false
+@points
+ALTER TABLE :: Adds, renames or removes columns. ~ Column थप्ने, नाम फेर्ने वा हटाउने।
+DROP TABLE :: Deletes the table and all its data. ~ Table र सबै data हटाउँछ।
+CREATE DATABASE :: Makes a new database in MySQL; then USE it. ~ MySQL मा नयाँ database बनाउँछ।
+Money :: Use DECIMAL, not FLOAT, to avoid rounding errors. ~ पैसामा DECIMAL प्रयोग गर्नुहोस्।
+Naming :: Use clear names without spaces. ~ खाली ठाउँ बिनाको स्पष्ट नाम।
+@code sql
+CREATE TABLE books (
+  id INT PRIMARY KEY,
+  title VARCHAR(100) NOT NULL,
+  price DECIMAL(8,2),
+  published DATE
+);
+ALTER TABLE books ADD COLUMN author VARCHAR(50);
+INSERT INTO books VALUES (1, 'SQL Basics', 450.50, '2026-01-15', 'Asha');
+SELECT title, price, author FROM books;
+@lines
+1-6 :: Five columns, each with a type. ~ पाँच column र तिनका type।
+7 :: Adds a column later. ~ पछि column थप्छ।
+8 :: Fills one row to test the table. ~ जाँच्न एउटा row भर्छ।
+@output
+title | price | author
+SQL Basics | 450.5 | Asha
+@run
+The table is created, changed, filled and read. Some tools show the price as 450.50.
+Table बन्छ, बदलिन्छ, भरिन्छ र पढिन्छ। केही tool ले मूल्य 450.50 देखाउँछन्।
+@use
+Developers write these statements when setting up an app.
+App तयार गर्दा developer ले यी statement लेख्छन्।
+@mcq
+? Best type for a price? ~ मूल्यका लागि उत्तम type?
++ DECIMAL
+- VARCHAR
+- BOOLEAN
+! DECIMAL stores exact values. ~ DECIMAL ले ठ्याक्कै मान राख्छ।
+? Which removes a whole table? ~ पूरै table हटाउने?
++ DROP TABLE
+- DELETE
+- ALTER
+! DELETE removes rows; DROP removes the table. ~ DELETE ले row, DROP ले table हटाउँछ।
+@qa
+? Which command adds a new column? ~ नयाँ column थप्ने command?
+! ALTER TABLE ... ADD COLUMN.
+@task
+? Create a table of pets with a name and a birth date. ~ नाम र जन्ममिति भएको pets table बनाउनुहोस्।
+CREATE TABLE pets (id INT PRIMARY KEY, name VARCHAR(30), born DATE);
+@summary
+CREATE makes tables, ALTER changes them, DROP removes them.
+CREATE ले बनाउँछ, ALTER ले बदल्छ, DROP ले हटाउँछ।
+
+=== constraints
+# Constraints ~ Constraint (नियम)
+@intro
+Constraints are rules on columns that the database itself enforces.
+Constraint भनेका column मा लगाइने नियम हुन्, जसलाई database आफैँले लागू गर्छ।
+@why
+Bad data is stopped before it enters, whichever app sends it.
+जुनसुकै app ले पठाए पनि गलत data भित्र पस्न पाउँदैन।
+@life
+A guard at an exam hall allows only people with an admit card.
+परीक्षा हलको पालेले प्रवेशपत्र भएकालाई मात्र छिर्न दिन्छ।
+@pics
+💂 :: The guard ~ पाले
+🎫 :: Valid entry only ~ सही data मात्र
+🚫 :: Wrong data rejected ~ गलत data अस्वीकार
+@visual table
+> Constraints ~ Constraint हरू
+Constraint | Rule
+NOT NULL | must have a value
+UNIQUE | no repeats
+PRIMARY KEY | unique + not null
+FOREIGN KEY | must exist in the other table
+CHECK | must satisfy a condition
+DEFAULT | value used when none is given
+@points
+Column or table level :: Write beside a column, or after all columns for several. ~ Column सँगै वा अन्त्यमा लेखिन्छ।
+ON DELETE CASCADE :: Deleting a parent also deletes its children. ~ Parent हट्दा child पनि हट्छ।
+AUTO_INCREMENT :: MySQL fills the next number; other databases use identity or serial. ~ अर्को नम्बर आफैँ भरिन्छ।
+Errors :: A statement that breaks a rule is rejected. ~ नियम तोड्ने statement अस्वीकार हुन्छ।
+@code sql
+CREATE TABLE users (
+  id INT PRIMARY KEY,
+  email VARCHAR(80) NOT NULL UNIQUE,
+  age INT CHECK (age >= 13),
+  country VARCHAR(30) DEFAULT 'Nepal'
+);
+INSERT INTO users (id, email, age) VALUES (1, 'sita@example.com', 20);
+SELECT * FROM users;
+@lines
+3 :: Email is required and cannot repeat. ~ Email अनिवार्य र नदोहोरिने।
+4 :: Rejects ages under 13. ~ 13 भन्दा कम उमेर अस्वीकार।
+7 :: country is not given, so the default is used. ~ country नदिएकाले default आउँछ।
+@output
+id | email | age | country
+1 | sita@example.com | 20 | Nepal
+@run
+Try inserting the same email again: the database refuses it.
+उही email फेरि हाल्ने प्रयास गर्नुहोस्: database ले मान्दैन।
+@use
+Sign-up systems use UNIQUE to stop duplicate accounts.
+दोहोरो खाता रोक्न sign-up मा UNIQUE प्रयोग हुन्छ।
+@mcq
+? Which stops duplicate values? ~ दोहोरिन रोक्ने?
++ UNIQUE
+- DEFAULT
+- NOT NULL
+! UNIQUE allows each value once. ~ UNIQUE ले एक पटक मात्र दिन्छ।
+? What does CHECK do? ~ CHECK ले के गर्छ?
++ Tests a condition on the value ~ Value मा सर्त जाँच्छ
+- Creates an index only ~ Index मात्र बनाउँछ
+- Sorts rows ~ Row मिलाउँछ
+! Values failing the test are rejected. ~ सर्त नमिले अस्वीकार हुन्छ।
+@qa
+? What is DEFAULT? ~ DEFAULT के हो?
+! The value used when an insert gives none. ~ Value नदिँदा राखिने value।
+@task
+? Make a price column that cannot be negative. ~ ऋणात्मक नहुने price column बनाउनुहोस्।
+CREATE TABLE items (id INT PRIMARY KEY, price INT CHECK (price >= 0));
+@summary
+Constraints let the database protect data quality.
+Constraint ले database लाई data को गुणस्तर जोगाउन दिन्छ।
+
+=== insert
+# Inserting Data ~ Data थप्ने
+@intro
+INSERT INTO adds new rows to a table.
+INSERT INTO ले table मा नयाँ row थप्छ।
+@why
+A table is useless until it has data.
+Data नभएसम्म table को काम हुँदैन।
+@life
+The school clerk writes each new student on a new line of the register.
+विद्यालयको कर्मचारीले हरेक नयाँ विद्यार्थीलाई रजिस्टरको नयाँ line मा लेख्छन्।
+@pics
+🧑‍🎓 :: New student ~ नयाँ विद्यार्थी
+✍️ :: Write a row ~ Row लेख्ने
+📋 :: Saved in the table ~ Table मा रह्यो
+@visual flow
+Name the table ~ Table को नाम :: INSERT INTO students
+Name the columns ~ Column को नाम :: (id, name, city, marks)
+Give the values ~ Value दिने :: VALUES (1, 'Sita', 'Pokhara', 88)
+@points
+Column list :: Listing columns is safer than relying on their order. ~ Column को नाम लेख्नु सुरक्षित हुन्छ।
+Several rows :: Separate rows with commas. ~ धेरै row लाई comma ले छुट्याउनुहोस्।
+Quotes :: Text and dates use single quotes. ~ Text र मिति single quote मा।
+NULL :: Means "no value", not zero or empty text. ~ "value छैन"; शून्य होइन।
+INSERT ... SELECT :: Copies rows from another query. ~ अर्को query का row copy गर्छ।
+Sample data :: The next chapters use these students and courses. ~ अब आउने पाठमा यही data प्रयोग हुन्छ।
+@code sql
+CREATE TABLE students (id INT PRIMARY KEY, name VARCHAR(50), city VARCHAR(50), marks INT, course_id INT);
+CREATE TABLE courses (id INT PRIMARY KEY, title VARCHAR(50));
+INSERT INTO courses (id, title) VALUES (1,'Java'), (2,'Web Design'), (3,'Database');
+INSERT INTO students (id, name, city, marks, course_id) VALUES
+  (1,'Sita','Pokhara',88,1),
+  (2,'Ram','Kathmandu',72,2),
+  (3,'Gita','Pokhara',95,1),
+  (4,'Hari','Butwal',45,NULL),
+  (5,'Mina','Kathmandu',67,2);
+SELECT * FROM students;
+@lines
+1-2 :: Two tables for practice. ~ अभ्यासका दुई table।
+3 :: Three courses in one statement. ~ एउटै statement मा तीन course।
+8 :: Hari has no course yet. ~ Hari को course छैन।
+@output
+id | name | city | marks | course_id
+1 | Sita | Pokhara | 88 | 1
+2 | Ram | Kathmandu | 72 | 2
+3 | Gita | Pokhara | 95 | 1
+4 | Hari | Butwal | 45 | NULL
+5 | Mina | Kathmandu | 67 | 2
+@run
+Five rows are stored and read back. Keep this script: it builds the practice database.
+पाँच row राखी फेरि पढिन्छ। यो script राख्नुहोस्: यसैले अभ्यास database बनाउँछ।
+@use
+Every registration form ends in an INSERT.
+हरेक दर्ता form अन्त्यमा INSERT नै हुन्छ।
+@mcq
+? Which is correct for text? ~ Text कसरी लेख्ने?
++ 'Sita'
+- Sita
+- (Sita)
+! Text values need single quotes. ~ Text लाई single quote चाहिन्छ।
+? What does NULL mean? ~ NULL को अर्थ?
++ No value ~ Value छैन
+- Zero ~ शून्य
+- The word "null" ~ "null" शब्द
+! NULL is unknown or missing. ~ NULL भनेको अज्ञात वा नभएको।
+@qa
+? Why list column names in INSERT? ~ Column को नाम किन लेख्ने?
+! The statement stays correct if columns change order. ~ क्रम बदलिए पनि statement सही रहन्छ।
+@task
+? Add a sixth student named Anu from Butwal. ~ Butwal की Anu लाई छैटौँ विद्यार्थीका रूपमा थप्नुहोस्।
+INSERT INTO students (id, name, city, marks, course_id) VALUES (6, 'Anu', 'Butwal', 81, 3);
+@summary
+INSERT adds rows; name the columns and quote text.
+INSERT ले row थप्छ; column को नाम लेख्नुहोस् र text लाई quote गर्नुहोस्।

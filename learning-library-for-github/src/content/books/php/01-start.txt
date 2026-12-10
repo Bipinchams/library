@@ -1,0 +1,448 @@
+%part Getting started ~ सुरुवात
+
+=== what-is-php
+# What is PHP ~ PHP के हो
+@intro
+PHP is a programming language that runs on a web server and builds the pages sent to the browser.
+PHP web server मा चल्ने programming भाषा हो, जसले browser लाई पठाइने page बनाउँछ।
+@why
+It can read forms, save to databases and show different content to different users.
+यसले form पढ्न, database मा राख्न र फरक user लाई फरक कुरा देखाउन सक्छ।
+@life
+In a restaurant you only see the finished dish. The kitchen (server) cooks it. PHP is the cook.
+Restaurant मा तयार परिकार मात्र देखिन्छ। भान्सा (server) ले पकाउँछ। PHP भान्से हो।
+@pics
+🧑‍🍳 :: PHP: the cook ~ PHP: भान्से
+🖥️ :: server
+🌐 :: browser
+@visual chain
+Browser asks ~ browser माग्छ :: GET /index.php
+Server runs PHP ~ server ले PHP चलाउँछ
+HTML comes back ~ HTML फर्कन्छ
+@points
+server-side :: The visitor never sees your PHP code, only its result. ~ आगन्तुकले PHP code होइन, नतिजा मात्र देख्छ।
+.php file :: A file the server runs before sending. ~ पठाउनुअघि server ले चलाउने file।
+open source :: Free to use; runs on most hosting. ~ निःशुल्क, धेरै hosting मा चल्छ।
+used by :: WordPress and Laravel are written in PHP. ~ WordPress र Laravel PHP मा लेखिएका छन्।
+@code php
+<?php
+echo "Namaste from PHP!\n";
+echo "2 + 3 = " . (2 + 3) . "\n";
+@lines
+1 :: Marks the start of PHP code. ~ PHP code को सुरुवात।
+2 :: echo prints text. \n starts a new line. ~ echo ले text देखाउँछ। \n ले नयाँ line।
+3 :: The dot joins text with a calculated value. ~ Dot ले text र हिसाब जोड्छ।
+@output
+Namaste from PHP!
+2 + 3 = 5
+@run
+The server runs the two lines and sends only the text that was printed.
+Server ले दुई line चलाई देखाइएको text मात्र पठाउँछ।
+@use
+Login pages, online shops and blogs often run on PHP.
+Login page, online पसल र blog धेरैजसो PHP मा चल्छन्।
+@mcq
+? Where does PHP code run? ~ PHP code कहाँ चल्छ?
++ On the server
+- Only in the browser
+- In the CSS file
+! The browser receives the result. ~ Browser ले नतिजा मात्र पाउँछ।
+? Which joins two strings in PHP? ~ दुई string जोड्ने?
++ The dot .
+- The plus +
+- The comma only
+! + is for numbers; . joins strings. ~ + अंकका लागि; . string जोड्न।
+@qa
+? Name one popular system written in PHP. ~ PHP मा बनेको एउटा प्रसिद्ध प्रणाली?
+! WordPress. ~ WordPress।
+@task
+? Print your name. ~ आफ्नो नाम देखाउनुहोस्।
+<?php
+echo "Sita\n";
+@summary
+PHP runs on the server and produces the page the browser gets.
+PHP server मा चल्छ र browser ले पाउने page बनाउँछ।
+
+=== setup
+# Installing and Running PHP ~ PHP राख्ने र चलाउने
+@intro
+You need PHP on your computer. XAMPP or Laragon install PHP with a web server and MySQL.
+Computer मा PHP चाहिन्छ। XAMPP वा Laragon ले PHP सँगै web server र MySQL राखिदिन्छ।
+@why
+PHP files cannot be opened by double click; a server must run them.
+PHP file double click ले खुल्दैन; server ले चलाउनुपर्छ।
+@life
+A music CD needs a player. A .php file needs a PHP server.
+गीतको CD लाई player चाहिए जस्तै .php file लाई PHP server चाहिन्छ।
+@pics
+📥 :: install
+🔌 :: start the server ~ server सुरु
+🌐 :: localhost
+@visual flow
+Install PHP or XAMPP ~ PHP वा XAMPP राख्ने
+Write index.php ~ index.php लेख्ने
+Start the server ~ server चलाउने :: php -S localhost:8000
+Open the browser ~ browser खोल्ने :: http://localhost:8000
+@points
+php -v :: Shows the installed version. ~ राखिएको version देखाउँछ।
+php -S :: Starts a small built-in server for learning. ~ सिक्नका लागि सानो server।
+htdocs :: In XAMPP, put project folders here. ~ XAMPP मा project यहाँ राख्नुहोस्।
+localhost :: Your own computer's web address. ~ आफ्नै computer को ठेगाना।
+@code bash
+php -v
+mkdir my-site
+cd my-site
+echo '<?php echo "It works!";' > index.php
+php -S localhost:8000
+@lines
+1 :: Checks that PHP is installed. ~ PHP राखिएको जाँच्छ।
+2-3 :: Makes and enters a project folder. ~ Project folder बनाई भित्र जान्छ।
+4 :: Writes a one-line PHP file (macOS, Linux or Git Bash). ~ एक line को PHP file लेख्छ (macOS, Linux, Git Bash)।
+5 :: Serves the folder. Press Ctrl+C to stop. ~ Folder चलाउँछ। रोक्न Ctrl+C।
+@run
+Open http://localhost:8000 in the browser and you see "It works!".
+Browser मा http://localhost:8000 खोल्दा "It works!" देखिन्छ।
+@use
+Developers run sites locally first, then upload them to a hosting server.
+Developer ले पहिले आफ्नै computer मा चलाई त्यसपछि hosting मा upload गर्छन्।
+@mcq
+? Which command starts PHP's built-in server? ~ Built-in server सुरु गर्ने?
++ php -S localhost:8000
+- php -v
+- start index.php
+! -S means serve. ~ -S भनेको serve।
+? Why can't you double-click a .php file? ~ .php double click किन चल्दैन?
++ A server has to run the PHP first
+- The file is always broken
+- PHP only runs on phones
+! The browser cannot run PHP. ~ Browser ले PHP चलाउन सक्दैन।
+@qa
+? What is localhost? ~ localhost के हो?
+! The address of your own computer. ~ तपाईंकै computer को ठेगाना।
+@task
+? Which command shows the PHP version? ~ Version देखाउने command?
+! php -v
+@summary
+Install PHP, put files in a project folder and run a server, for example php -S.
+PHP राखी project folder मा file राख्नुहोस् र php -S जस्ता server चलाउनुहोस्।
+
+=== syntax
+# Syntax, echo and Comments ~ लेख्ने नियम, echo र comment
+@intro
+PHP code sits between <?php and ?>. Statements end with a semicolon, and comments explain code.
+PHP code <?php र ?> बीच हुन्छ। हरेक statement semicolon (;) मा टुङ्गिन्छ, comment ले code बुझाउँछ।
+@why
+One missing semicolon stops the whole page, so the rules matter.
+एउटा semicolon छुटे पूरा page रोकिन्छ, त्यसैले नियम महत्त्वपूर्ण छ।
+@life
+Sentences end with a full stop. In PHP they end with ;
+वाक्य पूर्णविराममा टुङ्गिए जस्तै PHP मा ; मा।
+@pics
+✍️ :: statements
+💬 :: comments
+🏷️ :: <?php tags
+@visual table
+Syntax | Use
+<?php ... ?> | PHP inside an HTML page
+<?= $x ?> | short way to echo a value
+// or # | comment on one line
+/* ... */ | comment on many lines
+@points
+semicolon :: Ends each statement. ~ हरेक statement को अन्त्य।
+case :: Variable names care about capital letters; function names do not. ~ Variable मा ठूलो-सानो अक्षर फरक पर्छ।
+closing tag :: Leave out ?> in files that contain only PHP. ~ PHP मात्र भएको file मा ?> नलेख्नुहोस्।
+print :: Similar to echo; echo is more common. ~ echo जस्तै; echo बढी प्रयोग हुन्छ।
+@code php
+<h2>Shop</h2>
+<?php
+// This is a comment
+echo "Open today";   # another comment
+/* A comment
+   on two lines */
+?>
+<p>Items: <?= 4 + 1 ?></p>
+@lines
+1 :: Plain HTML outside the tags is sent as it is. ~ Tag बाहिरको HTML जस्ताको तस्तै जान्छ।
+3-6 :: Three styles of comment; PHP ignores them. ~ तीन खालका comment; PHP ले बेवास्ता गर्छ।
+8 :: Prints the result of 4 + 1 inside HTML. ~ HTML भित्र 4 + 1 को नतिजा।
+@output
+<h2>Shop</h2>
+Open today<p>Items: 5</p>
+@run
+HTML passes through, PHP parts are replaced by their output.
+HTML सिधै जान्छ, PHP भाग आफ्नो output ले बदलिन्छ।
+@use
+Templates mix HTML with short <?= ?> tags to show data.
+Template ले data देखाउन HTML सँग छोटो <?= ?> tag मिसाउँछन्।
+@mcq
+? What ends a PHP statement? ~ PHP statement केमा टुङ्गिन्छ?
++ ;
+- :
+- .
+! The dot joins strings. ~ Dot string जोड्ने हो।
+? What is <?= $a ?> short for? ~ कुनको छोटो रूप?
++ <?php echo $a ?>
+- <?php if $a ?>
+- a comment
+! <?= echoes the value. ~ <?= ले value देखाउँछ।
+@qa
+? Why write comments? ~ Comment किन?
+! To explain why the code does something. ~ Code ले किन यसो गर्छ भनी बुझाउन।
+@task
+? Write a comment and print "Hello". ~ Comment लेखी "Hello" देखाउनुहोस्।
+<?php
+// greeting
+echo "Hello\n";
+@summary
+Use <?php tags, end statements with ; and comment with // or /* */.
+<?php tag, अन्त्यमा ; र comment मा // वा /* */।
+
+=== variables
+# Variables and Data Types ~ भेरिएबल र data type
+@intro
+A variable starts with $ and holds a value. PHP's main types are string, int, float, bool, array and null.
+Variable $ बाट सुरु हुन्छ र value राख्छ। मुख्य type: string, int, float, bool, array र null।
+@why
+Programs must remember names, prices and choices to work with them.
+Program लाई नाम, मूल्य र रोजाइ सम्झिनुपर्छ।
+@life
+A labelled jar: the label is the name, the contents are the value.
+Label भएको भाँडो: label नाम हो, भित्रको सामान value।
+@pics
+🫙 :: variable ~ भेरिएबल
+🔤 :: string
+🔢 :: int and float
+✅ :: bool: true or false
+@visual boxes
+$name :: "Hari"
+$age :: 20
+$price :: 99.5
+$paid :: true
+@points
+dynamic :: The type follows the value; you do not declare it. ~ Type value अनुसार आफैँ तय हुन्छ।
+var_dump :: Shows the type and value; great for debugging. ~ Type र value दुवै देखाउँछ।
+constants :: const TAX = 0.13; cannot change. ~ बदलिँदैन।
+names :: Letters, numbers and _; not starting with a number. ~ अंकबाट सुरु हुन मिल्दैन।
+@code php
+<?php
+$name = "Hari";
+$age = 20;
+$price = 99.5;
+$paid = true;
+const TAX = 0.13;
+
+echo "$name is $age years old\n";
+var_dump($price);
+var_dump($paid);
+echo gettype($name), "\n";
+echo TAX, "\n";
+@lines
+2-5 :: Four variables of four types. ~ चार type का चार variable।
+6 :: A constant has no $. ~ Constant मा $ हुँदैन।
+8 :: Variables inside double quotes are replaced by values. ~ Double quote भित्रको variable value ले बदलिन्छ।
+9-10 :: var_dump shows type and value. ~ type र value देखाउँछ।
+11 :: gettype returns the type name. ~ type को नाम दिन्छ।
+@output
+Hari is 20 years old
+float(99.5)
+bool(true)
+string
+0.13
+@run
+Each line prints information about the values.
+हरेक line ले value को जानकारी देखाउँछ।
+@use
+A cart keeps the price, quantity and "is paid" in variables.
+Cart ले मूल्य, संख्या र "तिरियो कि" variable मा राख्छ।
+@mcq
+? Which is a valid variable name? ~ सही variable नाम?
++ $total_price
+- $2total
+- total
+! Names start with $ and not a digit. ~ $ बाट सुरु, अंक होइन।
+? What does var_dump(5) show? ~ var_dump(5) ले?
++ int(5)
+- 5 only
+- string(5)
+! It includes the type. ~ Type सहित देखाउँछ।
+@qa
+? What is null? ~ null के हो?
+! A variable with no value. ~ कुनै value नभएको अवस्था।
+@task
+? Store a city name and print it in a sentence. ~ सहरको नाम राखी वाक्यमा देखाउनुहोस्।
+<?php
+$city = "Pokhara";
+echo "I live in $city\n";
+@summary
+Variables start with $; types follow values; var_dump inspects them.
+Variable $ बाट; type value अनुसार; var_dump ले जाँच्छ।
+
+=== strings
+# Strings ~ अक्षरको लहर (string)
+@intro
+A string is text. Double quotes read variables inside; single quotes keep text exactly.
+String भनेको text हो। Double quote ले भित्रका variable पढ्छ; single quote ले जस्ताको तस्तै राख्छ।
+@why
+Names, emails and messages are all strings that must be cut, joined and checked.
+नाम, email, सन्देश सबै string हुन् जसलाई काट्न, जोड्न, जाँच्न पर्छ।
+@life
+Editing a message: change capitals, remove spaces, replace a word.
+सन्देश सम्पादन: ठूलो अक्षर, खाली ठाउँ हटाउने, शब्द बदल्ने।
+@pics
+🔤 :: text
+✂️ :: cut ~ काट्ने
+🔍 :: search ~ खोज्ने
+@visual table
+Function | Result for "  php is fun  "
+trim | "php is fun"
+strlen (after trim) | 10
+strtoupper | "PHP IS FUN"
+str_replace fun with easy | "php is easy"
+@points
+. and .= :: Join strings; .= adds to the end. ~ String जोड्ने।
+mb_ functions :: mb_strlen counts characters in Nepali or Japanese correctly. ~ नेपाली, जापानी अक्षर सही गन्छ।
+str_contains :: True when a string has another inside. ~ भित्र छ कि भनी।
+sprintf :: Formats numbers into text. ~ अंकलाई ढाँचामा।
+@code php
+<?php
+$text = "  php is fun  ";
+$clean = trim($text);
+
+echo $clean, "\n";
+echo strlen($clean), "\n";
+echo ucfirst($clean), "\n";
+echo str_replace("fun", "easy", $clean), "\n";
+echo str_contains($clean, "php") ? "found" : "missing", "\n";
+echo substr($clean, 0, 3), "\n";
+echo mb_strlen("नमस्ते"), "\n";
+echo 'No $change here', "\n";
+echo sprintf("Total: %.2f", 12.5), "\n";
+@lines
+3 :: Removes spaces at both ends. ~ दुई छेउका खाली ठाउँ हटाउँछ।
+6-7 :: Length, and first letter in capital. ~ लम्बाइ र पहिलो अक्षर ठूलो।
+8-9 :: Replace a word and test for a word. ~ शब्द बदल्ने र खोज्ने।
+10 :: Three characters from position 0. ~ सुरुबाट तीन अक्षर।
+11 :: Counts Unicode characters, not bytes. ~ Byte होइन, अक्षर गन्छ।
+12 :: Single quotes print $change as written. ~ Single quote ले जस्ताको तस्तै।
+13 :: Two decimal places. ~ दशमलवपछि दुई अंक।
+@output
+php is fun
+10
+Php is fun
+php is easy
+found
+php
+6
+No $change here
+Total: 12.50
+@run
+Each function returns a new string; the original is not changed.
+हरेक function ले नयाँ string दिन्छ; मूल बदलिँदैन।
+@use
+Sign-up forms trim and lower-case emails before saving them.
+Sign-up form ले email राख्नुअघि trim र सानो अक्षर बनाउँछ।
+@mcq
+? Which counts Nepali characters correctly? ~ नेपाली अक्षर सही गन्ने?
++ mb_strlen
+- strlen
+- count
+! strlen counts bytes. ~ strlen ले byte गन्छ।
+? What does 'Hi $name' print? ~ के छापिन्छ?
++ Hi $name
+- Hi followed by the name
+- An error
+! Single quotes do not read variables. ~ Single quote ले variable पढ्दैन।
+@qa
+? What does trim do? ~ trim ले के गर्छ?
+! Removes spaces and new lines at the start and end. ~ सुरु र अन्त्यका खाली ठाउँ हटाउँछ।
+@task
+? Print a name in capital letters. ~ नाम ठूलो अक्षरमा देखाउनुहोस्।
+<?php
+echo strtoupper("hari"), "\n";
+@summary
+Join with . and use string functions such as trim, strlen and str_replace.
+. ले जोड्नुहोस्; trim, strlen, str_replace जस्ता function प्रयोग गर्नुहोस्।
+
+=== operators
+# Numbers and Operators ~ अंक र operator
+@intro
+Operators do work with values: calculate, compare and combine conditions.
+Operator ले value मा काम गर्छ: हिसाब, तुलना र शर्त जोड्ने।
+@why
+Totals, discounts and checks all need operators.
+जम्मा, छुट र जाँच सबैलाई operator चाहिन्छ।
+@life
+A shop bill: multiply price by quantity, take off the discount, compare with your money.
+पसलको bill: मूल्य गुणा संख्या, छुट घटाउने, आफ्नो पैसासँग तुलना।
+@pics
+➕ :: add ~ जोड
+✖️ :: multiply ~ गुणा
+⚖️ :: compare ~ तुलना
+@visual table
+Operator | Meaning | Example
+% | remainder | 7 % 3 is 1
+** | power | 2 ** 3 is 8
+== | equal value | "5" == 5 is true
+=== | equal value and type | "5" === 5 is false
+&& || ! | and, or, not | $a && $b
+?? | use if not null | $x ?? "none"
+@points
+=== :: Prefer strict comparison. ~ === प्रयोग गर्नु राम्रो।
+intdiv :: Whole-number division. ~ पूर्णांक भाग।
+++ += :: Shortcuts for adding. ~ जोड्ने छोटो रूप।
+<=> :: Returns -1, 0 or 1; useful for sorting. ~ sort गर्न उपयोगी।
+@code php
+<?php
+$price = 250;
+$qty = 3;
+$total = $price * $qty;
+echo $total, "\n";
+echo 7 % 3, " ", 2 ** 3, " ", intdiv(7, 2), "\n";
+echo round(10 / 3, 2), "\n";
+var_dump("5" == 5);
+var_dump("5" === 5);
+$total += 50;
+echo $total, "\n";
+echo $nickname ?? "no nickname", "\n";
+@lines
+4 :: Multiplication. ~ गुणा।
+6 :: Remainder, power and whole division. ~ बाँकी, घात र पूर्णांक भाग।
+7 :: Rounds to two decimals. ~ दुई दशमलवमा गोल।
+8-9 :: Loose and strict equality differ. ~ ढिलो र कडा तुलना फरक।
+10 :: Adds 50 to the same variable. ~ त्यसैमा 50 थप्छ।
+12 :: $nickname does not exist, so the right side is used. ~ variable नभएकाले दायाँको प्रयोग हुन्छ।
+@output
+750
+1 8 3
+3.33
+bool(true)
+bool(false)
+800
+no nickname
+@run
+The results of each calculation and comparison are printed in order.
+हरेक हिसाब र तुलनाको नतिजा क्रमले छापिन्छ।
+@use
+Checkout code computes tax and discounts with these operators.
+Checkout code ले यिनैबाट कर र छुट निकाल्छ।
+@mcq
+? What is 10 % 4? ~ 10 % 4?
++ 2
+- 2.5
+- 6
+! % gives the remainder. ~ % ले बाँकी दिन्छ।
+? Which also checks the type? ~ Type पनि जाँच्ने?
++ ===
+- ==
+- =
+! = assigns a value. ~ = ले value राख्छ।
+@qa
+? What does ?? do? ~ ?? ले के गर्छ?
+! Uses the right value when the left is null or missing. ~ बायाँ null वा नभए दायाँको लिन्छ।
+@task
+? Print the average of 60, 70 and 80. ~ तीन अंकको औसत देखाउनुहोस्।
+<?php
+echo (60 + 70 + 80) / 3, "\n";
+@summary
+Arithmetic, comparison and logic operators; prefer === and ?? for safety.
+हिसाब, तुलना, logic operator; सुरक्षाका लागि === र ?? प्रयोग गर्नुहोस्।

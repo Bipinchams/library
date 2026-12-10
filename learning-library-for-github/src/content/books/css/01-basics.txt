@@ -1,0 +1,437 @@
+%part Basics and selectors ~ आधार र selector
+
+=== what-is-css
+# What is CSS ~ CSS के हो
+@intro
+CSS (Cascading Style Sheets) is the language that decides how a web page looks: colours, fonts, spacing and layout.
+CSS (Cascading Style Sheets) ले web page कस्तो देखिने भन्ने तय गर्छ: रङ, font, ठाउँ र layout।
+@why
+HTML only gives structure. Without CSS every page would be plain black text in one long column.
+HTML ले संरचना मात्र दिन्छ। CSS नभए हरेक page कालो अक्षरको एउटै लामो लहर हुन्थ्यो।
+@life
+HTML is the walls and rooms of a house. CSS is the paint, the furniture and where they are placed.
+HTML घरको पर्खाल र कोठा हो। CSS रङ, सामान र त्यो कहाँ राख्ने भन्ने हो।
+@pics
+🧱 :: HTML: structure ~ HTML: संरचना
+🎨 :: CSS: look ~ CSS: रूप
+⚙️ :: JavaScript: behaviour ~ JavaScript: व्यवहार
+@visual chain
+HTML ~ संरचना :: <p>
+CSS rule ~ सजावट :: color: teal
+Styled page ~ सजिएको page
+@points
+rule :: A selector plus a block of declarations. ~ Selector र declaration को block।
+selector :: Chooses which elements to style. ~ कुन element सजाउने भनेर रोज्छ।
+declaration :: property: value; such as color: red; ~ property: value; जस्तै color: red;
+stylesheet :: A list of rules. ~ Rule हरूको सूची।
+@code html
+<style>
+  h1 {
+    color: #0f766e;
+    font-size: 28px;
+  }
+  p { color: #475569; }
+</style>
+<h1>Namaste CSS</h1>
+<p>This paragraph and heading are styled.</p>
+@lines
+2 :: The selector h1 means every h1 element. ~ h1 selector भनेको सबै h1 element।
+3-4 :: Two declarations: the colour and the size of the text. ~ दुई declaration: अक्षरको रङ र आकार।
+6 :: A whole rule can sit on one line. ~ पूरा rule एकै line मा पनि लेख्न सकिन्छ।
+@run
+The browser reads the rules, finds the matching elements and paints them: a teal heading and a grey paragraph.
+Browser ले rule पढ्छ, मिल्ने element खोज्छ र रङ लगाउँछ: हरियो-निलो heading र खैरो paragraph।
+@use
+Every website you visit uses CSS to look different from the others.
+तपाईंले हेर्ने हरेक website ले अरूभन्दा फरक देखिन CSS प्रयोग गर्छ।
+@mcq
+? What does CSS control? ~ CSS ले के नियन्त्रण गर्छ?
++ The look and layout of a page
+- The data in a database
+- The speed of the internet
+! CSS is about presentation. ~ CSS देखावटसँग सम्बन्धित छ।
+? In h1 { color: red; } what is h1? ~ h1 { color: red; } मा h1 के हो?
++ The selector
+- The value
+- The property
+! The selector chooses the elements. ~ Selector ले element रोज्छ।
+@qa
+? What are the two parts of a declaration? ~ Declaration का दुई भाग के हुन्?
+! A property and a value, written as property: value; ~ Property र value, property: value; को रूपमा।
+@task
+? Make all h2 headings purple. ~ सबै h2 लाई बैजनी बनाउनुहोस्।
+<style>
+  h2 { color: purple; }
+</style>
+<h2>My heading</h2>
+@summary
+CSS styles HTML using rules made of selectors and declarations.
+CSS ले selector र declaration भएका rule बाट HTML सजाउँछ।
+
+=== add-css
+# Three Ways to Add CSS ~ CSS थप्ने तीन तरिका
+@intro
+CSS can be written inside a tag (inline), in a style element (internal) or in a separate .css file (external).
+CSS tag भित्रै (inline), style element मा (internal) वा छुट्टै .css file (external) मा लेख्न सकिन्छ।
+@why
+Where you write CSS decides how easy it is to reuse and change it.
+CSS कहाँ लेखियो भन्नेले दोहोर्‍याएर प्रयोग गर्न र बदल्न कति सजिलो हुन्छ भन्ने तय गर्छ।
+@life
+A note on one cup is inline. A kitchen rule on the wall is internal. A rule book shared by every shop is external.
+एउटा कपमा टाँसेको कागज inline हो। भान्साको पर्खालको नियम internal हो। सबै पसलले पढ्ने किताब external हो।
+@pics
+🏷️ :: inline: one element ~ inline: एउटा element
+📄 :: internal: one page ~ internal: एउटा page
+📚 :: external: many pages ~ external: धेरै page
+@visual table
+> Which to use ~ कुन प्रयोग गर्ने
+Way | Where it is written | Best for
+Inline | style="" attribute | a quick one-off or values set by JavaScript
+Internal | style element | a single page or a demo
+External | .css file with link | real websites
+@points
+link :: <link rel="stylesheet" href="style.css"> joins an external file. ~ External file जोड्छ।
+head :: Put link and style inside head. ~ link र style लाई head भित्र राख्नुहोस्।
+@import :: Loads CSS from another CSS file; link is usually faster. ~ अर्को CSS file बाट ल्याउँछ; link प्रायः छिटो हुन्छ।
+reuse :: One external file can style a hundred pages. ~ एउटा file ले सयौँ page सजाउन सक्छ।
+@code html
+<!-- External (in a real project):
+     <link rel="stylesheet" href="style.css"> -->
+<style>
+  p { color: navy; }
+</style>
+
+<p>Styled by the internal rule.</p>
+<p style="color: crimson;">Styled inline.</p>
+@lines
+1-2 :: How an external file is linked. It is a comment here because the demo has only one file. ~ External file यसरी जोडिन्छ। Demo मा एउटै file भएकाले comment मा राखिएको छ।
+3-5 :: An internal rule for every paragraph. ~ सबै paragraph का लागि internal rule।
+8 :: The inline style wins over the internal rule. ~ Inline style ले internal rule लाई जित्छ।
+@run
+The first paragraph is navy. The second is crimson, because inline styles are stronger.
+पहिलो paragraph गाढा निलो हुन्छ। Inline style बलियो भएकाले दोस्रो रातो हुन्छ।
+@use
+Real sites keep CSS in external files so the browser can save (cache) them.
+वास्तविक site ले CSS external file मा राख्छन् ताकि browser ले सुरक्षित (cache) गर्न सकोस्।
+@mcq
+? Which is best for a website with 20 pages? ~ 20 page को website का लागि कुन उत्तम?
++ An external stylesheet
+- Inline styles on every tag
+- A style element copied 20 times
+! One file styles all pages. ~ एउटै file ले सबै page सजाउँछ।
+? Where does the link element go? ~ link element कहाँ राखिन्छ?
++ In head
+- At the end of a paragraph
+- Inside the CSS file
+! head holds information about the page. ~ head मा page सम्बन्धी जानकारी हुन्छ।
+@qa
+? Why avoid many inline styles? ~ धेरै inline style किन नगर्ने?
+! They are repeated everywhere and hard to change. ~ सबै ठाउँमा दोहोरिन्छन् र बदल्न गाह्रो हुन्छ।
+@task
+? Make one paragraph green using an inline style. ~ Inline style ले एउटा paragraph हरियो बनाउनुहोस्।
+<p style="color: green;">I am green.</p>
+@summary
+Inline, internal and external are the three places; use external files for real projects.
+तीन ठाउँ inline, internal र external हुन्; वास्तविक project मा external प्रयोग गर्नुहोस्।
+
+=== selectors
+# Basic Selectors ~ आधारभूत selector
+@intro
+A selector says which elements a rule is for: by tag name, by class, by id, or all of them.
+Selector ले rule कुन element का लागि हो भन्छ: tag नाम, class, id वा सबै।
+@why
+Without good selectors you cannot style one button without changing all buttons.
+राम्रो selector नभए सबै button नबदली एउटा button मात्र सजाउन सकिँदैन।
+@life
+A teacher can call "everyone", "all students in red" (class) or one roll number (id).
+शिक्षकले "सबैजना", "रातो लुगाका विद्यार्थी" (class) वा एउटा roll number (id) बोलाउन सक्छन्।
+@pics
+👥 :: element: all of one kind ~ element: एकै खालका सबै
+👕 :: class: a group ~ class: समूह
+🆔 :: id: only one ~ id: एउटै मात्र
+@visual table
+Selector | Example | Chooses
+element | p | every p
+class | .note | every element with class="note"
+id | #logo | the element with id="logo"
+universal | * | everything
+group | h1, h2 | both h1 and h2
+element.class | p.note | p elements with that class
+@points
+. (dot) :: Starts a class selector. ~ Class selector को सुरुमा आउँछ।
+# (hash) :: Starts an id selector. ~ Id selector को सुरुमा आउँछ।
+, (comma) :: Gives several selectors the same rule. ~ धेरै selector लाई एउटै rule दिन्छ।
+classes first :: Prefer classes; ids are hard to override. ~ Class रोज्नुहोस्; id लाई override गर्न गाह्रो हुन्छ।
+@code html
+<style>
+  h1, h2 { font-family: Georgia, serif; }
+  .note { background: #fef3c7; padding: 6px; }
+  #title { color: #b45309; }
+  p.note { font-weight: bold; }
+</style>
+<h1 id="title">Selectors</h1>
+<h2>Classes can repeat</h2>
+<p class="note">A bold note.</p>
+<div class="note">A note that is not a paragraph.</div>
+@lines
+2 :: One rule shared by two kinds of heading. ~ दुई खालका heading लाई एउटै rule।
+3 :: Every element with class note gets a yellow background. ~ note class भएका सबैले पहेँलो background पाउँछन्।
+4 :: Only the element with id title. ~ title id भएको element मात्र।
+5 :: Only paragraphs that also have the class. ~ class भएका paragraph मात्र।
+@run
+Both notes are yellow, but only the paragraph note is bold. The main heading is brown.
+दुवै note पहेँला हुन्छन्, तर paragraph note मात्र bold हुन्छ। मुख्य heading खैरो-सुन्तला हुन्छ।
+@use
+A shop uses a .price class so every price looks the same.
+पसलले सबै मूल्य उस्तै देखाउन .price class प्रयोग गर्छ।
+@mcq
+? Which selects class="card"? ~ class="card" रोज्ने कुन?
++ .card
+- #card
+- card
+! A dot means class. ~ Dot भनेको class।
+? How many elements may share one id? ~ एउटा id कति element मा हुन सक्छ?
++ Only one
+- Any number
+- Exactly two
+! An id must be unique in the page. ~ Id page मा अद्वितीय हुनुपर्छ।
+@qa
+? What does h1, p mean? ~ h1, p को अर्थ?
+! The same rule applies to h1 elements and to p elements. ~ एउटै rule h1 र p दुवैमा लाग्छ।
+@task
+? Make elements with class warning red. ~ warning class भएकालाई रातो बनाउनुहोस्।
+<style>
+  .warning { color: red; }
+</style>
+<p class="warning">Battery low</p>
+@summary
+Use element, class, id and group selectors; classes are the everyday choice.
+element, class, id र group selector प्रयोग हुन्छन्; दैनिक काममा class उत्तम।
+
+=== combinators
+# Combinators and Attribute Selectors ~ Combinator र attribute selector
+@intro
+Combinators choose elements by their place: inside, directly inside, next to or after another. Attribute selectors choose by attributes.
+Combinator ले ठाउँका आधारमा रोज्छ: भित्र, सिधै भित्र, छेउमा वा पछि। Attribute selector ले attribute हेरेर रोज्छ।
+@why
+You can style elements precisely without adding a class to every one.
+हरेकमा class नथपी ठ्याक्कै चाहेको element सजाउन सकिन्छ।
+@life
+"Chairs in the library", "the child sitting beside the teacher" — you describe things by where they are.
+"पुस्तकालयका कुर्सी", "शिक्षकको छेउमा बस्ने बच्चा" — हामी ठाउँ भनेर चिनाउँछौँ।
+@pics
+🌳 :: parent and child ~ parent र child
+👫 :: siblings ~ sibling
+🔍 :: attribute ~ attribute
+@visual tree
+div.box ~ parent
+  p ~ child
+  section ~ child
+    p ~ grandchild
+@points
+A B :: B anywhere inside A. ~ A भित्र जहाँसुकैको B।
+A > B :: B directly inside A. ~ A को सिधा भित्रको B।
+A + B :: B right after A. ~ A को ठीक पछिको B।
+h2~p :: Every p after an h2 that has the same parent. ~ h2 पछिका एउटै parent का सबै p।
+[type="email"] :: Elements with that attribute value. ~ त्यो attribute value भएका element।
+@code html
+<style>
+  .box p { color: #1d4ed8; }
+  .box > p { font-weight: bold; }
+  h3 + p { background: #dcfce7; }
+  a[href^="https"] { color: green; }
+  input[type="email"] { border: 2px solid orange; }
+</style>
+<div class="box">
+  <p>Direct child: blue and bold.</p>
+  <section><p>Deeper: blue only.</p></section>
+</div>
+<h3>Title</h3>
+<p>I come right after the heading.</p>
+<a href="https://example.com">Secure link</a><br>
+<input type="email" placeholder="email">
+@lines
+2 :: Any paragraph inside .box. ~ .box भित्रका जुनसुकै paragraph।
+3 :: Only direct children. ~ सिधा child मात्र।
+4 :: The paragraph that immediately follows an h3. ~ h3 पछि तुरुन्त आउने paragraph।
+5 :: ^= means the value starts with. ~ ^= भनेको value यसबाट सुरु हुन्छ।
+@run
+The two box paragraphs differ in boldness, the one after the heading is green behind, and the email box has an orange border.
+box का दुई paragraph मा bold को फरक देखिन्छ, heading पछिको हरियो पृष्ठभूमिको हुन्छ र email box को सुन्तला border हुन्छ।
+@use
+Sites mark outside links or required fields with attribute selectors.
+Site हरूले बाहिरी link वा अनिवार्य field attribute selector ले चिनाउँछन्।
+@mcq
+? What does ul > li choose? ~ ul > li ले के रोज्छ?
++ li elements that are direct children of a ul
+- every li on the page
+- the first li only
+! > means direct child. ~ > भनेको सिधा child।
+? Which chooses inputs of type password? ~ password input रोज्ने कुन?
++ input[type="password"]
+- input.password
+- input > password
+! Square brackets test attributes. ~ Square bracket ले attribute जाँच्छ।
+@qa
+? How do A B and A > B differ? ~ A B र A > B को फरक?
+! A B matches at any depth; A > B only one level down. ~ A B ले जति भित्र भए पनि; A > B ले एक तह मात्र।
+@task
+? Make paragraphs directly inside an article grey. ~ article को सिधा भित्रका paragraph खैरो बनाउनुहोस्।
+<style>
+  article > p { color: gray; }
+</style>
+<article><p>News text</p></article>
+@summary
+Space, >, + and ~ pick by position; [ ] picks by attribute.
+Space, >, + र ~ ले ठाउँ अनुसार; [ ] ले attribute अनुसार रोज्छन्।
+
+=== pseudo
+# Pseudo-classes and Pseudo-elements ~ Pseudo-class र pseudo-element
+@intro
+A pseudo-class styles an element in a certain state, such as :hover. A pseudo-element styles a part of it, such as ::first-letter.
+Pseudo-class ले कुनै अवस्थाको element सजाउँछ, जस्तै :hover। Pseudo-element ले त्यसको एक भाग सजाउँछ, जस्तै ::first-letter।
+@why
+Pages feel alive and clear when links, buttons and rows react to the user.
+Link, button र row ले user अनुसार प्रतिक्रिया दिँदा page जीवन्त र स्पष्ट हुन्छ।
+@life
+A door light turns on when someone comes near. :hover is that light.
+कोही नजिक आउँदा बल्ने ढोकाको बत्ती जस्तै :hover हो।
+@pics
+🖱️ :: :hover: mouse over ~ :hover: माउस माथि
+🎯 :: :focus: selected by keyboard ~ :focus: keyboard ले रोजेको
+✨ :: ::before and ::after ~ ::before र ::after
+@visual table
+Selector | When or what
+:hover | the pointer is over it
+:focus-visible | focused with the keyboard
+:first-child / :last-child | first or last among siblings
+:nth-child(even) | 2nd, 4th, 6th ...
+:checked / :disabled | form states
+::before / ::after | adds decoration around content
+::first-letter / ::placeholder | one part of an element
+@points
+one colon :: Pseudo-classes use : ~ Pseudo-class मा एउटा colon।
+two colons :: Pseudo-elements use :: ~ Pseudo-element मा दुई colon।
+content :: ::before and ::after appear only when content is set. ~ content नराखे ::before र ::after देखिँदैनन्।
+:not() :: Excludes matches, as in li:not(.done). ~ मिल्नेलाई छुटाउँछ।
+@code html
+<style>
+  li:nth-child(odd) { background: #e0f2fe; }
+  li:last-child { font-style: italic; }
+  button:hover { background: #7c3aed; color: white; }
+  button:focus-visible { outline: 3px solid orange; }
+  h3::after { content: " ★"; color: goldenrod; }
+  p::first-letter { font-size: 2em; }
+</style>
+<h3>Menu</h3>
+<ul><li>Tea</li><li>Coffee</li><li>Milk</li></ul>
+<p>Choose one drink.</p>
+<button>Order</button>
+@lines
+2 :: Rows 1 and 3 get a blue background. ~ १ र ३ नम्बर row निलो हुन्छन्।
+4-5 :: Styles for mouse users and for keyboard users. ~ Mouse र keyboard दुवै user का लागि।
+6 :: Adds a star after the heading without changing the HTML. ~ HTML नबदली heading पछि तारा थप्छ।
+7 :: Makes the first letter large. ~ पहिलो अक्षर ठूलो बनाउँछ।
+@run
+You see striped list rows, a star after the heading and a big C. The button turns purple on hover.
+धर्के list, heading पछि तारा र ठूलो C देखिन्छ। माउस लैजाँदा button बैजनी हुन्छ।
+@use
+Tables use :nth-child to stripe rows so they are easier to read.
+Table ले पढ्न सजिलो होस् भनेर :nth-child ले धर्के row बनाउँछन्।
+@mcq
+? Which is a pseudo-element? ~ Pseudo-element कुन हो?
++ ::before
+- :hover
+- :checked
+! Pseudo-elements create or pick a part. ~ Pseudo-element ले भाग बनाउँछ वा रोज्छ।
+? What must ::after have to show up? ~ ::after देखिन के चाहिन्छ?
++ The content property
+- A class name
+- An id
+! Without content nothing is generated. ~ content नभए केही बन्दैन।
+@qa
+? Why style :focus-visible? ~ :focus-visible किन सजाउने?
+! So keyboard users can see where they are. ~ Keyboard प्रयोग गर्नेले आफू कहाँ छु भनी देख्न।
+@task
+? Make links underline only on hover. ~ Link लाई hover मा मात्र underline गर्नुहोस्।
+<style>
+  a { text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+</style>
+<a href="#">Read more</a>
+@summary
+:state picks a condition; ::part picks or creates a piece of an element.
+:state ले अवस्था; ::part ले element को टुक्रा रोज्छ वा बनाउँछ।
+
+=== cascade
+# Cascade, Specificity and Inheritance ~ Cascade, specificity र inheritance
+@intro
+When rules disagree, the cascade decides: importance, then specificity, then order. Some properties are also inherited from the parent.
+Rule बाझिँदा cascade ले निर्णय गर्छ: महत्त्व, त्यसपछि specificity, अनि क्रम। केही property parent बाट पनि आउँछन्।
+@why
+Most "my CSS is not working" problems are another rule winning.
+"मेरो CSS चलेन" भन्ने धेरै समस्या अर्कै rule ले जितेर हुन्छ।
+@life
+A rule for your class beats a rule for the whole school, and a note to you by name beats both.
+पूरा विद्यालयको नियमभन्दा कक्षाको नियम, र त्योभन्दा तपाईंकै नाममा आएको सूचना बलियो हुन्छ।
+@pics
+⚖️ :: who wins ~ कसले जित्छ
+🥇 :: more specific ~ बढी विशिष्ट
+👨‍👩‍👧 :: inherit from parent ~ parent बाट पाउने
+@visual flow
+!important ~ सबैभन्दा बलियो (कम प्रयोग गर्नुहोस्)
+Inline style ~ style attribute :: 1,0,0,0
+Id selector ~ id :: 0,1,0,0
+Class, attribute, pseudo-class ~ class आदि :: 0,0,1,0
+Element, pseudo-element ~ element :: 0,0,0,1
+@points
+specificity :: Counted as ids, then classes, then elements. ~ पहिले id, अनि class, अनि element गनिन्छ।
+order :: Equal specificity: the later rule wins. ~ बराबर भए पछिको rule जित्छ।
+inheritance :: color and font pass to children; border and margin do not. ~ color र font child ले पाउँछ; border, margin पाउँदैन।
+inherit :: A value that copies the parent. ~ Parent को value लिने।
+@code html
+<style>
+  body { color: #334155; font-family: sans-serif; }
+  p { color: green; }
+  .intro { color: blue; }
+  #main { color: purple; }
+  .intro { text-decoration: underline; }
+</style>
+<p>Green: only the element rule.</p>
+<p class="intro">Blue: class beats element.</p>
+<p class="intro" id="main">Purple: id beats class.</p>
+<div>Grey: inherited from body.</div>
+@lines
+2 :: Text colour set on body is inherited. ~ body मा राखेको रङ भित्र सर्छ।
+3-5 :: Three rules of rising strength. ~ क्रमशः बलिया तीन rule।
+6 :: A second rule for the same class adds to the first. ~ उही class को दोस्रो rule पनि जोडिन्छ।
+@run
+The paragraphs are green, blue and purple. The last two are underlined, and the div stays grey.
+Paragraph हरू हरियो, निलो र बैजनी हुन्छन्। पछिल्ला दुईमा underline हुन्छ र div खैरो रहन्छ।
+@use
+Teams keep specificity low (mostly classes) so that styles are easy to override.
+Team हरू override गर्न सजिलो होस् भनेर specificity कम (प्रायः class) राख्छन्।
+@mcq
+? Which wins? ~ कसले जित्छ?
++ #menu
+- .menu
+- nav
+! An id is more specific than a class or element. ~ Id class र element भन्दा बढी विशिष्ट हुन्छ।
+? Two rules have equal specificity. Which wins? ~ बराबर specificity भए?
++ The one written later
+- The one written first
+- Neither
+! Order decides ties. ~ बराबरीमा क्रमले निर्णय गर्छ।
+@qa
+? Why use !important rarely? ~ !important कम किन?
+! It is very hard to override later and hides the real problem. ~ पछि override गर्न गाह्रो हुन्छ र असली समस्या लुक्छ।
+@task
+? A rule .btn { color: black; } must be beaten for one button with class danger. ~ danger button मा रङ बदल्नुहोस्।
+<style>
+  .btn { color: black; }
+  .btn.danger { color: red; }
+</style>
+<button class="btn danger">Delete</button>
+@summary
+Specificity and order decide conflicts; some properties are inherited.
+विवादमा specificity र क्रमले निर्णय गर्छ; केही property inherit हुन्छन्।

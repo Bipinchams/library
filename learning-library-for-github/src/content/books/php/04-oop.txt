@@ -1,0 +1,450 @@
+%part Object-oriented PHP and errors ~ OOP र error
+
+=== classes
+# Classes and Objects ~ क्लास र object
+@intro
+A class is a plan that describes data (properties) and actions (methods). An object is made from it.
+Class भनेको data (property) र काम (method) को योजना हो। Object त्यसैबाट बन्छ।
+@why
+Related data and logic stay together and are easy to reuse.
+सम्बन्धित data र logic सँगै रहन्छ र फेरि प्रयोग हुन्छ।
+@life
+A house plan is the class; each built house is an object.
+घरको नक्सा class; बनेको हरेक घर object।
+@pics
+📐 :: class: the plan ~ class: नक्सा
+🏠 :: object: a real one ~ object: साँचो घर
+🔒 :: private data ~ निजी data
+@visual tree
+class Student
+  properties ~ name, marks
+  methods ~ pass()
+@points
+new :: Creates an object. ~ object बनाउँछ।
+$this :: The current object. ~ अहिलेको object।
+__construct :: Runs when the object is created. ~ बन्ने बेला चल्छ।
+private :: Reachable only inside the class. ~ class भित्र मात्र।
+@code php
+<?php
+class Account
+{
+    private float $balance = 0;
+
+    public function __construct(public string $owner) {}
+
+    public function deposit(float $amount): void
+    {
+        if ($amount > 0) {
+            $this->balance += $amount;
+        }
+    }
+
+    public function balance(): float
+    {
+        return $this->balance;
+    }
+}
+
+$account = new Account("Sita");
+$account->deposit(500);
+$account->deposit(-100);
+echo $account->owner, ": ", $account->balance(), "\n";
+@lines
+4 :: A private property with a starting value. ~ निजी property र सुरुको value।
+6 :: The constructor creates and fills the public owner. ~ Constructor ले owner बनाई भर्छ।
+8-13 :: A method that refuses negative amounts. ~ ऋणात्मक रकम नमान्ने method।
+21-24 :: Makes an object and calls its methods. ~ Object बनाई method बोलाउँछ।
+@output
+Sita: 500
+@run
+The negative deposit is ignored, so the balance stays 500.
+ऋणात्मक रकम बेवास्ता हुने भएकाले 500 रहन्छ।
+@use
+Frameworks model users, products and orders as classes.
+Framework ले user, product, order class मा राख्छन्।
+@mcq
+? What does -> do? ~ -> ले के गर्छ?
++ Accesses a property or method of an object
+- Defines an array key
+- Compares values
+! => is for arrays. ~ => array का लागि।
+? Why make balance private? ~ balance private किन?
++ So only the class can change it safely
+- To make it faster
+- To print it automatically
+! This is encapsulation. ~ यो encapsulation हो।
+@qa
+? Class vs object? ~ Class र object को फरक?
+! A class is the plan; an object is one thing made from it. ~ Class योजना; object त्यसबाट बनेको एउटा।
+@task
+? Make a class Dog with a bark method. ~ bark method भएको Dog class।
+<?php
+class Dog
+{
+    public function bark(): string { return "Woof"; }
+}
+echo (new Dog())->bark(), "\n";
+@summary
+Classes group properties and methods; new makes objects; private protects data.
+Class ले property र method जोड्छ; new ले object; private ले data जोगाउँछ।
+
+=== inheritance
+# Inheritance and Static Members ~ Inheritance र static
+@intro
+A child class can extend a parent and reuse or change its behaviour. Static members belong to the class itself.
+Child class ले parent लाई extend गरी उसको काम प्रयोग वा बदल्न सक्छ। Static सदस्य class कै हुन्।
+@why
+Shared code is written once in the parent.
+साझा code parent मा एकपटक लेखिन्छ।
+@life
+A child has the family name and adds their own skills.
+बच्चाले परिवारको थर पाउँछ र आफ्नै सीप थप्छ।
+@pics
+👨‍👧 :: parent and child ~ parent र child
+➕ :: add new things ~ नयाँ थप्ने
+🔢 :: static counter ~ static गन्ती
+@visual tree
+Animal ~ parent
+  Dog ~ child
+  Cat ~ child
+@points
+extends :: Makes a child class. ~ child class बनाउँछ।
+parent:: :: Calls the parent's version. ~ parent को रूप बोलाउँछ।
+protected :: Visible to the class and its children. ~ class र child लाई।
+static :: Used as Class::name, without an object. ~ object बिना Class::name।
+@code php
+<?php
+class Animal
+{
+    public static int $count = 0;
+
+    public function __construct(protected string $name)
+    {
+        self::$count++;
+    }
+
+    public function speak(): string
+    {
+        return "$this->name makes a sound";
+    }
+}
+
+class Dog extends Animal
+{
+    public function speak(): string
+    {
+        return parent::speak() . ": Woof";
+    }
+}
+
+$pets = [new Dog("Kali"), new Animal("Bird")];
+foreach ($pets as $pet) {
+    echo $pet->speak(), "\n";
+}
+echo Animal::$count, "\n";
+@lines
+4 :: One counter shared by all objects. ~ सबै object को साझा गन्ती।
+17 :: Dog gets everything Animal has. ~ Dog ले Animal का सबै पाउँछ।
+19-22 :: Overrides speak and still uses the parent text. ~ speak बदल्छ तर parent को text पनि लिन्छ।
+29 :: Reads the static counter from the class. ~ static गन्ती class बाट पढ्छ।
+@output
+Kali makes a sound: Woof
+Bird makes a sound
+2
+@run
+Each object answers speak in its own way, which is called polymorphism.
+हरेक object ले speak आफ्नै तरिकाले गर्छ, यसलाई polymorphism भनिन्छ।
+@use
+A payment system has one base class and a child for each payment method.
+Payment प्रणालीमा एउटा base class र हरेक तरिकाका लागि child हुन्छ।
+@mcq
+? Which keyword creates a child class? ~ Child class बनाउने?
++ extends
+- implements
+- includes
+! implements is for interfaces. ~ implements interface का लागि।
+? How do you read a static property? ~ Static property कसरी?
++ Animal::$count
+- $animal->count only
+- Animal.count
+! :: is the scope operator. ~ :: scope operator हो।
+@qa
+? What is overriding? ~ Override के हो?
+! A child giving its own version of a parent method. ~ Child ले parent को method को आफ्नै रूप दिनु।
+@task
+? Extend Animal with a Cat that says Meow. ~ Meow भन्ने Cat बनाउनुहोस्।
+<?php
+class Animal { public function speak(): string { return "..."; } }
+class Cat extends Animal { public function speak(): string { return "Meow"; } }
+echo (new Cat())->speak(), "\n";
+@summary
+extends reuses a class; override methods; static belongs to the class.
+extends ले class फेरि प्रयोग; method override; static class को हुन्छ।
+
+=== interfaces
+# Interfaces, Abstract Classes and Traits ~ Interface, abstract class र trait
+@intro
+An interface lists methods a class must have. An abstract class gives a half-built base. A trait shares code between classes.
+Interface ले class मा हुनैपर्ने method भन्छ। Abstract class अधुरो आधार हो। Trait ले class बीच code बाँड्छ।
+@why
+Different classes can be used the same way if they keep the same promise.
+एउटै वाचा पूरा गर्ने फरक class एउटै तरिकाले प्रयोग हुन्छन्।
+@life
+Any plug that fits the socket works, whatever device it belongs to.
+Socket मा मिल्ने जुनसुकै plug ले काम गर्छ।
+@pics
+🔌 :: interface: the socket ~ interface: socket
+🧱 :: abstract: a base ~ abstract: आधार
+🧩 :: trait: shared piece ~ trait: साझा टुक्रा
+@visual table
+Feature | Can have code | How many per class
+interface | no | many
+abstract class | yes | one parent
+trait | yes | many
+@points
+implements :: A class agrees to an interface. ~ class ले interface मान्छ।
+abstract :: Cannot be created with new. ~ new ले बनाउन मिल्दैन।
+use :: Inside a class, adds a trait. ~ class भित्र trait थप्छ।
+type :: A function can require an interface. ~ function ले interface माग्न सक्छ।
+@code php
+<?php
+interface Payable { public function pay(int $amount): string; }
+
+trait Logs { public function log(string $m): string { return "[log] $m"; } }
+
+class Cash implements Payable
+{
+    use Logs;
+    public function pay(int $amount): string { return "Cash $amount"; }
+}
+
+class Card implements Payable
+{
+    public function pay(int $amount): string { return "Card $amount"; }
+}
+
+function checkout(Payable $method): void
+{
+    echo $method->pay(100), "\n";
+}
+
+checkout(new Cash());
+checkout(new Card());
+echo (new Cash())->log("done"), "\n";
+@lines
+2 :: The promise: a pay method. ~ वाचा: pay method।
+4 :: A trait with a ready method. ~ तयार method भएको trait।
+6-10 :: Cash keeps the promise and uses the trait. ~ Cash ले वाचा पूरा गरी trait लिन्छ।
+17-20 :: Accepts any Payable. ~ जुनसुकै Payable लिन्छ।
+@output
+Cash 100
+Card 100
+[log] done
+@run
+The same function works with both classes.
+एउटै function दुवै class सँग चल्छ।
+@use
+Shops add new payment types without changing the checkout code.
+Checkout code नबदली नयाँ payment तरिका थपिन्छ।
+@mcq
+? Can you create an object of an interface? ~ Interface को object बन्छ?
++ No
+- Yes
+- Only with static
+! It has no body to run. ~ चलाउने code हुँदैन।
+? Which adds ready code to several unrelated classes? ~ धेरै class मा तयार code थप्ने?
++ trait
+- interface
+- constant
+! Traits are copied into classes. ~ Trait class भित्र मिसिन्छ।
+@qa
+? Interface vs abstract class? ~ Interface र abstract को फरक?
+! An interface only promises methods; an abstract class can also hold code and properties. ~ Interface ले वाचा मात्र; abstract मा code, property पनि।
+@task
+? Write an interface Shape with area(). ~ area() भएको Shape interface।
+<?php
+interface Shape { public function area(): float; }
+class Square implements Shape
+{
+    public function area(): float { return 25; }
+}
+echo (new Square())->area(), "\n";
+@summary
+Interfaces promise methods, abstract classes give a base, traits share code.
+Interface ले वाचा, abstract ले आधार, trait ले साझा code दिन्छ।
+
+=== errors
+# Errors and Exceptions ~ Error र exception
+@intro
+An exception is an object that reports a problem. try runs risky code and catch handles the problem.
+Exception समस्या बताउने object हो। try ले जोखिमको code चलाउँछ, catch ले समस्या सम्हाल्छ।
+@why
+A missing file or a lost database should not show a broken page.
+File नहुँदा वा database बन्द हुँदा बिग्रेको page देखिनु हुँदैन।
+@life
+If the lift stops, an alarm calls for help instead of everyone staying stuck.
+Lift अड्किए alarm ले मद्दत बोलाउँछ।
+@pics
+🎯 :: try
+🥅 :: catch
+🧯 :: handle safely ~ सुरक्षित सम्हाल्ने
+@visual flow
+try ~ चलाउने
+throw ~ समस्या फ्याँक्ने
+catch ~ समात्ने
+finally ~ सधैँ चल्ने
+@points
+throw :: Raises an exception. ~ exception उठाउँछ।
+getMessage() :: The text of the problem. ~ समस्याको text।
+own classes :: Extend Exception to name your errors. ~ आफ्नै error class।
+display_errors :: Turn off on a live site; log errors instead. ~ Live site मा बन्द गरी log गर्नुहोस्।
+@code php
+<?php
+class LowBalance extends Exception {}
+
+function withdraw(int $balance, int $amount): int
+{
+    if ($amount > $balance) {
+        throw new LowBalance("Not enough money");
+    }
+    return $balance - $amount;
+}
+
+try {
+    echo withdraw(100, 30), "\n";
+    echo withdraw(100, 300), "\n";
+} catch (LowBalance $e) {
+    echo "Error: ", $e->getMessage(), "\n";
+} finally {
+    echo "Done\n";
+}
+
+try {
+    echo intdiv(1, 0);
+} catch (DivisionByZeroError $e) {
+    echo "Cannot divide by zero\n";
+}
+@lines
+2 :: A custom exception type. ~ आफ्नै exception।
+6-8 :: Throws when the rule is broken. ~ नियम तोडिए throw।
+12-19 :: The first call works; the second jumps to catch; finally always runs. ~ पहिलो चल्छ; दोस्रो catch मा जान्छ; finally सधैँ चल्छ।
+21-25 :: PHP's own errors can be caught too. ~ PHP कै error पनि समात्न सकिन्छ।
+@output
+70
+Error: Not enough money
+Done
+Cannot divide by zero
+@run
+The program continues after each handled problem.
+हरेक समस्या सम्हालेपछि program चलिरहन्छ।
+@use
+Payment code catches network errors and asks the user to retry.
+Payment code ले network error समाती फेरि प्रयास गर्न भन्छ।
+@mcq
+? Which block always runs? ~ सधैँ चल्ने block?
++ finally
+- catch
+- throw
+! It runs with or without an error. ~ Error भए पनि नभए पनि।
+? Why not show full errors to visitors? ~ पूरा error किन नदेखाउने?
++ They can reveal secrets about the server
+- They are too short
+- Browsers cannot show them
+! Log them privately. ~ गोप्य रूपमा log गर्नुहोस्।
+@qa
+? What does getMessage return? ~ getMessage ले?
+! The message given when the exception was created. ~ Exception बनाउँदा दिइएको सन्देश।
+@task
+? Throw an exception for a negative age and catch it. ~ ऋणात्मक उमेरमा exception।
+<?php
+try {
+    throw new Exception("Age cannot be negative");
+} catch (Exception $e) {
+    echo $e->getMessage(), "\n";
+}
+@summary
+throw reports problems; try, catch and finally handle them.
+throw ले समस्या बताउँछ; try, catch, finally ले सम्हाल्छन्।
+
+=== namespaces
+# Namespaces and Autoloading ~ Namespace र autoload
+@intro
+A namespace groups classes under a name so two classes can have the same short name. Autoloading loads class files when needed.
+Namespace ले class लाई नामको समूहमा राख्छ, जसले उही नामका दुई class सम्भव हुन्छ। Autoload ले चाहिँदा file load गर्छ।
+@why
+Large projects and libraries would otherwise clash over names such as User.
+नत्र ठूला project र library मा User जस्ता नाम ठोक्किन्थे।
+@life
+Two students named Ram are told apart by their class: 10A Ram and 10B Ram.
+दुई Ram लाई कक्षाले छुट्याउँछ: 10A को Ram र 10B को Ram।
+@pics
+🗂️ :: namespace: folder of names ~ नामको folder
+👥 :: same name ~ उही नाम
+🚚 :: autoload: fetch when needed ~ चाहिँदा ल्याउने
+@visual tree
+App
+  Admin
+    User
+  Shop
+    User
+@points
+namespace :: Declared at the top of a file. ~ File को सुरुमा।
+use :: Imports a class name. ~ class को नाम ल्याउँछ।
+spl_autoload_register :: Runs your function when a class is missing. ~ class नभेटे तपाईंको function चल्छ।
+PSR-4 :: A standard that maps namespaces to folders. ~ namespace लाई folder सँग मिलाउने मानक।
+@code php
+<?php
+namespace App\Admin {
+    class User { public function role(): string { return "admin"; } }
+}
+
+namespace App\Shop {
+    class User { public function role(): string { return "customer"; } }
+}
+
+namespace {
+    use App\Admin\User as Admin;
+    use App\Shop\User as Customer;
+
+    echo (new Admin())->role(), "\n";
+    echo (new Customer())->role(), "\n";
+    echo Admin::class, "\n";
+}
+@lines
+2-8 :: Two classes named User in two namespaces. In real projects each is in its own file. ~ दुई namespace मा User; वास्तविक project मा अलग file।
+11-12 :: Short aliases for both. ~ दुवैका छोटा नाम।
+14-16 :: Uses them and shows the full name. ~ प्रयोग गरी पूरा नाम देखाउँछ।
+@output
+admin
+customer
+App\Admin\User
+@run
+Both classes work side by side without a clash.
+दुवै class नठोक्किई चल्छन्।
+@use
+Every Composer package has its own namespace.
+हरेक Composer package को आफ्नै namespace हुन्छ।
+@mcq
+? Why use namespaces? ~ Namespace किन?
++ To avoid class name clashes
+- To make pages load faster
+- To style pages
+! They are like folders for names. ~ नामका folder जस्तै।
+? What does use App\Shop\User do? ~ यसले के गर्छ?
++ Lets you write the short name User
+- Creates a new user
+- Includes a CSS file
+! It imports the name. ~ नाम ल्याउँछ।
+@qa
+? What is autoloading? ~ Autoload के हो?
+! Loading a class file automatically the first time it is used. ~ पहिलो पटक प्रयोग हुँदा file आफैँ load हुनु।
+@task
+? Declare a namespace App\Tools with a function hi. ~ App\Tools मा hi function।
+<?php
+namespace App\Tools;
+
+function hi(): string { return "hi"; }
+echo hi(), "\n";
+@summary
+Namespaces organise names; autoloading removes long lists of require.
+Namespace ले नाम मिलाउँछ; autoload ले धेरै require हटाउँछ।

@@ -1,0 +1,615 @@
+%part PHP on the web ~ Web मा PHP
+
+=== get-data
+# Reading Data from the URL ~ URL बाट data पढ्ने
+@intro
+Values after ? in an address, such as ?name=Sita, arrive in the $_GET array.
+ठेगानामा ? पछिका value, जस्तै ?name=Sita, $_GET array मा आउँछन्।
+@why
+Search pages, filters and page numbers are passed this way.
+Search, filter र page नम्बर यसरी पठाइन्छ।
+@life
+Telling a shopkeeper your wish at the counter: "tea, small size".
+पसलेलाई counter मै "चिया, सानो" भन्नु।
+@pics
+🔗 :: URL
+📨 :: sent values ~ पठाइएका value
+🔍 :: search
+@visual chain
+URL ~ ठेगाना :: ?name=Sita&page=2
+$_GET ~ array :: name, page
+Page shows result ~ नतिजा
+@points
+superglobal :: $_GET is available everywhere. ~ जहाँसुकै उपलब्ध।
+?? :: Gives a default when the value is missing. ~ नभए default।
+visible :: GET values show in the address, so never send passwords. ~ ठेगानामा देखिने भएकाले password नपठाउनुहोस्।
+escape :: Use htmlspecialchars before printing user input. ~ देखाउनुअघि htmlspecialchars।
+@code php
+<?php
+// Open as: page.php?name=Sita&page=2
+$name = $_GET["name"] ?? "Guest";
+$page = (int) ($_GET["page"] ?? 1);
+
+echo "Hello, ", htmlspecialchars($name), "\n";
+echo "You are on page $page\n";
+@lines
+3 :: Reads name or uses Guest. ~ name पढ्छ, नभए Guest।
+4 :: Turns the text into a whole number. ~ text लाई पूर्णांक बनाउँछ।
+6 :: Escapes the text so it cannot add HTML. ~ HTML थप्न नमिल्ने बनाउँछ।
+@output
+Hello, Guest
+You are on page 1
+@run
+Without values in the address the defaults are used. With ?name=Sita&page=2 the page greets Sita on page 2.
+ठेगानामा value नभए default; ?name=Sita&page=2 भए Sita र page 2।
+@use
+A search box sends ?q=shoes to the results page.
+Search box ले ?q=shoes नतिजा page मा पठाउँछ।
+@mcq
+? Where do URL values arrive? ~ URL का value कहाँ?
++ $_GET
+- $_POST
+- $_FILES
+! $_POST holds form body data. ~ $_POST मा form body को data।
+? Why cast page to int? ~ page लाई int किन?
++ To make sure it is a number
+- To hide it
+- To make the URL shorter
+! Never trust input. ~ Input मा भरोसा नगर्नुहोस्।
+@qa
+? Why not send passwords with GET? ~ GET ले password किन नपठाउने?
+! They appear in the address bar and logs. ~ Address bar र log मा देखिन्छ।
+@task
+? Read a q value with an empty default. ~ q पढ्नुहोस्, default खाली।
+<?php
+$q = $_GET["q"] ?? "";
+echo "Search: ", htmlspecialchars($q), "\n";
+@summary
+$_GET holds URL values; give defaults, check types and escape output.
+$_GET मा URL का value; default, type जाँच र escape गर्नुहोस्।
+
+=== post-forms
+# Handling Forms with POST ~ POST form सम्हाल्ने
+@intro
+A form with method="post" sends data in the request body, which PHP reads from $_POST.
+method="post" भएको form ले data request भित्र पठाउँछ, PHP ले $_POST बाट पढ्छ।
+@why
+Sign-up, login and contact forms send private or large data.
+Sign-up, login र contact form ले निजी वा ठूलो data पठाउँछन्।
+@life
+Putting a letter in an envelope instead of writing it on a postcard.
+Postcard मा होइन, खाममा चिट्ठी हाल्नु।
+@pics
+📝 :: form
+✉️ :: POST: inside the envelope ~ खाम भित्र
+✅ :: reply ~ जवाफ
+@visual flow
+User fills the form ~ user ले भर्छ
+Browser sends POST ~ POST पठाउँछ
+PHP checks and answers ~ PHP जाँची जवाफ दिन्छ
+@points
+name :: Only inputs with a name are sent. ~ name भएका input मात्र जान्छन्।
+REQUEST_METHOD :: Tells whether the form was submitted. ~ Form पठाइयो कि भन्छ।
+redirect :: After saving, redirect so refresh does not send twice. ~ राखेपछि redirect गर्नुहोस्।
+HTTPS :: Needed to keep form data private. ~ Data गोप्य राख्न HTTPS।
+@code php
+<form method="post">
+  <input name="username" placeholder="Name">
+  <button>Send</button>
+</form>
+<?php
+if (($_SERVER["REQUEST_METHOD"] ?? "GET") === "POST") {
+    $user = trim($_POST["username"] ?? "");
+    echo "Thank you, ", htmlspecialchars($user);
+} else {
+    echo "Please fill the form.";
+}
+@lines
+1-4 :: The form posts to the same page. ~ Form उही page मा पठाउँछ।
+6 :: Runs the first part only after sending. ~ पठाएपछि मात्र पहिलो भाग।
+7-8 :: Cleans the value and prints it safely. ~ सफा गरी सुरक्षित देखाउँछ।
+@output
+<form method="post">
+  <input name="username" placeholder="Name">
+  <button>Send</button>
+</form>
+Please fill the form.
+@run
+First visit shows the message under the form. After Send, the page thanks you by name.
+पहिलो पटक सन्देश देखिन्छ। Send पछि नाम सहित धन्यवाद।
+@use
+Contact pages save or email what visitors post.
+Contact page ले आएको सन्देश राख्छ वा email गर्छ।
+@mcq
+? Which array holds posted fields? ~ Post भएका field कहाँ?
++ $_POST
+- $_GET
+- $_COOKIE
+! The method decides the array. ~ Method अनुसार array।
+? Which attribute must an input have to be sent? ~ पठाइन input मा के चाहिन्छ?
++ name
+- class
+- placeholder
+! name becomes the array key. ~ name नै key बन्छ।
+@qa
+? When use POST instead of GET? ~ POST कहिले?
+! When data changes something, is private or is large. ~ Data ले केही बदल्छ, निजी वा ठूलो छ भने।
+@task
+? Read an email field from a POST form. ~ POST बाट email पढ्नुहोस्।
+<?php
+$email = trim($_POST["email"] ?? "");
+echo htmlspecialchars($email);
+@summary
+Use method post, check REQUEST_METHOD and read $_POST.
+method post, REQUEST_METHOD जाँच र $_POST।
+
+=== validation
+# Validating and Cleaning Input ~ Input जाँच्ने र सफा गर्ने
+@intro
+Validation checks that data is correct; escaping makes it safe to show.
+Validation ले data सही छ कि जाँच्छ; escape ले देखाउन सुरक्षित बनाउँछ।
+@why
+Users make mistakes and attackers send bad data on purpose.
+User ले गल्ती गर्छन् र आक्रमणकारीले जानीजानी खराब data पठाउँछन्।
+@life
+A guard checks tickets before letting people into the hall.
+Hall मा पस्नुअघि guard ले ticket जाँच्छ।
+@pics
+🛂 :: check ~ जाँच
+🧽 :: clean ~ सफा
+⚠️ :: show errors ~ error देखाउने
+@visual flow
+Receive ~ पाउने
+Trim ~ सफा
+Validate ~ जाँच्ने :: filter_var
+Show errors or save ~ error वा save
+@points
+filter_var :: Checks emails, URLs and numbers. ~ email, URL, अंक जाँच्छ।
+server side :: Browser checks can be skipped; always check in PHP. ~ Browser को जाँच छलिन सक्छ; PHP मा जाँच्नुहोस्।
+errors array :: Collect all messages and show them together. ~ सबै error जम्मा गर्नुहोस्।
+empty() :: True for "", 0, "0", null and [] — be careful. ~ "0" लाई पनि खाली मान्छ।
+@code php
+<?php
+function check(array $data): array
+{
+    $errors = [];
+    if (trim($data["name"] ?? "") === "") {
+        $errors[] = "Name is required";
+    }
+    if (!filter_var($data["email"] ?? "", FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Email is not valid";
+    }
+    $age = filter_var($data["age"] ?? "", FILTER_VALIDATE_INT, ["options" => ["min_range" => 5]]);
+    if ($age === false) {
+        $errors[] = "Age must be a number, 5 or more";
+    }
+    return $errors;
+}
+
+$bad = ["name" => " ", "email" => "sita@", "age" => "two"];
+print_r(check($bad));
+
+$good = ["name" => "Sita", "email" => "sita@example.com", "age" => "20"];
+echo count(check($good)), " errors\n";
+@lines
+5-7 :: A required field. ~ अनिवार्य field।
+8-10 :: Built-in email check. ~ Email को तयार जाँच।
+11-14 :: A whole number with a minimum. ~ न्यूनतम सहितको पूर्णांक।
+18-19 :: Three wrong values give three messages. ~ तीन गलत value ले तीन सन्देश।
+@output
+Array
+(
+    [0] => Name is required
+    [1] => Email is not valid
+    [2] => Age must be a number, 5 or more
+)
+0 errors
+@run
+The bad data produces three errors and the good data none.
+खराब data ले तीन error, राम्रोले शून्य।
+@use
+Registration forms list every problem so users can fix them at once.
+दर्ता form ले एकै पटकमा सच्याउन सबै समस्या देखाउँछ।
+@mcq
+? Why validate on the server? ~ Server मा किन जाँच्ने?
++ Browser checks can be bypassed
+- Browsers cannot check anything
+- It makes CSS faster
+! The server is the only trusted place. ~ Server मात्र भरपर्दो ठाउँ।
+? Which validates an email? ~ Email जाँच्ने?
++ filter_var with FILTER_VALIDATE_EMAIL
+- htmlspecialchars
+- strlen
+! htmlspecialchars is for output. ~ htmlspecialchars output का लागि।
+@qa
+? Validation vs escaping? ~ Validation र escape को फरक?
+! Validation rejects wrong input; escaping protects the output. ~ Validation ले गलत input रोक्छ; escape ले output जोगाउँछ।
+@task
+? Check that a password has at least 8 characters. ~ Password कम्तीमा 8 अक्षर।
+<?php
+$password = "abc";
+echo strlen($password) >= 8 ? "OK" : "Too short", "\n";
+@summary
+Validate every field on the server, collect errors and escape output.
+हरेक field server मा जाँच्नुहोस्, error जम्मा गर्नुहोस्, output escape गर्नुहोस्।
+
+=== sessions
+# Sessions ~ सेसन (session)
+@intro
+A session remembers data about one visitor across pages, stored on the server.
+Session ले एक आगन्तुकको data धेरै page सम्म server मा सम्झन्छ।
+@why
+The web forgets each request, so login and carts need sessions.
+Web ले हरेक request बिर्सन्छ, त्यसैले login र cart मा session चाहिन्छ।
+@life
+A cloakroom gives you a token number; your bag stays with them.
+सामान राख्ने ठाउँले token दिन्छ; झोला उनीहरूसँग रहन्छ।
+@pics
+🎫 :: session id: token ~ session id: token
+🗄️ :: data on server ~ server मा data
+🛒 :: cart
+@visual chain
+session_start ~ सुरु
+$_SESSION ~ data राख्ने
+Cookie holds the id ~ cookie मा id :: PHPSESSID
+@points
+session_start() :: Call it before any output. ~ कुनै output अघि बोलाउनुहोस्।
+$_SESSION :: An array that survives page changes. ~ Page बदल्दा पनि रहन्छ।
+session_destroy() :: Ends the session at logout. ~ Logout मा अन्त्य।
+session_regenerate_id() :: Call after login for safety. ~ Login पछि सुरक्षाका लागि।
+@code php
+<?php
+session_start();
+
+$_SESSION["visits"] = ($_SESSION["visits"] ?? 0) + 1;
+$_SESSION["user"] = "Hari";
+
+echo "Hello ", $_SESSION["user"], "\n";
+echo "Visits: ", $_SESSION["visits"], "\n";
+
+unset($_SESSION["user"]);
+echo isset($_SESSION["user"]) ? "logged in" : "logged out", "\n";
+session_destroy();
+@lines
+2 :: Starts or resumes the session. ~ Session सुरु वा जारी।
+4 :: Counts visits. ~ पटक गन्छ।
+5-8 :: Stores and reads values. ~ value राख्ने र पढ्ने।
+10-12 :: Removes the user and ends the session. ~ user हटाई session अन्त्य।
+@output
+Hello Hari
+Visits: 1
+logged out
+@run
+The first visit shows 1. In a browser, reloading without session_destroy would count up.
+पहिलो पटक 1। Browser मा session_destroy नगरे reload गर्दा अंक बढ्छ।
+@use
+Online shops keep the cart in the session until you pay.
+Online पसलले पैसा नतिरुन्जेल cart session मा राख्छ।
+@mcq
+? Where is session data stored? ~ Session data कहाँ?
++ On the server
+- Only in the URL
+- In the CSS file
+! The browser holds only the id. ~ Browser सँग id मात्र।
+? What must come first? ~ पहिले के?
++ session_start()
+- session_destroy()
+- echo
+! It sends a cookie header. ~ यसले cookie header पठाउँछ।
+@qa
+? Why regenerate the id after login? ~ Login पछि id किन बदल्ने?
+! It stops an attacker from using an id set earlier. ~ पहिले तोकिएको id आक्रमणकारीले प्रयोग गर्न नपाओस्।
+@task
+? Store a favourite colour in the session and print it. ~ मनपर्ने रङ session मा राख्नुहोस्।
+<?php
+session_start();
+$_SESSION["color"] = "blue";
+echo $_SESSION["color"], "\n";
+@summary
+session_start, use $_SESSION, destroy at logout.
+session_start, $_SESSION प्रयोग, logout मा destroy।
+
+=== cookies
+# Cookies ~ कुकी (cookie)
+@intro
+A cookie is a small value the browser stores and sends back with each request.
+Cookie browser ले राख्ने सानो value हो जुन हरेक request सँग फर्कन्छ।
+@why
+It remembers choices such as language or theme for days.
+भाषा वा theme जस्ता रोजाइ धेरै दिन सम्झन्छ।
+@life
+A stamp card from a coffee shop that you carry with you.
+आफैँसँग बोक्ने coffee पसलको stamp card।
+@pics
+🍪 :: cookie
+🌓 :: theme choice ~ theme को रोजाइ
+⏳ :: expiry ~ म्याद
+@visual table
+Option | Purpose
+expires | when it is deleted
+path | which pages receive it
+httponly | JavaScript cannot read it
+secure | only sent over HTTPS
+samesite | limits cross-site sending
+@points
+setcookie() :: Must be called before output. ~ Output अघि बोलाउनुहोस्।
+$_COOKIE :: Holds cookies sent by the browser. ~ Browser ले पठाएका cookie।
+next request :: A new cookie is readable from the next page load. ~ अर्को page load देखि पढिन्छ।
+delete :: Set the expiry in the past. ~ म्याद विगतमा राख्नुहोस्।
+@code php
+<?php
+setcookie("theme", "dark", [
+    "expires"  => time() + 60 * 60 * 24 * 30,
+    "path"     => "/",
+    "httponly" => true,
+    "samesite" => "Lax",
+]);
+
+$theme = $_COOKIE["theme"] ?? "light";
+echo "Theme: $theme\n";
+@lines
+2-7 :: A cookie that lasts 30 days with safety options. ~ सुरक्षा विकल्पसहित 30 दिनको cookie।
+9-10 :: Reads the cookie, or light if none yet. ~ cookie पढ्छ, नभए light।
+@output
+Theme: light
+@run
+On the first visit it shows light; after a reload the browser sends the cookie and it shows dark.
+पहिलो पटक light; reload पछि browser ले cookie पठाउँदा dark।
+@use
+Sites remember "dark mode" and chosen language with cookies.
+Site ले dark mode र भाषा cookie मा सम्झन्छन्।
+@mcq
+? Where is a cookie stored? ~ Cookie कहाँ रहन्छ?
++ In the visitor's browser
+- Only on the server
+- In the database always
+! Sessions keep data on the server. ~ Session ले server मा राख्छ।
+? Should a password go in a cookie? ~ Password cookie मा?
++ No
+- Yes, in plain text
+- Yes, if the site is small
+! Users can read and change cookies. ~ User ले cookie पढ्न-बदल्न सक्छ।
+@qa
+? What does httponly do? ~ httponly ले?
+! Stops JavaScript from reading the cookie. ~ JavaScript लाई पढ्न दिँदैन।
+@task
+? Delete the theme cookie. ~ theme cookie मेटाउनुहोस्।
+<?php
+setcookie("theme", "", time() - 3600, "/");
+@summary
+setcookie stores small values in the browser; never put secrets there.
+setcookie ले browser मा साना value राख्छ; गोप्य कुरा नराख्नुहोस्।
+
+=== files
+# Reading and Writing Files ~ File पढ्ने र लेख्ने
+@intro
+PHP can create, read, append to and delete files on the server.
+PHP ले server मा file बनाउन, पढ्न, थप्न र मेटाउन सक्छ।
+@why
+Logs, exports and simple storage use files.
+Log, export र साधारण भण्डारणमा file प्रयोग हुन्छ।
+@life
+A diary: write a new page, read it later, add lines.
+Diary: नयाँ पाना लेख्ने, पछि पढ्ने, line थप्ने।
+@pics
+📄 :: file
+✏️ :: write ~ लेख्ने
+📖 :: read ~ पढ्ने
+@visual flow
+Write ~ लेख्ने :: file_put_contents
+Append ~ थप्ने :: FILE_APPEND
+Read ~ पढ्ने :: file_get_contents
+Delete ~ मेटाउने :: unlink
+@points
+file() :: Reads lines into an array. ~ line हरू array मा।
+file_exists() :: Check before reading. ~ पढ्नुअघि जाँच।
+fopen/fgets :: Reads large files line by line. ~ ठूलो file line-line पढ्न।
+paths :: Never build a path directly from user input. ~ User input बाट सिधै path नबनाउनुहोस्।
+@code php
+<?php
+$path = __DIR__ . "/notes.txt";
+
+file_put_contents($path, "First line\n");
+file_put_contents($path, "Second line\n", FILE_APPEND);
+
+echo file_get_contents($path);
+
+$lines = file($path, FILE_IGNORE_NEW_LINES);
+echo count($lines), " lines\n";
+
+unlink($path);
+echo file_exists($path) ? "still there" : "deleted", "\n";
+@lines
+4-5 :: Creates the file, then adds a line. ~ file बनाई line थप्छ।
+7 :: Reads the whole file. ~ पूरा file पढ्छ।
+9-10 :: Counts its lines. ~ line गन्छ।
+12-13 :: Removes it and checks. ~ मेटाई जाँच्छ।
+@output
+First line
+Second line
+2 lines
+deleted
+@run
+A file is created, read, counted and removed.
+File बन्छ, पढिन्छ, गनिन्छ र मेटिन्छ।
+@use
+Servers write error logs into files.
+Server ले error log file मा लेख्छ।
+@mcq
+? Which flag adds to the end? ~ अन्त्यमा थप्ने flag?
++ FILE_APPEND
+- FILE_ADD
+- FILE_END
+! Without it the file is replaced. ~ नभए file बदलिन्छ।
+? Which deletes a file? ~ File मेटाउने?
++ unlink
+- delete
+- remove
+! PHP calls it unlink. ~ PHP मा unlink।
+@qa
+? Why not use user input in file paths? ~ User input path मा किन नराख्ने?
+! Someone could read or overwrite other files with ../. ~ ../ बाट अरू file पढ्न वा बिगार्न सकिन्छ।
+@task
+? Save your name in me.txt and print it back. ~ me.txt मा नाम राखी पढ्नुहोस्।
+<?php
+file_put_contents(__DIR__ . "/me.txt", "Sita\n");
+echo file_get_contents(__DIR__ . "/me.txt");
+unlink(__DIR__ . "/me.txt");
+@summary
+file_put_contents, file_get_contents, file and unlink handle most file work.
+file_put_contents, file_get_contents, file, unlink ले धेरै काम हुन्छ।
+
+=== uploads
+# File Uploads ~ फाइल अपलोड
+@intro
+A form with enctype="multipart/form-data" can send files, which appear in $_FILES.
+enctype="multipart/form-data" भएको form ले file पठाउँछ, जुन $_FILES मा आउँछ।
+@why
+Profile photos and assignment submissions need uploads.
+Profile photo र assignment बुझाउन upload चाहिन्छ।
+@life
+Handing a document at a counter: the clerk checks its type and size first.
+Counter मा कागज बुझाउँदा पहिले प्रकार र आकार हेरिन्छ।
+@pics
+📤 :: upload
+🖼️ :: photo
+🛂 :: check type and size ~ प्रकार र आकार जाँच
+@visual flow
+Choose a file ~ file रोज्ने
+Arrives in $_FILES ~ $_FILES मा आउँछ
+Check size and type ~ आकार र प्रकार जाँच्ने
+Move to a safe folder ~ सुरक्षित folder मा सार्ने :: move_uploaded_file
+@points
+enctype :: Required, or no file is sent. ~ नभए file जाँदैन।
+new name :: Create your own name; do not trust the original. ~ आफ्नै नाम राख्नुहोस्।
+finfo :: Detects the real type from the contents. ~ भित्री content बाट प्रकार चिन्छ।
+limits :: upload_max_filesize in php.ini limits size. ~ php.ini ले आकार सीमित गर्छ।
+@code php
+<?php
+function checkUpload(?array $file): string
+{
+    if (!$file || $file["error"] !== UPLOAD_ERR_OK) {
+        return "No file chosen";
+    }
+    if ($file["size"] > 2 * 1024 * 1024) {
+        return "File is too big";
+    }
+    $ext = strtolower(pathinfo($file["name"], PATHINFO_EXTENSION));
+    if (!in_array($ext, ["jpg", "png"], true)) {
+        return "Only jpg or png";
+    }
+    return "OK: save as " . "photo_1." . $ext;
+}
+
+echo checkUpload($_FILES["photo"] ?? null), "\n";
+echo checkUpload(["name" => "me.PNG", "size" => 1000, "error" => 0]), "\n";
+echo checkUpload(["name" => "virus.exe", "size" => 10, "error" => 0]), "\n";
+@lines
+4-6 :: No file or an upload error. ~ file नभएको वा error।
+7-9 :: Rejects files over 2 MB. ~ 2 MB भन्दा ठूलो अस्वीकार।
+10-13 :: Allows only two extensions. ~ दुई extension मात्र।
+18-19 :: Test data shaped like $_FILES. ~ $_FILES जस्तो परीक्षण data।
+@output
+No file chosen
+OK: save as photo_1.png
+Only jpg or png
+@run
+A real upload would then call move_uploaded_file($file["tmp_name"], $target).
+वास्तविक upload मा त्यसपछि move_uploaded_file($file["tmp_name"], $target) चलाइन्छ।
+@use
+Job sites check that a resume is a PDF and not too large.
+Job site ले resume PDF हो र धेरै ठूलो छैन भनी जाँच्छन्।
+@mcq
+? Which array holds uploaded files? ~ Upload भएको file कहाँ?
++ $_FILES
+- $_POST
+- $_SERVER
+! Text fields go to $_POST. ~ Text field $_POST मा।
+? Why check the type? ~ प्रकार किन जाँच्ने?
++ A user could upload a harmful script
+- To make the page colourful
+- PHP cannot store images
+! Uploaded scripts can be dangerous. ~ Upload गरिएको script खतरनाक हुन सक्छ।
+@qa
+? Which function moves the uploaded file safely? ~ सुरक्षित सार्ने function?
+! move_uploaded_file(). ~ move_uploaded_file()।
+@task
+? Write the opening form tag for an upload. ~ Upload form को सुरुको tag लेख्नुहोस्।
+! <form method="post" enctype="multipart/form-data">
+@summary
+Set enctype, check error, size and type, rename and move the file.
+enctype राखी error, आकार, प्रकार जाँची नाम बदलेर सार्नुहोस्।
+
+=== json-api
+# JSON and APIs ~ JSON र API
+@intro
+JSON is a text format for data. PHP converts arrays to JSON and back, which is how APIs talk.
+JSON data को text ढाँचा हो। PHP ले array लाई JSON र JSON लाई array बनाउँछ; API यसरी बोल्छन्।
+@why
+JavaScript apps and mobile apps get their data from PHP as JSON.
+JavaScript र mobile app ले PHP बाट data JSON मा पाउँछन्।
+@life
+A form with labelled boxes that both offices understand.
+दुवै कार्यालयले बुझ्ने label भएको form।
+@pics
+📦 :: data
+🔁 :: encode / decode
+📱 :: app
+@visual chain
+PHP array ~ array
+json_encode ~ JSON बनाउने
+App reads JSON ~ app पढ्छ
+@points
+json_encode :: Array to JSON text. ~ Array बाट JSON।
+json_decode :: JSON to array when the second argument is true. ~ दोस्रो argument true भए array।
+header :: Send Content-Type: application/json in an API. ~ API मा यो header।
+status :: http_response_code(404) tells that something is missing. ~ नभेटिए 404।
+@code php
+<?php
+$product = ["id" => 1, "name" => "Tea", "tags" => ["hot", "milk"]];
+
+header("Content-Type: application/json");
+$json = json_encode($product);
+echo $json, "\n";
+
+$data = json_decode($json, true);
+echo $data["name"], " ", $data["tags"][0], "\n";
+
+$bad = json_decode("{oops", true);
+echo json_last_error() === JSON_ERROR_NONE ? "valid" : "invalid JSON", "\n";
+@lines
+4 :: Tells the client the reply is JSON. ~ जवाफ JSON हो भनी बताउँछ।
+5-6 :: Turns the array into text. ~ array लाई text।
+8-9 :: Turns it back and reads values. ~ फेरि array बनाई पढ्छ।
+11-12 :: Always check for broken input. ~ बिग्रेको input जाँच्नुहोस्।
+@output
+{"id":1,"name":"Tea","tags":["hot","milk"]}
+Tea hot
+invalid JSON
+@run
+The array becomes JSON, is read back, and the broken text is detected.
+Array JSON बन्छ, फेरि पढिन्छ, बिग्रेको text चिनिन्छ।
+@use
+A weather app asks a server and receives JSON.
+Weather app ले server लाई सोधी JSON पाउँछ।
+@mcq
+? Which turns an array into JSON? ~ Array लाई JSON?
++ json_encode
+- json_decode
+- serialize_html
+! decode is the reverse. ~ decode उल्टो हो।
+? What does true do in json_decode? ~ true ले?
++ Gives associative arrays
+- Skips errors
+- Encrypts the data
+! Otherwise you get objects. ~ नत्र object पाइन्छ।
+@qa
+? What is an API? ~ API के हो?
+! A way for programs to ask another program for data or actions. ~ एउटा program ले अर्कोसँग data वा काम माग्ने तरिका।
+@task
+? Print an array with name and age as JSON. ~ name, age को array JSON मा।
+<?php
+echo json_encode(["name" => "Ram", "age" => 22]), "\n";
+@summary
+json_encode and json_decode move data between PHP and apps.
+json_encode, json_decode ले PHP र app बीच data सार्छन्।

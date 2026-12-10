@@ -1,0 +1,219 @@
+%part Modern HTML ~ आधुनिक HTML
+
+=== graphics
+# SVG and Canvas ~ SVG र Canvas
+@intro
+SVG draws shapes as elements that stay sharp at any size. Canvas is a blank board that JavaScript paints on.
+SVG ले आकारलाई element का रूपमा कोर्छ, ठूलो गर्दा पनि धारिलो रहन्छ। Canvas खाली पाटी हो जसमा JavaScript ले कोर्छ।
+@why
+Icons, charts and games need drawing.
+Icon, chart र game मा चित्र कोर्नुपर्छ।
+@life
+SVG is like paper cut-outs you can move one by one. Canvas is like a painted wall.
+SVG काटिएका कागजका टुक्रा जस्तै, एक-एक सार्न सकिन्छ। Canvas रङ लगाइएको भित्ता जस्तै।
+@pics
+✂️ :: SVG: separate shapes ~ SVG: छुट्टाछुट्टै आकार
+🖌️ :: Canvas: painted pixels ~ Canvas: pixel मा रङ
+📊 :: Charts and icons ~ Chart र icon
+@visual table
+> SVG or canvas? ~ कुन रोज्ने?
+Question | SVG | Canvas
+Drawn as | elements | pixels
+Zoom | stays sharp | can blur
+Best for | icons, charts | games, photo effects
+Click a shape | easy | needs your own maths
+@points
+viewBox :: The coordinate system, so SVG can scale. ~ Scale हुने निर्देशांक प्रणाली।
+Basic shapes :: rect, circle, line, path and text. ~ आधारभूत आकार।
+getContext("2d") :: Gives canvas its drawing tools. ~ Canvas का कोर्ने औजार दिन्छ।
+Accessibility :: Give graphics a text alternative. ~ चित्रको text विकल्प दिनुहोस्।
+@code html
+<svg viewBox="0 0 100 60" width="200" role="img" aria-label="A house">
+  <rect x="25" y="28" width="50" height="30" fill="tomato"/>
+  <path d="M20 28 L50 8 L80 28 Z" fill="sienna"/>
+  <rect x="45" y="40" width="10" height="18" fill="white"/>
+</svg>
+<canvas id="c" width="140" height="90" aria-label="A yellow sun"></canvas>
+<script>
+  const ctx = document.getElementById('c').getContext('2d');
+  ctx.fillStyle = 'orange';
+  ctx.arc(70, 45, 30, 0, Math.PI * 2);
+  ctx.fill();
+</script>
+@lines
+1 :: A 100 × 60 drawing shown 200 pixels wide. ~ 100×60 को चित्र 200px मा देखिन्छ।
+2-4 :: Wall, roof and door. ~ भित्ता, छाना र ढोका।
+8 :: Gets the 2D painting tool. ~ 2D कोर्ने औजार लिन्छ।
+10-11 :: Draws a circle and fills it. ~ गोलो कोरी भर्छ।
+@run
+A house and a sun appear side by side.
+घर र घाम सँगसँगै देखिन्छन्।
+@use
+Dashboards draw charts in SVG; browser games use canvas.
+Dashboard ले SVG मा chart, browser game ले canvas प्रयोग गर्छन्।
+@mcq
+? Which stays sharp when zoomed? ~ Zoom गर्दा कुन धारिलो रहन्छ?
++ SVG
+- Canvas
+- JPEG
+! SVG is vector based. ~ SVG vector हो।
+? Canvas is drawn with ~ Canvas मा केले कोरिन्छ?
++ JavaScript
+- HTML attributes only ~ HTML attribute मात्र
+- SQL
+! Scripts call drawing commands. ~ Script ले कोर्ने command बोलाउँछ।
+@qa
+? What is viewBox? ~ viewBox के हो?
+! The area of SVG coordinates that is shown. ~ देखाइने निर्देशांकको क्षेत्र।
+@task
+? Draw a blue circle in SVG. ~ SVG मा निलो गोलो कोर्नुहोस्।
+<svg width="100" height="100"><circle cx="50" cy="50" r="40" fill="blue"/></svg>
+@summary
+SVG for sharp shapes, canvas for pixel drawing.
+धारिलो आकारका लागि SVG, pixel चित्रका लागि canvas।
+
+=== modern
+# Modern HTML Features ~ आधुनिक HTML का सुविधा
+@intro
+Newer HTML gives ready-made behaviour: collapsible details, dialogs, templates, data attributes and browser APIs.
+नयाँ HTML मा तयारी सुविधा छन्: details, dialog, template, data attribute र browser API।
+@why
+Built-in elements save JavaScript and work better for accessibility.
+Built-in element ले JavaScript घटाउँछ र पहुँच राम्रो बनाउँछ।
+@life
+A drawer stays closed until you pull it. details works the same way.
+घर्रा तान्दा मात्र खुल्छ। details पनि त्यस्तै हो।
+@pics
+🗄️ :: details: open and close ~ details: खोल्ने-बन्द गर्ने
+💬 :: dialog: a pop-up box ~ dialog: सानो झ्याल
+🧬 :: template: copy me ~ template: copy गर्ने नमुना
+@visual flow
+template :: hidden pattern
+JavaScript copies it ~ JavaScript ले copy गर्छ
+New items appear ~ नयाँ item देखिन्छ
+@points
+details and summary :: A show-more block with no script. ~ Script बिना खुल्ने block।
+dialog :: showModal() opens a focused pop-up. ~ showModal() ले pop-up खोल्छ।
+data-* :: Your own attributes, read with element.dataset. ~ आफ्नै attribute, dataset बाट पढिन्छ।
+progress and meter :: Show progress or a measured value. ~ प्रगति वा नाप देखाउने।
+template :: Markup kept unused until copied. ~ Copy नगरेसम्म नदेखिने markup।
+Browser APIs :: Local storage, geolocation, clipboard and drag-and-drop work from JavaScript. ~ यी JavaScript बाट प्रयोग हुन्छन्।
+popover :: The popover attribute makes simple pop-ups. ~ सरल pop-up बनाउने attribute।
+@code html
+<details>
+  <summary>What is momo?</summary>
+  A steamed dumpling.
+</details>
+<button onclick="box.showModal()">Open dialog</button>
+<dialog id="box">
+  <p>Saved!</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<p>Download: <progress value="70" max="100">70%</progress></p>
+<button data-price="120" onclick="this.textContent = 'Rs ' + this.dataset.price">Show price</button>
+@lines
+1-4 :: Click the summary to open it. ~ summary थिचे खुल्छ।
+5-9 :: A modal dialog that closes without extra script. ~ थप script बिना बन्द हुने dialog।
+10 :: A progress bar at 70 percent. ~ 70 प्रतिशतको progress bar।
+11 :: Reads the data-price attribute. ~ data-price पढ्छ।
+@run
+Try each control in the preview: open, show and close.
+Preview मा हरेक control चलाएर हेर्नुहोस्।
+@use
+FAQ pages use details; shops use dialogs to confirm.
+FAQ page मा details, पसलमा पुष्टि गर्न dialog प्रयोग हुन्छ।
+@mcq
+? Which element expands without JavaScript? ~ JavaScript बिना खुल्ने element?
++ details
+- template
+- div
+! details has built-in toggling. ~ details मा खोल्ने सुविधा नै हुन्छ।
+? How do you read data-id? ~ data-id कसरी पढ्ने?
++ element.dataset.id
+- element.data
+- element.id
+! dataset gathers data-* attributes. ~ dataset मा data-* जम्मा हुन्छन्।
+@qa
+? Is template content visible? ~ template भित्रको कुरा देखिन्छ?
+! No, not until copied into the page. ~ Page मा copy नगरेसम्म देखिँदैन।
+@task
+? Make a FAQ item about your school. ~ विद्यालयबारे एउटा FAQ बनाउनुहोस्।
+<details><summary>When does school start?</summary>At 10 am.</details>
+@summary
+Check for a built-in element before writing your own.
+आफैँ बनाउनुअघि built-in element छ कि हेर्नुहोस्।
+
+=== project
+# HTML Project and Best Practices ~ HTML Project र राम्रो बानी
+@intro
+Put it all together in a one-page personal portfolio, then check it with a validator.
+सबै जोडेर एक page को portfolio बनाउनुहोस्, अनि validator बाट जाँच्नुहोस्।
+@why
+A portfolio shows employers what you can build.
+Portfolio ले रोजगारदातालाई तपाईंको सीप देखाउँछ।
+@life
+A job applicant carries a folder with samples of work.
+जागिर खोज्नेले आफ्नो कामका नमुना बोकेर जान्छ।
+@pics
+🧑‍💻 :: About you ~ तपाईंबारे
+🗂️ :: Your work ~ तपाईंका काम
+✉️ :: Contact ~ सम्पर्क
+@visual layers
+Portfolio page
+header :: your name + nav
+main :: About, Projects, Contact form
+footer :: links
+@points
+Indent :: Indent nested elements so the structure is visible. ~ भित्री element लाई indent गर्नुहोस्।
+Lowercase :: Write tag and attribute names in lowercase. ~ Tag र attribute सानो अक्षरमा।
+Quotes :: Quote attribute values. ~ Attribute value quote भित्र।
+Validate :: validator.w3.org finds mistakes. ~ गल्ती खोज्न validator।
+Publish :: GitHub Pages, Netlify and similar hosts publish static pages. ~ यी सेवामा static page राख्न सकिन्छ।
+Next :: Learn CSS for design and JavaScript for behaviour. ~ अब CSS र JavaScript सिक्नुहोस्।
+@code html
+<header>
+  <h1>Sita Gurung</h1>
+  <nav><a href="#about">About</a> <a href="#work">Work</a> <a href="#contact">Contact</a></nav>
+</header>
+<main>
+  <section id="about"><h2>About</h2><p>I am learning web development.</p></section>
+  <section id="work"><h2>Work</h2><ul><li>Recipe page</li><li>School timetable</li></ul></section>
+  <section id="contact"><h2>Contact</h2>
+    <form><label>Message <textarea name="m"></textarea></label> <button>Send</button></form>
+  </section>
+</main>
+<footer><small>© 2026 Sita</small></footer>
+@lines
+3 :: In-page navigation. ~ Page भित्रको navigation।
+6-7 :: Each part is a section with a heading. ~ हरेक भाग शीर्षक भएको section।
+8-10 :: A labelled contact form. ~ Label भएको सम्पर्क form।
+@run
+You get a complete, well-structured page ready for styling.
+Style गर्न तयार, पूरा ढाँचाको page बन्छ।
+@use
+Students in Japan and Nepal share portfolio links when applying for jobs.
+जागिरमा आवेदन दिँदा विद्यार्थीले portfolio को link पठाउँछन्।
+@mcq
+? What does a validator do? ~ Validator ले के गर्छ?
++ Finds HTML mistakes ~ HTML का गल्ती खोज्छ
+- Adds pictures ~ तस्बिर थप्छ
+- Hosts the site ~ Site host गर्छ
+! It checks your markup against the rules. ~ नियमअनुसार markup जाँच्छ।
+? Which should wrap the unique content? ~ मुख्य सामग्री केले घेर्ने?
++ main
+- head
+- aside
+! main is the page's core. ~ main नै page को मुख्य भाग हो।
+@qa
+? Why indent code? ~ Code किन indent गर्ने?
+! So people can see what is inside what. ~ कुन भित्र के छ देखियोस् भनेर।
+@task
+? Build your own portfolio with at least three sections. ~ कम्तीमा तीन section भएको आफ्नो portfolio बनाउनुहोस्।
+<main>
+  <section><h2>About</h2></section>
+  <section><h2>Skills</h2></section>
+  <section><h2>Contact</h2></section>
+</main>
+@summary
+Structure first, validate, publish, then style.
+पहिले ढाँचा, जाँच, प्रकाशन, अनि सजावट।

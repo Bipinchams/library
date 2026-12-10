@@ -1,0 +1,342 @@
+%part Getting started ~ सुरुवात
+
+=== intro
+# Introduction to Java ~ Java को परिचय
+@intro
+Java is a programming language. We use it to write instructions that a computer can follow.
+Java एउटा programming language हो। Computer ले बुझेर पालना गर्ने निर्देशन लेख्न यसको प्रयोग गरिन्छ।
+@why
+One Java program can run on Windows, Mac and Linux. It is used in Android apps, banking systems and large websites.
+एउटै Java program Windows, Mac र Linux मा चल्छ। Android app, bank को system र ठूला website मा यो प्रयोग हुन्छ।
+@life
+A computer is like a new helper in your kitchen. It does exactly what you say, one step at a time. Java is the language you use to give the steps.
+Computer भान्साको नयाँ सहयोगी जस्तै हो। तपाईंले भनेकै काम एक-एक गरी गर्छ। Java त्यो निर्देशन दिने भाषा हो।
+@pics
+🧑‍💻 :: You write steps ~ तपाईं step लेख्नुहुन्छ
+☕ :: In the Java language ~ Java भाषामा
+💻 :: The computer does them ~ Computer ले गर्छ
+@visual flow
+Write code ~ Code लेख्ने :: Hello.java
+Compile it ~ Compile गर्ने :: Hello.class (bytecode)
+JVM runs it ~ JVM ले चलाउँछ :: Windows, Mac, Linux
+@points
+Programming :: Writing step-by-step instructions for a computer. ~ Computer का लागि क्रमबद्ध निर्देशन लेख्नु।
+Source code :: The text you write, saved in a .java file. ~ तपाईंले लेखेको code, .java file मा।
+Platform independent :: Write once, run on any system that has a JVM. ~ एक पटक लेखे JVM भएको जुनसुकै system मा चल्छ।
+Where it is used :: Android, banking, e-commerce, games and big data. ~ Android, bank, online पसल, game र big data।
+@code java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("I am learning Java!");
+    }
+}
+@lines
+1 :: Every Java program lives inside a class. ~ हरेक Java program class भित्र हुन्छ।
+2 :: main is where the program starts. ~ Program main बाट सुरु हुन्छ।
+3 :: println shows text on the screen and moves to a new line. ~ println ले screen मा text देखाएर नयाँ line मा जान्छ।
+@output
+I am learning Java!
+@run
+Java compiles the file, then the JVM starts main and prints the sentence.
+Java ले file compile गर्छ, अनि JVM ले main सुरु गरेर वाक्य देखाउँछ।
+@use
+A bank app uses the same idea to show "Payment successful".
+Bank को app ले "Payment successful" देखाउन यही तरिका प्रयोग गर्छ।
+@mcq
+? What is Java? ~ Java के हो?
++ A programming language ~ Programming language
+- A web browser ~ Web browser
+- An operating system ~ Operating system
+! Java is a language for writing instructions. ~ Java निर्देशन लेख्ने भाषा हो।
+? What does "platform independent" mean? ~ "Platform independent" भनेको के हो?
++ The same program runs on different systems ~ एउटै program फरक system मा चल्छ
+- The program needs no computer ~ Computer नै चाहिँदैन
+- It runs only on Windows ~ Windows मा मात्र चल्छ
+! The JVM on each system runs the same bytecode. ~ हरेक system को JVM ले एउटै bytecode चलाउँछ।
+@qa
+? Name two things made with Java. ~ Java बाट बनेका दुई कुरा भन्नुहोस्।
+! Android apps and banking systems. ~ Android app र bank को system।
+@task
+? Change the program so it prints your name. ~ Program बदलेर आफ्नो नाम देखाउनुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("My name is Sita.");
+    }
+}
+@summary
+Java is a popular language that runs on many systems.
+Java धेरै system मा चल्ने लोकप्रिय भाषा हो।
+
+=== history-features
+# History and Features of Java ~ Java को इतिहास र विशेषता
+@intro
+James Gosling and his team at Sun Microsystems started Java in 1991. It was released in 1995, and Oracle has owned it since 2010.
+James Gosling र उनको टोलीले Sun Microsystems मा 1991 मा Java सुरु गरे। 1995 मा सार्वजनिक भयो, र 2010 देखि Oracle को हो।
+@why
+Knowing the features tells you when Java is a good choice for a project.
+विशेषता थाहा भए कुन project मा Java उपयुक्त हुन्छ भनेर बुझिन्छ।
+@life
+A universal charger works with many phones. Java code is similar: one program works on many machines.
+Universal charger धेरै phone मा चल्छ। Java code पनि त्यस्तै हो: एउटै program धेरै machine मा चल्छ।
+@pics
+🌳 :: First name: Oak ~ पहिलो नाम: Oak
+☕ :: Renamed Java in 1995 ~ 1995 मा Java नाम राखियो
+🏢 :: Now owned by Oracle ~ अहिले Oracle को
+@visual flow
+1991 :: Green Project begins, language called Oak
+1995 :: Java 1.0 era begins ~ Java सार्वजनिक भयो
+2004 :: Java 5 adds generics
+2014 :: Java 8 adds lambdas and streams
+2021 :: Java 17, a long-term support (LTS) release
+2023 :: Java 21 (LTS) adds virtual threads
+@points
+Simple :: Clean syntax, no manual memory freeing. ~ सजिलो syntax, memory आफैँ खाली गर्नु पर्दैन।
+Object-oriented :: Programs are built from objects. ~ Program object हरू मिलाएर बन्छ।
+Platform independent :: Bytecode runs on any JVM. ~ Bytecode जुनसुकै JVM मा चल्छ।
+Secure and robust :: Type checking and exceptions catch many mistakes. ~ Type जाँच र exception ले धेरै गल्ती समात्छ।
+Multithreaded :: One program can do several jobs at once. ~ एउटै program ले एकैपटक धेरै काम गर्न सक्छ।
+Garbage collection :: Unused objects are removed automatically. ~ काम नलाग्ने object आफैँ हट्छन्।
+@code java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Java version: " + System.getProperty("java.specification.version").length());
+        System.out.println("Java checks types: " + (10 + 5));
+    }
+}
+@lines
+3 :: Asks Java for its version text and prints how many characters it has. ~ Java को version text मागेर त्यसमा कति अक्षर छन् देखाउँछ।
+4 :: Adds first because of the brackets, then joins with the text. ~ Bracket भएकाले पहिले जोड्छ, अनि text सँग गाँस्छ।
+@output
+Java version: 2
+Java checks types: 15
+@run
+The first line prints 2 because a version such as "17" or "21" has two characters.
+"17" वा "21" जस्तो version मा दुई अक्षर हुने भएकाले पहिलो line ले 2 देखाउँछ।
+@use
+Companies pick LTS versions such as 17 or 21 because they get updates for years.
+कम्पनीहरू धेरै वर्ष update पाइने भएकाले 17 वा 21 जस्ता LTS version रोज्छन्।
+@mcq
+? Who led the creation of Java? ~ Java को निर्माण कसको नेतृत्वमा भयो?
++ James Gosling
+- Dennis Ritchie
+- Guido van Rossum
+! Ritchie made C and van Rossum made Python. ~ Ritchie ले C र van Rossum ले Python बनाए।
+? Which feature removes unused objects? ~ काम नलाग्ने object कुन विशेषताले हटाउँछ?
++ Garbage collection
+- Multithreading
+- Inheritance
+! The garbage collector frees memory for you. ~ Garbage collector ले memory आफैँ खाली गर्छ।
+@qa
+? What was Java first called? ~ Java को पहिलो नाम के थियो?
+! Oak.
+@task
+? Write three features of Java in your notes, each with your own example. ~ आफ्नो note मा Java का तीन विशेषता आफ्नै उदाहरणसहित लेख्नुहोस्।
+// Example
+// 1. Platform independent: my program runs on my friend's Mac too.
+// 2. Multithreaded: a music app plays a song while downloading.
+// 3. Garbage collection: I do not delete objects myself.
+@summary
+Java began in the 1990s and is known for being portable, object-oriented and reliable.
+Java 1990 को दशकमा सुरु भयो र portable, object-oriented तथा भरपर्दो भएकाले चिनिन्छ।
+
+=== jdk-jre-jvm
+# JDK, JRE and JVM ~ JDK, JRE र JVM
+@intro
+JVM runs Java bytecode. JRE is the JVM plus the libraries needed to run programs. JDK is the JRE plus tools to create programs.
+JVM ले Java bytecode चलाउँछ। JRE मा JVM र program चलाउन चाहिने library हुन्छ। JDK मा JRE र program बनाउने tool पनि हुन्छ।
+@why
+To write Java you install the JDK. Knowing the three parts helps you fix setup errors.
+Java लेख्न JDK install गर्नुपर्छ। यी तीन भाग बुझे setup का error सुल्झाउन सजिलो हुन्छ।
+@life
+Think of a kitchen. The stove (JVM) cooks. Stove plus ingredients (JRE) lets you make a ready meal. A full kitchen with knives and recipe tools (JDK) lets you create new dishes.
+भान्सा सम्झनुहोस्। चुलो (JVM) ले पकाउँछ। चुलो र सामान (JRE) ले तयारी खाना बनाउन सकिन्छ। चक्कु र अरू औजारसहितको पूरा भान्सा (JDK) मा नयाँ परिकार बनाउन सकिन्छ।
+@pics
+🔥 :: JVM: runs it ~ JVM: चलाउँछ
+🥕 :: JRE: plus libraries ~ JRE: library थपिन्छ
+🧰 :: JDK: plus tools ~ JDK: tool थपिन्छ
+@visual layers
+JDK :: javac, jar, javadoc, jdb
+JRE :: java.lang, java.util, java.io libraries
+JVM :: runs bytecode
+@points
+javac :: The compiler. Turns .java into .class bytecode. ~ Compiler: .java लाई .class bytecode बनाउँछ।
+java :: Starts the JVM and runs a class. ~ JVM सुरु गरी class चलाउँछ।
+Bytecode :: A halfway code that every JVM understands. ~ हरेक JVM ले बुझ्ने बीचको code।
+JIT compiler :: Part of the JVM that turns busy code into fast machine code. ~ धेरै चल्ने code लाई छिटो machine code बनाउने भाग।
+Modern JDKs :: Since Java 11 you usually install only the JDK; a separate JRE is rarely offered. ~ Java 11 पछि प्रायः JDK मात्र install गरिन्छ।
+@code bash
+javac Hello.java
+java Hello
+@lines
+1 :: Compiles the source file and creates Hello.class. ~ Source file compile गरी Hello.class बनाउँछ।
+2 :: Runs the class. Do not type .class here. ~ Class चलाउँछ। यहाँ .class लेख्नु पर्दैन।
+@output
+Hello, Java!
+@run
+javac checks your code. If there are no errors, java runs the bytecode inside the JVM. The output assumes Hello.java prints "Hello, Java!".
+javac ले code जाँच्छ। Error नभए java ले JVM भित्र bytecode चलाउँछ। यहाँ Hello.java ले "Hello, Java!" देखाउने मानिएको छ।
+@use
+Servers often install only a runtime image to stay small, while developers install the JDK.
+Server मा सानो राख्न runtime मात्र राखिन्छ, developer ले भने JDK राख्छन्।
+@mcq
+? Which one do you need to write and compile Java? ~ Java लेख्न र compile गर्न के चाहिन्छ?
++ JDK
+- JRE
+- JVM
+! Only the JDK includes javac. ~ javac केवल JDK मा हुन्छ।
+? What does javac produce? ~ javac ले के बनाउँछ?
++ Bytecode (.class)
+- A Word file
+- Windows .exe
+! The .class file holds bytecode. ~ .class file मा bytecode हुन्छ।
+@qa
+? Which part actually runs the bytecode? ~ Bytecode वास्तवमा कसले चलाउँछ?
+! The JVM. ~ JVM ले।
+@task
+? Draw the three layers on paper and write one item inside each. ~ कागजमा तीन तह कोरेर हरेकमा एउटा कुरा लेख्नुहोस्।
+JDK -> javac
+JRE -> libraries
+JVM -> runs bytecode
+@summary
+JDK contains JRE, and JRE contains JVM.
+JDK भित्र JRE र JRE भित्र JVM हुन्छ।
+
+=== install
+# Installing Java ~ Java Install गर्ने तरिका
+@intro
+To use Java you download a JDK, install it, and check it from the terminal.
+Java प्रयोग गर्न JDK download गरी install गर्ने र terminal बाट जाँच्ने।
+@why
+Without the JDK your computer cannot compile your code.
+JDK बिना computer ले तपाईंको code compile गर्न सक्दैन।
+@life
+Before you ride a new bicycle, you assemble it and test the brakes. Installing and checking Java is the same kind of preparation.
+नयाँ साइकल चलाउनुअघि जडान गरेर brake जाँचिन्छ। Java install गरेर जाँच्नु पनि त्यस्तै तयारी हो।
+@pics
+⬇️ :: Download JDK ~ JDK download
+📦 :: Install it ~ Install गर्ने
+✅ :: Check the version ~ Version जाँच्ने
+@visual flow
+Download a JDK (LTS) ~ JDK (LTS) download :: adoptium.net or oracle.com
+Run the installer ~ Installer चलाउने :: keep "Add to PATH" on
+Open a terminal ~ Terminal खोल्ने :: Command Prompt / Terminal
+Check ~ जाँच्ने :: javac -version
+Install an editor ~ Editor राख्ने :: VS Code + Extension Pack for Java
+@points
+LTS version :: Choose 17 or 21, which receive long support. ~ लामो support पाउने 17 वा 21 रोज्नुहोस्।
+PATH :: A list of folders where the terminal looks for programs. ~ Terminal ले program खोज्ने folder को सूची।
+JAVA_HOME :: A setting that points to the JDK folder; some tools need it. ~ JDK को folder देखाउने setting; केही tool लाई चाहिन्छ।
+IDE :: An editor with run and debug buttons, such as IntelliJ IDEA or VS Code. ~ Run र debug button भएको editor।
+Common error :: "javac is not recognized" means PATH is not set. ~ यो error आए PATH मिलेको छैन।
+@code bash
+java -version
+javac -version
+@lines
+1 :: Shows which Java runs programs. ~ Program चलाउने Java को version देखाउँछ।
+2 :: Shows the compiler version. If this fails, the JDK is not set up. ~ Compiler को version; यो नचले JDK मिलेको छैन।
+@output
+openjdk version "21"
+javac 21
+@run
+The terminal finds both commands through PATH. Your version numbers may be longer.
+Terminal ले PATH बाट दुवै command भेट्छ। तपाईंको version number अलि लामो हुन सक्छ।
+@use
+Every developer in a team checks versions first so that everyone builds with the same Java.
+Team का सबै developer ले एउटै Java प्रयोग होस् भनेर पहिले version जाँच्छन्।
+@mcq
+? Which command checks the compiler? ~ Compiler कुन command ले जाँच्ने?
++ javac -version
+- java run
+- jdk start
+! javac is the compiler. ~ javac नै compiler हो।
+? What should you download? ~ के download गर्ने?
++ A JDK
+- Only a browser ~ Browser मात्र
+- Only a JVM image ~ JVM मात्र
+! The JDK has everything needed to develop. ~ Development का लागि चाहिने सबै JDK मा हुन्छ।
+@qa
+? What is PATH used for? ~ PATH केका लागि हो?
+! It tells the terminal where to find programs. ~ Terminal लाई program कहाँ खोज्ने भनेर बताउन।
+@task
+? Install a JDK and write down the version you see. ~ JDK install गरी देखिएको version लेख्नुहोस्।
+javac -version
+@summary
+Install an LTS JDK, then confirm it with java -version and javac -version.
+LTS JDK install गरी java -version र javac -version ले पुष्टि गर्नुहोस्।
+
+=== first-program
+# First Java Program ~ पहिलो Java Program
+@intro
+A Java program has a class, and inside it a main method where running begins.
+Java program मा एउटा class हुन्छ, र त्यसभित्रको main method बाट program चल्न सुरु हुन्छ।
+@why
+This small shape is the base of every Java program you will write.
+यो सानो ढाँचा तपाईंले लेख्ने हरेक Java program को आधार हो।
+@life
+A letter has an address, a greeting and a message in a fixed order. A Java program also has a fixed order.
+चिठीमा ठेगाना, अभिवादन र सन्देश क्रमले हुन्छन्। Java program को पनि निश्चित क्रम हुन्छ।
+@pics
+🏠 :: class: the house ~ class: घर
+🚪 :: main: the front door ~ main: मूल ढोका
+📢 :: println: says it ~ println: बोल्छ
+@visual layers
+class Hello :: file name must be Hello.java
+main method :: the starting point
+statements :: each ends with ;
+@points
+Class name :: A public class must have the same name as its file. ~ Public class को नाम र file को नाम एउटै हुनुपर्छ।
+Semicolon :: Ends each statement. ~ हरेक statement ; ले टुंगिन्छ।
+Braces { } :: Mark where a block starts and ends. ~ Block को सुरु र अन्त्य देखाउँछन्।
+Case sensitive :: Main and main are different words. ~ Main र main फरक हुन्।
+Comments :: Notes after // that Java ignores. ~ // पछिको note Java ले पढ्दैन।
+User input :: Scanner reads what the user types. ~ User ले type गरेको कुरा Scanner ले पढ्छ।
+@code java
+import java.util.Scanner;
+
+public class Hello {
+    public static void main(String[] args) {
+        // Read a name from the keyboard
+        Scanner input = new Scanner(System.in);
+        String name = input.hasNextLine() ? input.nextLine() : "friend";
+        System.out.print("Hello, ");
+        System.out.println(name + "!");
+    }
+}
+@lines
+1 :: Brings in the Scanner tool from the Java library. ~ Java library बाट Scanner ल्याउँछ।
+6 :: Creates a reader connected to the keyboard. ~ Keyboard सँग जोडिएको reader बनाउँछ।
+7 :: Reads one line; if there is none, uses "friend". ~ एउटा line पढ्छ; नभए "friend" राख्छ।
+8-9 :: print stays on the same line, println moves to the next. ~ print उही line मा बस्छ, println अर्को line मा जान्छ।
+@output
+Hello, friend!
+@run
+If you type Sita and press Enter, it prints "Hello, Sita!". With no input it greets "friend".
+तपाईंले Sita लेखेर Enter थिचे "Hello, Sita!" देखिन्छ। केही नलेखे "friend" भन्छ।
+@use
+Console tools ask for a username or file name in the same way.
+Console tool हरूले username वा file को नाम यसरी नै माग्छन्।
+@mcq
+? Where does a Java program start? ~ Java program कहाँबाट सुरु हुन्छ?
++ The main method ~ main method
+- The first import ~ पहिलो import
+- The last line ~ अन्तिम line
+! The JVM looks for main. ~ JVM ले main खोज्छ।
+? A public class Car must be saved as ~ public class Car लाई कुन नामले save गर्ने?
++ Car.java
+- car.txt
+- Main.java
+! File name and public class name match. ~ File र public class को नाम मिल्नुपर्छ।
+@qa
+? What is the difference between print and println? ~ print र println मा के फरक छ?
+! println adds a new line after printing. ~ println ले लेखेपछि नयाँ line थप्छ।
+@task
+? Print your name and your city on two lines. ~ दुई line मा आफ्नो नाम र सहर देखाउनुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Sita");
+        System.out.println("Pokhara");
+    }
+}
+@summary
+Write a class, add main, and print with System.out.println.
+Class लेख्नुहोस्, main थप्नुहोस् र System.out.println ले देखाउनुहोस्।

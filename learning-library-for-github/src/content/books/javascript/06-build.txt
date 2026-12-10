@@ -1,0 +1,339 @@
+%part Building real things ~ वास्तविक काम बनाउने
+
+=== modules-npm
+# Modules, npm and Build Tools ~ Module, npm र Build Tool
+@intro
+Modules split code into files that export and import. npm installs libraries, and tools like Vite bundle the app.
+Module ले code लाई export-import गर्ने file मा बाँड्छ। npm ले library राख्छ, Vite जस्ता tool ले app तयार पार्छ।
+@why
+Large projects become unmanageable in a single file.
+ठूलो project एउटै file मा सम्हाल्न सकिँदैन।
+@life
+A kitchen with separate boxes for spices, each labelled, and a shop to buy new ones.
+मसलाका छुट्टाछुट्टै label भएका बट्टा, र नयाँ किन्ने पसल।
+@pics
+🧩 :: Modules ~ Module
+📦 :: npm packages ~ npm package
+🛠️ :: Build tool ~ Build tool
+@visual chain
+math.js :: export
+main.js :: import
+Vite :: bundles
+Browser :: runs
+@points
+Named exports :: export const add; import { add } from './math.js'. ~ नामसहित।
+Default export :: One per file; imported with any name. ~ file मा एउटा।
+type="module" :: Needed in the script tag to use import in browsers. ~ browser मा import का लागि चाहिन्छ।
+package.json :: Lists dependencies and scripts. ~ library र script को सूची।
+Commands :: npm init, npm install name, npm run dev. ~ मुख्य command।
+node_modules :: Installed code; do not commit it to Git. ~ Git मा नराख्नुहोस्।
+@code javascript
+// file: math.js
+export const add = (a, b) => a + b;
+export default function twice(n) {
+  return n * 2;
+}
+
+// file: main.js
+import twice, { add } from './math.js';
+
+console.log(add(2, 3));
+console.log(twice(8));
+@lines
+2 :: A named export. ~ नाम भएको export।
+3-5 :: The default export. ~ default export।
+8 :: Imports both; the path must be correct. ~ दुवै ल्याउँछ; path मिल्नुपर्छ।
+@output
+5
+16
+@run
+These are two files. Save them separately and run main.js with Node in a folder whose package.json has "type": "module".
+यी दुई file हुन्। छुट्टै राखी package.json मा "type": "module" भएको folder मा main.js चलाउनुहोस्।
+@use
+Every React component lives in its own module.
+हरेक React component आफ्नै module मा हुन्छ।
+@mcq
+? How many default exports per module? ~ Module मा कति default export?
++ One ~ एउटा
+- Unlimited ~ जति पनि
+- None allowed ~ हुँदैन
+! Named exports can be many. ~ named धेरै हुन सक्छन्।
+? Which file lists dependencies? ~ Library को सूची कुन file मा?
++ package.json
+- index.html
+- style.css
+! npm reads it. ~ npm ले यही पढ्छ।
+@qa
+? What does a bundler do? ~ Bundler ले के गर्छ?
+! Combines and optimises files for the browser. ~ file जोडी browser का लागि हलुका बनाउँछ।
+@task
+? Write the command to create a Vite project. ~ Vite project बनाउने command लेख्नुहोस्।
+// run in a terminal: npm create vite@latest my-app
+@summary
+Modules organise code; npm shares it; bundlers ship it.
+Module ले मिलाउँछ; npm ले बाँड्छ; bundler ले तयार पार्छ।
+
+=== dsa
+# Data Structures and Problem Solving ~ DSA र समस्या समाधान
+@intro
+Stacks, queues, searching and counting are the basic tools for solving programming problems.
+Stack, queue, खोज र गन्ती programming का समस्या हल गर्ने आधारभूत औजार हुन्।
+@why
+Good choices make programs fast, and interviews test them.
+सही छनोटले program छिटो हुन्छ; interview मा पनि सोधिन्छ।
+@life
+Plates are a stack: last on, first off. A bus line is a queue: first in, first out.
+थालको चाङ stack: पछि राखेको पहिले निकालिन्छ। बसको लाइन queue: पहिले आएको पहिले चढ्छ।
+@pics
+🥞 :: Stack: last in, first out ~ पछि आएको पहिले
+🚌 :: Queue: first in, first out ~ पहिले आएको पहिले
+🔍 :: Search ~ खोज
+@visual table
+> Growth with n items ~ n item हुँदा काम
+Method | Steps grow
+Look at one index | stays the same
+Binary search | very slowly (log n)
+Linear search | with n
+Compare every pair | with n × n
+@points
+Big-O :: Describes how work grows with input size. ~ input बढ्दा काम कति बढ्छ।
+Stack :: push and pop; used for undo. ~ undo मा प्रयोग।
+Queue :: push and shift; used for print jobs. ~ पालो मिलाउन।
+Binary search :: Halves a sorted list each step. ~ मिलेको सूची हरेक पटक आधा।
+Hash map counting :: An object or Map counts in one pass. ~ एकै पटक घुमेर गन्ने।
+Method :: Understand, try an example, plan, code, test. ~ बुझ्ने, उदाहरण, योजना, code, जाँच।
+@code javascript
+function binarySearch(list, target) {
+  let low = 0;
+  let high = list.length - 1;
+  while (low <= high) {
+    const mid = Math.floor((low + high) / 2);
+    if (list[mid] === target) return mid;
+    if (list[mid] < target) low = mid + 1;
+    else high = mid - 1;
+  }
+  return -1;
+}
+console.log(binarySearch([2, 5, 8, 12, 16], 12));
+
+const stack = ['a', 'b'];
+console.log(stack.pop());
+const queue = ['first', 'second'];
+console.log(queue.shift());
+
+const count = {};
+for (const ch of 'banana') count[ch] = (count[ch] ?? 0) + 1;
+console.log(JSON.stringify(count));
+@lines
+4-9 :: Check the middle and discard half. ~ बीच जाँची आधा हटाउने।
+10 :: -1 means not found. ~ -1 भनेको भेटिएन।
+14-17 :: pop takes the newest; shift takes the oldest. ~ pop ले नयाँ, shift ले पुरानो।
+19-20 :: Counts each letter. ~ हरेक अक्षर गन्छ।
+@output
+3
+b
+first
+{"b":1,"a":3,"n":2}
+@run
+Binary search finds 12 at index 3 in two checks.
+Binary search ले दुई जाँचमै index 3 भेट्छ।
+@use
+Search boxes, undo buttons and task queues rely on these.
+खोज, undo र काम पालो यिनैमा चल्छन्।
+@mcq
+? Binary search needs ~ Binary search लाई के चाहिन्छ?
++ A sorted list ~ क्रम मिलेको सूची
+- A stack
+- Only strings ~ string मात्र
+! It relies on order to discard half. ~ क्रमकै भरमा आधा हटाउँछ।
+? Which is first in, first out? ~ पहिले आएको पहिले जाने?
++ Queue
+- Stack
+- Set
+! Like people waiting in line. ~ लाइनमा बसेका जस्तै।
+@qa
+? What does O(n) mean? ~ O(n) को अर्थ?
+! Work grows in proportion to the input size. ~ input अनुसार काम बढ्छ।
+@task
+? Reverse a word using a stack. ~ Stack ले शब्द उल्टाउनुहोस्।
+const letters = [...'momo!'];
+let out = '';
+while (letters.length) out += letters.pop();
+console.log(out);
+@summary
+Pick the right structure and think about how work grows.
+सही संरचना रोज्नुहोस् र काम कसरी बढ्छ सोच्नुहोस्।
+
+=== testing
+# Testing and Best Practices ~ जाँच र राम्रा बानी
+@intro
+A test is code that checks other code. Good habits keep projects readable and safe.
+Test भनेको अर्को code जाँच्ने code हो। राम्रा बानीले project पढ्न सजिलो र सुरक्षित बनाउँछ।
+@why
+Tests catch breakage before users do.
+Test ले प्रयोगकर्ताभन्दा पहिले गल्ती समात्छ।
+@life
+You taste the dal before serving the guests.
+पाहुनालाई दिनुअघि दाल चाखिन्छ।
+@pics
+🧪 :: Test ~ जाँच
+🧹 :: Clean code ~ सफा code
+🛡️ :: Safe code ~ सुरक्षित code
+@visual loop
+Write ~ लेख्ने
+Test ~ जाँच्ने
+Fix ~ सच्याउने
+Tidy ~ सफा गर्ने
+@points
+Unit tests :: Check one function; tools include Vitest and Jest. ~ एउटा function को जाँच।
+Names :: Use names that say what the value is. ~ अर्थ बुझिने नाम।
+Small functions :: One job each. ~ एउटा काम।
+Linting and formatting :: ESLint and Prettier catch mistakes and keep style. ~ गल्ती र शैली मिलाउने।
+Version control :: Commit small steps with Git. ~ साना चरणमा commit।
+Security :: Do not insert user text as HTML; keep dependencies updated. ~ user को text लाई HTML नबनाउनुहोस्।
+Accessibility :: Use buttons for actions and labels for inputs. ~ button र label सही प्रयोग।
+@code javascript
+function total(prices) {
+  return prices.reduce((sum, p) => sum + p, 0);
+}
+
+function test(name, actual, expected) {
+  console.log(actual === expected ? 'PASS' : 'FAIL', name);
+}
+
+test('adds prices', total([10, 20]), 30);
+test('empty list is zero', total([]), 0);
+test('wrong on purpose', total([1]), 2);
+@lines
+1-3 :: The code being tested. ~ जाँचिने code।
+5-7 :: A tiny test helper. ~ सानो test helper।
+9-11 :: Normal case, edge case, and one that fails. ~ सामान्य, किनाराको र फेल हुने।
+@output
+PASS adds prices
+PASS empty list is zero
+FAIL wrong on purpose
+@run
+The failing line shows how a mistake is reported.
+फेल line ले गल्ती कसरी देखिन्छ भन्ने बुझाउँछ।
+@use
+Teams run all tests automatically before releasing.
+Team ले release अघि सबै test आफैँ चलाउँछन्।
+@mcq
+? What is an edge case? ~ Edge case के हो?
++ An unusual input such as an empty list ~ खाली सूची जस्तो असामान्य input
+- A CSS border ~ CSS border
+- A browser name ~ Browser को नाम
+! Bugs often hide there. ~ bug प्रायः त्यहीँ लुक्छ।
+? Which finds style and logic mistakes? ~ गल्ती औंल्याउने tool?
++ ESLint
+- Photoshop
+- Excel
+! It analyses code without running it. ~ नचलाई जाँच्छ।
+@qa
+? Why write small functions? ~ साना function किन?
+! They are easier to read, test and reuse. ~ पढ्न, जाँच्न र पुनः प्रयोग सजिलो।
+@task
+? Test a function that returns the larger of two numbers. ~ ठूलो संख्या दिने function जाँच्नुहोस्।
+const larger = (a, b) => (a > b ? a : b);
+console.log(larger(3, 9) === 9 ? 'PASS' : 'FAIL');
+@summary
+Test normal and edge cases and keep code clean.
+सामान्य र किनाराका अवस्था जाँच्नुहोस्; code सफा राख्नुहोस्।
+
+=== projects
+# Projects: To-Do App ~ Project: कामको सूची (To-Do) App
+@intro
+Build a to-do list that adds, ticks off, deletes and remembers tasks.
+काम थप्ने, टिक लगाउने, हटाउने र सम्झने to-do सूची बनाउनुहोस्।
+@why
+It uses the DOM, events, arrays, objects and storage together.
+यसमा DOM, event, array, object र storage सबै सँगै प्रयोग हुन्छ।
+@life
+The chore list on the wall that you tick as you finish.
+भित्तामा टाँसेको कामको सूची, सकेपछि टिक लगाइने।
+@pics
+📝 :: Add a task ~ काम थप्ने
+✅ :: Tick it ~ टिक लगाउने
+💾 :: Remember it ~ सम्झिराख्ने
+@visual flow
+Data :: array of tasks
+render() :: draw the list from data
+Event :: change data
+Save and render again ~ राखी फेरि देखाउने
+@points
+Data first :: Keep tasks in an array; draw the screen from it. ~ data पहिले, screen त्यसबाट।
+One render function :: All changes end by calling it. ~ हरेक परिवर्तनपछि render।
+Delegation :: One listener handles every row. ~ एउटै listener।
+textContent :: Keeps user text from running as HTML. ~ user को text सुरक्षित।
+Next projects :: Calculator, quiz app, weather app, expense tracker, notes app. ~ अर्का project।
+@code html
+<form id="f"><input id="t" placeholder="New task"><button>Add</button></form>
+<ul id="list"></ul>
+<script>
+  let tasks = [{ text: 'Learn arrays', done: true }, { text: 'Build this app', done: false }];
+  try { tasks = JSON.parse(localStorage.getItem('tasks')) ?? tasks; } catch {}
+  const list = document.getElementById('list');
+
+  function render() {
+    list.replaceChildren(...tasks.map((task, i) => {
+      const li = document.createElement('li');
+      li.textContent = (task.done ? '✅ ' : '⬜ ') + task.text + ' ';
+      li.dataset.i = i;
+      const del = document.createElement('button');
+      del.textContent = 'Delete';
+      li.append(del);
+      return li;
+    }));
+    try { localStorage.setItem('tasks', JSON.stringify(tasks)); } catch {}
+  }
+
+  document.getElementById('f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('t');
+    if (input.value.trim()) tasks.push({ text: input.value.trim(), done: false });
+    input.value = '';
+    render();
+  });
+
+  list.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (!li) return;
+    const i = Number(li.dataset.i);
+    if (e.target.tagName === 'BUTTON') tasks.splice(i, 1);
+    else tasks[i].done = !tasks[i].done;
+    render();
+  });
+  render();
+</script>
+@lines
+4-5 :: Starting data, replaced by saved data if any. ~ सुरुको data; save भएको भए त्यही।
+8-18 :: Rebuilds the list and saves it. ~ सूची फेरि बनाई save गर्छ।
+20-26 :: Adds a non-empty task. ~ खाली नभएको काम थप्छ।
+28-35 :: Click to tick, button to delete. ~ click ले टिक, button ले हटाउँछ।
+@run
+A working to-do list appears. Save the file as todo.html to keep tasks between visits.
+काम गर्ने to-do सूची देखिन्छ। todo.html नाममा राखे काम सम्झिरहन्छ।
+@use
+This pattern (data, render, events) is the idea behind React.
+data, render, event को यही ढाँचा React को आधार हो।
+@mcq
+? What should be the source of truth? ~ मुख्य स्रोत के हुनुपर्छ?
++ The tasks array ~ tasks array
+- The text on screen ~ Screen को text
+- The CSS
+! The screen is drawn from the data. ~ screen data बाट बन्छ।
+? Why use textContent for task text? ~ textContent किन?
++ User input cannot run as HTML ~ input HTML भई चल्दैन
+- It is bold ~ बाक्लो हुन्छ
+- It saves data ~ Data राख्छ
+! It prevents script injection. ~ script घुसाउन रोक्छ।
+@qa
+? Which feature would you add next? Name one. ~ अब के थप्नुहुन्छ?
+! For example editing, filtering done tasks, or due dates. ~ जस्तै सम्पादन, filter वा म्याद।
+@task
+? Count the unfinished tasks in an array. ~ Array मा बाँकी काम गन्नुहोस्।
+const items = [{ done: true }, { done: false }, { done: false }];
+console.log(items.filter((t) => !t.done).length);
+@summary
+Keep data, render it, and change it with events.
+Data राख्ने, देखाउने, event ले बदल्ने।

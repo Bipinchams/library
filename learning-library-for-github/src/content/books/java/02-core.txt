@@ -1,0 +1,618 @@
+%part Core language ~ भाषाको आधार
+
+=== variables
+# Variables and Data Types ~ Variable र Data Type
+@intro
+A variable is a named place in memory that stores a value. Its data type says what kind of value it can hold.
+Variable भनेको memory मा नाम दिइएको ठाउँ हो, जहाँ value राखिन्छ। Data type ले कस्तो value राख्न मिल्छ भन्छ।
+@why
+Programs must remember things: a price, a name, a score. Variables do the remembering.
+Program ले मूल्य, नाम, अंक जस्ता कुरा सम्झनुपर्छ। यो काम variable ले गर्छ।
+@life
+Imagine a box with your name on it. You put money inside. Later you open the box with that name and use the money.
+तपाईंको नाम लेखिएको बाकस सम्झनुहोस्। त्यसमा पैसा राख्नुहुन्छ। पछि त्यही नामको बाकस खोलेर पैसा प्रयोग गर्नुहुन्छ।
+@pics
+📦 :: Box = variable ~ बाकस = variable
+🏷️ :: Label = name ~ लेबल = नाम
+💰 :: Inside = value ~ भित्र = value
+@visual boxes
+int age :: 20
+double price :: 99.5
+char grade :: 'A'
+boolean passed :: true
+String name :: "Sita"
+@points
+Primitive types :: byte, short, int, long, float, double, char, boolean hold simple values. ~ यी ८ type ले सादा value राख्छन्।
+Reference types :: String, arrays and objects store a reference to data. ~ String, array र object ले data को ठेगाना राख्छन्।
+Declaring :: type name = value; for example int age = 20; ~ पहिले type, अनि नाम, अनि value।
+Type casting :: int to double is automatic; double to int needs (int) and drops decimals. ~ int बाट double आफैँ हुन्छ; double बाट int मा (int) चाहिन्छ र दशमलव हट्छ।
+final :: A final variable cannot be changed again. ~ final variable फेरि बदल्न मिल्दैन।
+var :: Since Java 10, var lets Java work out the type of a local variable. ~ var लेख्दा Java आफैँ type पत्ता लगाउँछ।
+@code java
+public class Main {
+    public static void main(String[] args) {
+        int age = 20;
+        double price = 99.75;
+        final String NAME = "Sita";
+        var city = "Pokhara";
+        age = age + 1;
+        int rounded = (int) price;
+        System.out.println(NAME + " from " + city + " is " + age);
+        System.out.println(price + " becomes " + rounded);
+    }
+}
+@lines
+3-4 :: A whole number and a decimal number. ~ एउटा पूर्ण र एउटा दशमलव संख्या।
+5 :: final makes NAME a constant. ~ final ले NAME लाई स्थिर बनाउँछ।
+6 :: Java sees text, so city is a String. ~ Text देखेर city लाई String मान्छ।
+7 :: Takes the old value, adds 1, stores it again. ~ पुरानो value मा 1 थपेर फेरि राख्छ।
+8 :: Casting cuts off .75; it does not round up. ~ Casting ले .75 काट्छ, round गर्दैन।
+@output
+Sita from Pokhara is 21
+99.75 becomes 99
+@run
+Java creates each box in order, changes age, and joins values with text using +.
+Java ले क्रमले बाकस बनाउँछ, age बदल्छ र + ले value लाई text सँग जोड्छ।
+@use
+A shopping cart keeps item count, total price and customer name in variables.
+Online cart ले सामानको संख्या, जम्मा मूल्य र ग्राहकको नाम variable मा राख्छ।
+@mcq
+? Which type is best for 3.14? ~ 3.14 का लागि कुन type ठीक?
++ double
+- int
+- boolean
+! double stores decimal numbers. ~ double ले दशमलव संख्या राख्छ।
+? What is (int) 9.9? ~ (int) 9.9 कति हुन्छ?
++ 9
+- 10
+- 9.9
+! Casting to int removes the decimal part. ~ int बनाउँदा दशमलव भाग हट्छ।
+@qa
+? What are the two groups of data types? ~ Data type का दुई समूह के हुन्?
+! Primitive and reference types. ~ Primitive र reference type।
+@task
+? Store your age and height, then print them. ~ आफ्नो उमेर र उचाइ variable मा राखी देखाउनुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        int age = 18;
+        double heightInMetres = 1.65;
+        System.out.println(age + " years, " + heightInMetres + " m");
+    }
+}
+@summary
+A variable has a type, a name and a value.
+Variable मा type, नाम र value हुन्छ।
+
+=== operators
+# Operators ~ Operator: काम गर्ने चिन्ह
+@intro
+Operators are symbols that do work on values, such as adding, comparing or combining conditions.
+Operator भनेका value मा काम गर्ने चिन्ह हुन्, जस्तै जोड्ने, तुलना गर्ने वा सर्त मिलाउने।
+@why
+Every calculation and every decision in a program uses operators.
+Program को हरेक हिसाब र निर्णयमा operator प्रयोग हुन्छ।
+@life
+At a shop you add prices, compare the total with your money, and decide. Operators do the same steps.
+पसलमा मूल्य जोड्नुहुन्छ, आफूसँगको पैसासँग तुलना गर्नुहुन्छ अनि निर्णय गर्नुहुन्छ। Operator ले पनि यही गर्छ।
+@pics
+➕ :: Add the prices ~ मूल्य जोड्ने
+⚖️ :: Compare with money ~ पैसासँग तुलना
+🛒 :: Decide to buy ~ किन्ने निर्णय
+@visual table
+> Operator groups ~ Operator का समूह
+Group | Operators | Example | Result
+Arithmetic | + - * / % | 17 % 5 | 2
+Comparison | == != > < >= <= | 5 > 3 | true
+Logical | && \|\| ! | true && false | false
+Assignment | = += -= *= /= | x += 5 | x grows by 5
+Increment | ++ -- | x++ | x + 1
+Ternary | ?: | a > b ? a : b | larger value
+@points
+Integer division :: 7 / 2 gives 3 because both are int. ~ दुवै int भएकाले 7 / 2 को उत्तर 3 आउँछ।
+Remainder % :: Gives what is left; n % 2 == 0 means even. ~ बाँकी दिन्छ; n % 2 == 0 भए जोर संख्या।
+Precedence :: * / % happen before + -. Use brackets to be clear. ~ पहिले गुणा भाग, अनि जोड घटाउ।
+Short circuit :: && stops at the first false, \|\| at the first true. ~ && पहिलो false मा र \|\| पहिलो true मा रोकिन्छ।
+Bitwise :: & \| ^ ~ << >> work on individual bits. ~ यिनले bit स्तरमा काम गर्छन्।
+@code java
+public class Main {
+    public static void main(String[] args) {
+        int price = 450, money = 500;
+        System.out.println(7 / 2);
+        System.out.println(7 % 2);
+        System.out.println(7 / 2.0);
+        boolean canBuy = money >= price && price > 0;
+        money -= price;
+        System.out.println(canBuy + ", change = " + money);
+        System.out.println(money > 0 ? "Got change" : "No change");
+    }
+}
+@lines
+4-5 :: Whole-number division and the remainder. ~ पूर्ण संख्याको भाग र बाँकी।
+6 :: One double makes the answer a decimal. ~ एउटा double भए उत्तर दशमलवमा आउँछ।
+7 :: Both conditions must be true. ~ दुवै सर्त true हुनुपर्छ।
+8 :: Same as money = money - price. ~ money = money - price जस्तै।
+10 :: Picks one of two texts. ~ दुईमध्ये एउटा text रोज्छ।
+@output
+3
+1
+3.5
+true, change = 50
+Got change
+@run
+Each expression is worked out first, then printed.
+पहिले हरेक expression को हिसाब हुन्छ, अनि देखाइन्छ।
+@use
+Online stores calculate discounts and check stock with these operators.
+Online पसलले छुट हिसाब गर्न र stock जाँच्न यी operator प्रयोग गर्छ।
+@mcq
+? What is 10 % 3? ~ 10 % 3 कति?
++ 1
+- 3
+- 0
+! 3 fits three times, 1 remains. ~ तीन पटक 3 जान्छ, 1 बाँकी।
+? Which checks equality of two numbers? ~ दुई संख्या बराबर छन् कि जाँच्ने कुन?
++ ==
+- =
+- !=
+! = assigns, == compares. ~ = ले राख्छ, == ले तुलना गर्छ।
+@qa
+? Why is 5 / 2 equal to 2 in Java? ~ Java मा 5 / 2 किन 2 हुन्छ?
+! Both numbers are int, so the decimal part is dropped. ~ दुवै int भएकाले दशमलव भाग हट्छ।
+@task
+? Check whether 14 is even or odd. ~ 14 जोर हो कि बिजोर जाँच्नुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        int n = 14;
+        System.out.println(n % 2 == 0 ? "Even" : "Odd");
+    }
+}
+@summary
+Arithmetic calculates, comparison asks, logical combines.
+Arithmetic ले हिसाब गर्छ, comparison ले सोध्छ, logical ले सर्त जोड्छ।
+
+=== conditionals
+# Conditional Statements ~ सर्तवाला Statement
+@intro
+Conditional statements let a program choose what to do, based on whether something is true.
+Conditional statement ले कुनै कुरा सत्य छ कि छैन हेरेर के गर्ने भनी रोज्न दिन्छ।
+@why
+Login, discounts and grades all need decisions.
+Login, छुट र grade सबैमा निर्णय चाहिन्छ।
+@life
+If it rains, take an umbrella. Otherwise, wear sunglasses.
+पानी परे छाता लैजानुहोस्, नत्र चस्मा लगाउनुहोस्।
+@pics
+🌧️ :: Is it raining? ~ पानी पर्‍यो?
+☂️ :: Yes: umbrella ~ हो: छाता
+🕶️ :: No: sunglasses ~ होइन: चस्मा
+@visual flow
+marks = 72
+marks >= 80 ? :: false, go down
+marks >= 60 ? :: true
+Print "First division" ~ "First division" देखाउने
+@points
+if :: Runs a block only when the condition is true. ~ सर्त true भए मात्र block चल्छ।
+else if :: Checks another condition if the earlier one failed. ~ अघिल्लो false भए अर्को सर्त जाँच्छ।
+else :: Runs when nothing above matched. ~ माथिको कुनै नमिले चल्छ।
+switch :: Chooses by matching one value against cases. ~ एउटा value लाई case सँग मिलाएर रोज्छ।
+Arrow switch :: Since Java 14, case X -> needs no break. ~ Java 14 पछि -> प्रयोग गर्दा break चाहिँदैन।
+Nested if :: An if inside another if. ~ if भित्र अर्को if।
+@code java
+public class Main {
+    public static void main(String[] args) {
+        int marks = 72;
+        if (marks >= 80) {
+            System.out.println("Distinction");
+        } else if (marks >= 60) {
+            System.out.println("First division");
+        } else {
+            System.out.println("Keep practising");
+        }
+
+        int day = 6;
+        String plan = switch (day) {
+            case 6 -> "Holiday";
+            case 7, 1 -> "Plan the week";
+            default -> "Study day";
+        };
+        System.out.println(plan);
+    }
+}
+@lines
+4 :: First question: 80 or more? ~ पहिलो प्रश्न: 80 वा बढी?
+6 :: Asked only because the first was false. ~ पहिलो false भएकाले मात्र सोधिन्छ।
+13-17 :: switch gives back a value that is stored in plan. ~ switch ले value फिर्ता दिन्छ, जुन plan मा बस्छ।
+@output
+First division
+Holiday
+@run
+Java tests conditions from top to bottom and stops at the first true one.
+Java ले माथिबाट सर्त जाँच्दै पहिलो true मा रोकिन्छ।
+@use
+An ATM checks your PIN, then your balance, before giving money.
+ATM ले पैसा दिनुअघि PIN अनि balance जाँच्छ।
+@mcq
+? When does else run? ~ else कहिले चल्छ?
++ When all conditions above are false ~ माथिका सबै सर्त false हुँदा
+- Always ~ सधैँ
+- Before if ~ if भन्दा अघि
+! else is the fallback. ~ else अन्तिम विकल्प हो।
+? In a classic switch, what stops fall-through? ~ पुरानो switch मा अर्को case मा खस्न केले रोक्छ?
++ break
+- stop
+- else
+! break leaves the switch. ~ break ले switch बाट बाहिर निकाल्छ।
+@qa
+? When is switch better than if? ~ if भन्दा switch कहिले राम्रो?
+! When one value is compared with many fixed choices. ~ एउटै value लाई धेरै निश्चित विकल्पसँग मिलाउँदा।
+@task
+? Print "Adult" if age is 18 or more, else "Child". ~ उमेर 18 वा बढी भए "Adult", नत्र "Child" देखाउनुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        int age = 16;
+        System.out.println(age >= 18 ? "Adult" : "Child");
+    }
+}
+@summary
+Use if for ranges and switch for fixed choices.
+दायराका लागि if र निश्चित विकल्पका लागि switch प्रयोग गर्नुहोस्।
+
+=== loops
+# Loops ~ Loop (दोहोर्‍याउने)
+@intro
+A loop repeats a block of code while a condition is true.
+Loop ले सर्त true रहेसम्म code को block दोहोर्‍याउँछ।
+@why
+Writing the same line 100 times is slow and error-prone. A loop does it in three lines.
+एउटै line 100 पटक लेख्नु झन्झट हो। Loop ले तीन line मै गर्छ।
+@life
+You climb stairs one step at a time until you reach your floor.
+आफ्नो तलामा नपुगुन्जेल एक-एक सिँढी चढ्नुहुन्छ।
+@pics
+🪜 :: One step ~ एउटा खुट्किलो
+🔁 :: Repeat ~ दोहोर्‍याउने
+🏁 :: Stop at the top ~ माथि पुगेपछि रोकिने
+@visual loop
+Start ~ सुरु :: int i = 1
+Check condition ~ सर्त जाँच :: i <= 3 ?
+Run the body ~ काम गर्ने :: print i
+Update ~ बढाउने :: i++
+@points
+for :: Best when you know how many times. ~ कति पटक थाहा भए।
+while :: Checks first, then runs. ~ पहिले जाँच्छ, अनि चल्छ।
+do-while :: Runs once, then checks. ~ पहिले एक पटक चल्छ, अनि जाँच्छ।
+for-each :: Visits every item of an array or list. ~ Array वा list का हरेक item मा जान्छ।
+break and continue :: break leaves the loop; continue skips to the next round. ~ break ले loop रोक्छ; continue ले अर्को चक्रमा जान्छ।
+Infinite loop :: A condition that never becomes false. ~ कहिल्यै false नहुने सर्त।
+@code java
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Step " + i);
+        }
+        int n = 5;
+        while (n > 0) {
+            n -= 2;
+        }
+        System.out.println("n = " + n);
+        int x = 0;
+        do { x++; } while (x < 0);
+        System.out.println("x = " + x);
+        for (int k = 1; k <= 5; k++) {
+            if (k == 2) continue;
+            if (k == 4) break;
+            System.out.print(k + " ");
+        }
+    }
+}
+@lines
+3 :: Start at 1, run while i <= 3, add 1 after each round. ~ 1 बाट सुरु, i <= 3 सम्म, हरेक चक्रमा 1 थप।
+7-9 :: n goes 5, 3, 1, -1 and then stops. ~ n: 5, 3, 1, -1 हुँदै रोकिन्छ।
+12 :: Runs once even though x < 0 is false. ~ सर्त false भए पनि एक पटक चल्छ।
+15-16 :: Skip 2; stop completely at 4. ~ 2 छोड्छ; 4 मा पूरै रोक्छ।
+@output
+Step 1
+Step 2
+Step 3
+n = -1
+x = 1
+1 3 
+@run
+Each loop checks its condition and repeats until the condition fails or break runs.
+हरेक loop सर्त जाँच्दै, सर्त false वा break नआएसम्म दोहोरिन्छ।
+@use
+An app loops through your contacts to show each name.
+App ले हरेक नाम देखाउन contact list मा loop चलाउँछ।
+@mcq
+? Which loop always runs at least once? ~ कुन loop कम्तीमा एक पटक चल्छ नै?
++ do-while
+- while
+- for
+! It checks after running. ~ यसले चलाएपछि मात्र जाँच्छ।
+? How many times does for (int i = 0; i < 4; i++) run? ~ यो loop कति पटक चल्छ?
++ 4
+- 3
+- 5
+! i takes 0, 1, 2, 3. ~ i ले 0, 1, 2, 3 लिन्छ।
+@qa
+? What does continue do? ~ continue ले के गर्छ?
+! It skips the rest of this round and starts the next. ~ यो चक्रको बाँकी छोडेर अर्को सुरु गर्छ।
+@task
+? Print the multiplication table of 5 up to 5 × 3. ~ 5 को गुणन तालिका 3 सम्म देखाउनुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("5 x " + i + " = " + 5 * i);
+        }
+    }
+}
+@summary
+Loops repeat work: for, while, do-while and for-each.
+Loop ले काम दोहोर्‍याउँछ: for, while, do-while र for-each।
+
+=== methods
+# Methods and Functions ~ Method र Function
+@intro
+A method is a named block of code that does one job. In Java, functions live inside classes and are called methods.
+Method भनेको एउटा काम गर्ने, नाम दिइएको code को block हो। Java मा function class भित्र बस्छ र method भनिन्छ।
+@why
+You write the job once and use it many times.
+काम एक पटक लेखेर धेरै पटक प्रयोग गर्न सकिन्छ।
+@life
+A blender is like a method: put fruit in, press the button, get juice out.
+Blender method जस्तै हो: फल हाल्नुहोस्, button थिच्नुहोस्, juice निकाल्नुहोस्।
+@pics
+🍎 :: Input: parameters ~ भित्र: parameter
+⚙️ :: Work: method body ~ काम: method body
+🧃 :: Output: return value ~ बाहिर: return value
+@visual chain
+add(4, 5) :: call
+a = 4, b = 5 :: parameters
+a + b :: body
+returns 9 :: result
+@points
+Parameters :: Inputs listed in the brackets. ~ Bracket भित्रका input।
+Return type :: The type given back; void means nothing. ~ फिर्ता दिने type; void भए केही दिँदैन।
+static :: Can be called without creating an object. ~ Object नबनाई बोलाउन मिल्छ।
+Overloading :: Same name, different parameter lists. ~ एउटै नाम, फरक parameter।
+Recursion :: A method that calls itself and has a stopping case. ~ आफैँलाई बोलाउने method, जसमा रोकिने सर्त हुन्छ।
+Pass by value :: Java copies the value into the parameter. ~ Java ले value को copy पठाउँछ।
+@code java
+public class Main {
+    static int add(int a, int b) {
+        return a + b;
+    }
+    static double add(double a, double b) {
+        return a + b;
+    }
+    static void greet(String name) {
+        System.out.println("Namaste, " + name);
+    }
+    static int factorial(int n) {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);
+    }
+    public static void main(String[] args) {
+        greet("Ram");
+        System.out.println(add(4, 5));
+        System.out.println(add(1.5, 2.0));
+        System.out.println(factorial(4));
+    }
+}
+@lines
+2-4 :: Takes two ints and returns their sum. ~ दुई int लिएर योग फिर्ता दिन्छ।
+5-7 :: Overloaded add for decimals. ~ दशमलवका लागि अर्को add।
+8-10 :: void: it prints but returns nothing. ~ void: देखाउँछ, केही फिर्ता दिँदैन।
+11-14 :: 4 × 3 × 2 × 1, stopping at 1. ~ 1 मा रोकिँदै 4 × 3 × 2 × 1।
+@output
+Namaste, Ram
+9
+3.5
+24
+@run
+main calls each method; control jumps in, does the work and comes back.
+main ले method बोलाउँछ; काम त्यहाँ हुन्छ अनि फर्किन्छ।
+@use
+A shop system has methods like calculateTax() used on every bill.
+पसलको system मा calculateTax() जस्ता method हरेक bill मा प्रयोग हुन्छन्।
+@mcq
+? What does void mean? ~ void को अर्थ?
++ The method returns no value ~ Method ले केही फिर्ता दिँदैन
+- The method has no code ~ Method मा code छैन
+- The method is private ~ Method private छ
+! void methods only perform actions. ~ void method ले काम मात्र गर्छ।
+? Overloaded methods must differ in ~ Overloaded method मा के फरक हुनुपर्छ?
++ Parameter list ~ Parameter list
+- Only the return type ~ Return type मात्र
+- Variable names only ~ Variable को नाम मात्र
+! Java picks by parameter types and count. ~ Java ले parameter को type र संख्या हेरेर रोज्छ।
+@qa
+? What does a recursive method need to stop? ~ Recursive method रोक्न के चाहिन्छ?
+! A base case. ~ Base case (रोकिने सर्त)।
+@task
+? Write a method that returns the square of a number. ~ संख्याको वर्ग फिर्ता दिने method लेख्नुहोस्।
+public class Main {
+    static int square(int n) { return n * n; }
+    public static void main(String[] args) {
+        System.out.println(square(6));
+    }
+}
+@summary
+Methods take inputs, do one job and may return a result.
+Method ले input लिन्छ, एउटा काम गर्छ र नतिजा फिर्ता दिन सक्छ।
+
+=== arrays
+# Arrays ~ Array: क्रमबद्ध सूची
+@intro
+An array stores many values of the same type in one variable, in numbered positions starting at 0.
+Array ले एउटै type का धेरै value एउटा variable मा राख्छ। ठाउँको नम्बर 0 बाट सुरु हुन्छ।
+@why
+Keeping marks of 40 students in 40 variables is painful; one array is enough.
+40 जना विद्यार्थीका अंक 40 variable मा राख्नु झन्झट हो; एउटा array काफी हुन्छ।
+@life
+An egg tray holds eggs in numbered slots. You take the egg from the slot you want.
+अण्डाको crate मा अण्डा क्रमले राखिन्छ। चाहेको खानाबाट निकाल्न सकिन्छ।
+@pics
+🥚 :: Items of one kind ~ एकै प्रकारका वस्तु
+🔢 :: Numbered slots ~ नम्बर भएका ठाउँ
+👉 :: Pick by index ~ Index ले छान्ने
+@visual boxes
+marks[0] :: 80
+marks[1] :: 65
+marks[2] :: 92
+marks[3] :: 74
+@points
+Index :: First element is 0, last is length - 1. ~ पहिलो 0, अन्तिम length - 1।
+length :: The number of slots; it cannot change. ~ ठाउँको संख्या; पछि बदलिँदैन।
+Default values :: new int[3] starts as 0, 0, 0. ~ नयाँ int array मा सुरुमा 0 हुन्छ।
+2D array :: Rows and columns, like a table. ~ Row र column भएको तालिका जस्तो।
+Arrays class :: Arrays.sort and Arrays.toString save work. ~ Arrays.sort, Arrays.toString ले काम सजिलो पार्छन्।
+Out of bounds :: Using a wrong index throws ArrayIndexOutOfBoundsException. ~ गलत index दिए exception आउँछ।
+@code java
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] marks = {80, 65, 92, 74};
+        int total = 0;
+        for (int m : marks) {
+            total += m;
+        }
+        System.out.println("First: " + marks[0]);
+        System.out.println("Average: " + (double) total / marks.length);
+        Arrays.sort(marks);
+        System.out.println(Arrays.toString(marks));
+        int[][] grid = { {1, 2}, {3, 4} };
+        System.out.println(grid[1][0]);
+    }
+}
+@lines
+5 :: Creates an array with four values. ~ चार value भएको array बनाउँछ।
+7-9 :: for-each adds every mark. ~ for-each ले हरेक अंक जोड्छ।
+11 :: Casting keeps the decimal part of the average. ~ Casting ले औसतको दशमलव जोगाउँछ।
+12 :: Sorts from smallest to largest. ~ सानोदेखि ठूलो क्रममा मिलाउँछ।
+14-15 :: Row 1, column 0 of the 2D array. ~ 2D array को row 1, column 0।
+@output
+First: 80
+Average: 77.75
+[65, 74, 80, 92]
+3
+@run
+The loop visits each slot once, then the array is sorted in place.
+Loop ले हरेक ठाउँ एक पटक हेर्छ, अनि array आफैँ मिलाइन्छ।
+@use
+Image programs store pixels in 2D arrays.
+Photo program ले pixel लाई 2D array मा राख्छ।
+@mcq
+? What is the index of the first element? ~ पहिलो element को index?
++ 0
+- 1
+- -1
+! Java counts array positions from 0. ~ Java ले 0 बाट गन्छ।
+? For int[] a = new int[5], the last index is ~ यस array को अन्तिम index?
++ 4
+- 5
+- 6
+! Last index is length - 1. ~ अन्तिम index length - 1 हुन्छ।
+@qa
+? Can an array grow after creation? ~ Array बनेपछि ठूलो हुन सक्छ?
+! No. Use ArrayList for a growing list. ~ सक्दैन। बढ्ने सूचीका लागि ArrayList।
+@task
+? Find the largest number in {3, 9, 2}. ~ {3, 9, 2} मा सबैभन्दा ठूलो खोज्नुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        int[] a = {3, 9, 2};
+        int max = a[0];
+        for (int n : a) if (n > max) max = n;
+        System.out.println(max);
+    }
+}
+@summary
+Arrays hold same-type values in fixed, numbered slots.
+Array ले एकै type का value निश्चित, नम्बर भएका ठाउँमा राख्छ।
+
+=== strings
+# Strings ~ String: अक्षरको माला
+@intro
+A String is a sequence of characters such as a name or a sentence. Strings cannot be changed after they are made.
+String भनेको अक्षरको क्रम हो, जस्तै नाम वा वाक्य। बनेपछि String बदलिँदैन।
+@why
+Names, emails, messages and passwords are all text.
+नाम, email, सन्देश, password सबै text हुन्।
+@life
+A bead necklace has letters in order. To change one, you make a new necklace.
+अक्षर भएका मोतीको माला जस्तै। एउटा फेर्न नयाँ माला उन्नुपर्छ।
+@pics
+🔤 :: Characters in order ~ क्रमका अक्षर
+🔒 :: Cannot be changed ~ बदल्न नमिल्ने
+✨ :: Changes make a new String ~ बदल्दा नयाँ String
+@visual boxes
+charAt(0) :: J
+charAt(1) :: a
+charAt(2) :: v
+charAt(3) :: a
+@points
+Common methods :: length, charAt, substring, indexOf, toUpperCase, trim, split. ~ धेरै प्रयोग हुने method।
+equals :: Compares the text. == only checks if it is the same object. ~ equals ले text मिलाउँछ; == ले object एउटै हो कि हेर्छ।
+Immutable :: Methods return a new String. ~ Method ले नयाँ String दिन्छ।
+StringBuilder :: Use it to build text inside loops. ~ Loop मा text जोड्न यो प्रयोग गर्नुहोस्।
+String.format :: Puts values into a pattern. ~ ढाँचामा value भर्छ।
+@code java
+public class Main {
+    public static void main(String[] args) {
+        String name = "  Java Class  ";
+        String clean = name.trim();
+        System.out.println(clean.length() + " " + clean.charAt(0));
+        System.out.println(clean.toUpperCase());
+        System.out.println(clean.substring(0, 4));
+        System.out.println(clean.equals("java class"));
+        System.out.println(clean.equalsIgnoreCase("java class"));
+        StringBuilder sb = new StringBuilder();
+        for (String word : clean.split(" ")) {
+            sb.append(word.charAt(0));
+        }
+        System.out.println(sb);
+    }
+}
+@lines
+4 :: Removes spaces from both ends. ~ दुवै छेउका खाली ठाउँ हटाउँछ।
+7 :: Characters 0 up to, not including, 4. ~ 0 देखि 4 भन्दा अगाडिसम्म।
+8-9 :: equals cares about capital letters. ~ equals ले ठूलो-सानो अक्षर हेर्छ।
+11-13 :: Collects the first letter of each word. ~ हरेक शब्दको पहिलो अक्षर जम्मा गर्छ।
+@output
+10 J
+JAVA CLASS
+Java
+false
+true
+JC
+@run
+Each method reads the text and gives back a new result; clean itself never changes.
+हरेक method ले text पढेर नयाँ नतिजा दिन्छ; clean आफैँ बदलिँदैन।
+@use
+A login form trims spaces and compares emails ignoring case.
+Login form ले खाली ठाउँ हटाई email लाई case नहेरी मिलाउँछ।
+@mcq
+? How should you compare two Strings' text? ~ दुई String को text कसरी तुलना गर्ने?
++ equals()
+- ==
+- =
+! equals checks the characters. ~ equals ले अक्षर जाँच्छ।
+? "Nepal".length() is ~ "Nepal".length() कति?
++ 5
+- 4
+- 6
+! N-e-p-a-l is five characters. ~ पाँच अक्षर छन्।
+@qa
+? Why use StringBuilder in a loop? ~ Loop मा StringBuilder किन?
+! It changes one buffer instead of creating many Strings. ~ धेरै नयाँ String नबनाई एउटैमा जोड्छ।
+@task
+? Print "olleH" by reversing "Hello". ~ "Hello" उल्टाएर "olleH" देखाउनुहोस्।
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new StringBuilder("Hello").reverse());
+    }
+}
+@summary
+Strings are unchangeable text with many helpful methods.
+String धेरै उपयोगी method भएको नबदलिने text हो।
